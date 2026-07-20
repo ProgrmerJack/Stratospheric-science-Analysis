@@ -1,0 +1,1339 @@
+ Simulation Date (CCYYMMDD): 20260709
+ Simulation Time (HHMMSS.S): 181050.705
+ NOTICE metini: MODEL_ID not AWRF in data (kg,kt)           1           1
+ Setting DREC(KG,KT)%WVERT=.FALSE. to use default vertical interpolation!
+ Simulation Date (CCYYMMDD): 20260709
+ Simulation Time (HHMMSS.S): 181050.707
+ NOTICE metini: MODEL_ID not AWRF in data (kg,kt)           2           1
+ Setting DREC(KG,KT)%WVERT=.FALSE. to use default vertical interpolation!
+ Simulation Date (CCYYMMDD): 20260709
+ Simulation Time (HHMMSS.S): 181050.707
+ NOTICE metini: MODEL_ID not AWRF in data (kg,kt)           3           1
+ Setting DREC(KG,KT)%WVERT=.FALSE. to use default vertical interpolation!
+ 
+   KG   KT DATA  SIZE   NX   NY
+    1    1 GDAS 111.2  360  181
+    1    2 GDAS 111.2  360  181
+    1    3 GDAS 111.2  360  181
+ 
+  NOTICE   main: number meteo grids and times -            1           3
+  
+ HYSPLIT
+ HYSPLIT version: hysplit.v5.4.2
+ Last Changed Date: 2025-05-14
+ ------------- Start Namelist configuration -------------------
+ Internal grid parameters (nlvl,aa,bb,cc):           23   20.00000    
+  -15.00000       5.000000    
+ &SETUP
+ INITD   =           0,
+ KHMAX   =        9999,
+ NUMPAR  =           0,
+ MAXPAR  =           0,
+ MAXDIM  =           0,
+ QCYCLE  =  0.0000000E+00,
+ P10F    =  0.0000000E+00,
+ KMIXD   =           0,
+ KMIX0   =           0,
+ FRME    =  0.0000000E+00,
+ FRMR    =  0.0000000E+00,
+ KRND    =           0,
+ DELT    =  0.0000000E+00,
+ KDEF    =           0,
+ TKERD   =  0.0000000E+00,
+ TKERN   =  0.0000000E+00,
+ NDUMP   =           0,
+ NCYCL   =           0,
+ TRATIO  =  0.7500000    ,
+ ISOT    =         -99,
+ MGMIN   =          10,
+ KMSL    =           0,
+ NSTR    =           0,
+ MHRS    =        9999,
+ NVER    =           0,
+ CPACK   = 99*0,
+ CMASS   =           0,
+ ICHEM   =           0,
+ EFILE   =                                                                                                                           
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                               ,
+ VSCALE  =   100.0000    ,
+ VSCALES =   100.0000    ,
+ VSCALEU =   100.0000    ,
+ K10M    =           1,
+ VDIST   =                                                                                                                           
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                               ,
+ KHINP   =           0,
+ PINBC   =                                                                                                                           
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                               ,
+ TOUT    =          60,
+ TM_PRES =           1,
+ TM_TPOT =           1,
+ TM_TAMB =           1,
+ TM_RAIN =           1,
+ TM_MIXD =           0,
+ TM_TERR =           0,
+ HSCALE  =   10800.00    ,
+ TM_DSWF =           0,
+ TM_RELH =           0,
+ TM_SPHU =           0,
+ TM_MIXR =           0,
+ TM_UWND =           0,
+ TM_VWND =           0,
+ DXF     =   1.000000    ,
+ DYF     =   1.000000    ,
+ DZF     =  9.9999998E-03,
+ PINPF   =                                                                                                                           
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                               ,
+ POUTF   =                                                                                                                           
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                               ,
+ NINIT   =           0,
+ KAGL    =           1,
+ KPUFF   =           0,
+ KBLT    =           1,
+ KZMIX   =           0,
+ TVMIX   =   1.000000    ,
+ KBLS    =           1,
+ CONAGE  =           0,
+ KSPL    =           0,
+ FRHS    =  0.0000000E+00,
+ FRVS    =  0.0000000E+00,
+ FRTS    =  0.0000000E+00,
+ FRHMAX  =  0.0000000E+00,
+ SPLITF  =  0.0000000E+00,
+ MESSG   = MESSAGE                                                                                                                   
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                               ,
+ NBPTYP  =           1,
+ RHB     =          80,
+ RHT     =          60,
+ OUTDT   =           0,
+ DECAY   =           1,
+ KWET    =           1,
+ KRAND   =           1,
+ CAPEMIN =  -1.000000    ,
+ TKEMIN  =  1.0000000E-03,
+ URATIO  =   5.873300    ,
+ WBWR    =  0.0000000E+00,
+ WBWF    =  0.0000000E+00,
+ WBBH    =  0.0000000E+00,
+ SEED    =           0,
+ GEMAGE  =           0,
+ VINIT   =           1,
+ VBUG    =  0.0000000E+00,
+ CMTFN   =                                                                                                                           
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                                                     
+                                                                                                               ,
+ RANDOM  =           1,
+ TLFRAC  =  0.1000000    ,
+ NTURB   =           0,
+ VEGHT   =  0.5000000    ,
+ ZICONTROLTF     =           0,
+ WINDERRTF       =           0,
+ IVMAX   =           5,
+ VARSIWANT       = TIMEINDXLONGLATIZAGL                                                                                              
+                                                                                                                                     
+                                                                                                                                     
+                       ,
+ IDSP    =           1,
+ WVERT   = T,
+ PLRISE  =           1,
+ AREA    =           0,
+ TERRFLG =           0,
+ TFMT    =           1
+ /
+ ------------- End Namelist configuration -------------------
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   65  126
+  NOTICE metpos: (mtime,ftime) -     59671440           0
+  NOTICE metpos: (mtime,ftime) -     59671260           0
+  NOTICE advpnt: (kg,nx,ny,nz) -     1   10   10   23
+  NOTICE sfcinp: reading ASCDATA.CFG
+  NOTICE sfcinp: record terminator = CR/LF
+  NOTICE metgrd: (kg, xyr,xy1) -     1   10   10   65  126
+  NOTICE metinp: GDAS 1  657   10   10   65  126 59671440 13  6 15 12
+  NOTICE metinp: GDAS 1  493   10   10   65  126 59671260 13  6 15  9
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   65  126
+  NOTICE   main: Initial time step (min)          -60
+  NOTICE   main:     59671380           1           1         -60   69.52934    
+   130.3732      0.8527760    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   65  126
+  NOTICE   main:     59671320           1           1        -120   69.74540    
+   130.6209      0.8438180    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   65  126
+  NOTICE   main:     59671260           1           1        -180   70.01131    
+   130.8164      0.8367333    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   66  126
+  NOTICE metpos: (mtime,ftime) -     59671080    59671440
+  NOTICE metinp: GDAS 1  329   10   10   65  126 59671080 13  6 15  6
+  NOTICE   main:     59671200           1           1        -240   70.31574    
+   130.9813      0.8310621    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   66  126
+  NOTICE   main:     59671140           1           1        -300   70.62695    
+   131.1294      0.8264316    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   66  127
+  NOTICE   main:     59671080           1           1        -360   70.93782    
+   131.2655      0.8223035    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   66  127
+  NOTICE metpos: (mtime,ftime) -     59670900    59671260
+  NOTICE metinp: GDAS 1  165   10   10   65  126 59670900 13  6 15  3
+  NOTICE   main:     59671020           1           1        -420   71.25170    
+   131.3752      0.8181716    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   67  127
+  NOTICE   main:     59670960           1           1        -480   71.57320    
+   131.4504      0.8139573    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   67  127
+  NOTICE   main:     59670900           1           1        -540   71.90181    
+   131.4988      0.8105194    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   67  127
+  NOTICE metpos: (mtime,ftime) -     59670720    59671080
+  NOTICE metinp: GDAS 1    1   10   10   65  126 59670720 13  6 15  0
+  NOTICE   main:     59670840           1           1        -600   72.22723    
+   131.5307      0.8071632    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   68  127
+  NOTICE metsub: (kg ,xyr,xy1) -     1   10   10   68  127 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   10   10   68  127
+  NOTICE metinp: GDAS 1  165   10   10   68  127 59670900 13  6 15  3
+  NOTICE metinp: GDAS 1    1   10   10   68  127 59670720 13  6 15  0
+  NOTICE   main:     59670780           1           1        -660   72.54314    
+   131.5571      0.8030244    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   68  127
+  NOTICE   main:     59670720           1           1        -720   72.83748    
+   131.5838      0.7989858    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   68  127
+  NOTICE metpos: (kgx,kt1,kt2) -            1           3           2
+  NOTICE metpos: (mtime,ftime) -     59670540    59670900
+  NOTICE metinp: GDAS 1 9021   10   10   68  127 59670540 13  6 14 21
+  NOTICE   main:     59670660           1           1        -780   73.09238    
+   131.6234      0.7966202    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   69  127
+  NOTICE   main:     59670600           1           1        -840   73.29186    
+   131.6871      0.7961031    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   69  127
+  NOTICE   main:     59670540           1           1        -900   73.43989    
+   131.7769      0.7960136    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   69  127
+  NOTICE metpos: (mtime,ftime) -     59670360    59670720
+  NOTICE metinp: GDAS 1 8857   10   10   68  127 59670360 13  6 14 18
+  NOTICE   main:     59670480           1           1        -960   73.56343    
+   131.8846      0.7960223    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   69  127
+  NOTICE metpos: closed unit -            1           3        1002
+  NOTICE   main:     59670420           1           1       -1020   73.69202    
+   132.0037      0.7963755    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   69  128
+  NOTICE   main:     59670360           1           1       -1080   73.83829    
+   132.1381      0.7963664    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   69  128
+  NOTICE metpos: (mtime,ftime) -     59670180    59670540
+  NOTICE metinp: GDAS 1 8693   10   10   68  127 59670180 13  6 14 15
+  NOTICE   main:     59670300           1           1       -1140   74.00365    
+   132.3047      0.7921792    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   70  128
+  NOTICE   main:     59670240           1           1       -1200   74.18684    
+   132.5345      0.7816199    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   70  128
+  NOTICE   main:     59670180           1           1       -1260   74.40582    
+   132.8415      0.7684982    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   70  128
+  NOTICE metpos: (mtime,ftime) -     59670000    59670360
+  NOTICE metinp: GDAS 1 8529   10   10   68  127 59670000 13  6 14 12
+  NOTICE   main:     59670120           1           1       -1320   74.57236    
+   133.1807      0.7564894    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   70  129
+  NOTICE   main:     59670060           1           1       -1380   74.63696    
+   133.5253      0.7446639    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   70  129
+  NOTICE   main:     59670000           1           1       -1440   74.71131    
+   133.9644      0.7307429    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   70  129
+  NOTICE metpos: (mtime,ftime) -     59669820    59670180
+  NOTICE metinp: GDAS 1 8365   10   10   68  127 59669820 13  6 14  9
+  NOTICE   main:     59669940           1           1       -1500   74.76334    
+   134.5015      0.7146104    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   70  130
+  NOTICE metsub: (kg ,xyr,xy1) -     1   10   10   70  130 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   10   10   70  130
+  NOTICE metinp: GDAS 1 8529   10   10   70  130 59670000 13  6 14 12
+  NOTICE metinp: GDAS 1 8365   10   10   70  130 59669820 13  6 14  9
+  NOTICE   main:     59669880           1           1       -1560   74.92644    
+   135.0648      0.6991760    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   70  131
+  NOTICE   main:     59669820           1           1       -1620   75.30400    
+   135.7276      0.6878191    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   71  131
+  NOTICE metpos: (mtime,ftime) -     59669640    59670000
+  NOTICE metinp: GDAS 1 8201   10   10   70  130 59669640 13  6 14  6
+  NOTICE   main:     59669760           1           1       -1680   75.71841    
+   136.4850      0.6814902    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   71  132
+  NOTICE   main:     59669730           1           1       -1710   75.94150    
+   136.9157      0.6782449    
+  NOTICE   main:     59669700           1           1       -1740   76.19273    
+   137.3796      0.6751283    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   72  133
+  NOTICE metsub: (kg ,xyr,xy1) -     1   10   10   72  133 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   10   10   72  133
+  NOTICE metinp: GDAS 1 8365   10   10   72  133 59669820 13  6 14  9
+  NOTICE metinp: GDAS 1 8201   10   10   72  133 59669640 13  6 14  6
+  NOTICE   main:     59669670           1           1       -1770   76.47164    
+   137.8650      0.6723938    
+  NOTICE   main:     59669640           1           1       -1800   76.78191    
+   138.3790      0.6700402    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   10   10   72  134
+  NOTICE metpos: (mtime,ftime) -     59669460    59669820
+  NOTICE metinp: GDAS 1 8037   10   10   72  133 59669460 13  6 14  3
+  NOTICE   main:     59669610           1           1       -1830   77.09910    
+   138.9172      0.6684248    
+  NOTICE   main:     59669580           1           1       -1860   77.40741    
+   139.4637      0.6669482    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   72  134
+  NOTICE   main:     59669550           1           1       -1890   77.72513    
+   140.0242      0.6649094    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   11   11   72  134 shift
+  NOTICE advpnt: (kg,nx,ny,nz) -     1   11   11   23
+  NOTICE metgrd: (kg, xyr,xy1) -     1   11   11   72  134
+  NOTICE metinp: GDAS 1 8201   11   11   72  134 59669640 13  6 14  6
+  NOTICE metinp: GDAS 1 8037   11   11   72  134 59669460 13  6 14  3
+  NOTICE   main:     59669520           1           1       -1920   78.04012    
+   140.5956      0.6630599    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   73  135
+  NOTICE   main:     59669490           1           1       -1950   78.32393    
+   141.1540      0.6620696    
+  NOTICE   main:     59669460           1           1       -1980   78.57477    
+   141.6925      0.6622528    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   73  136
+  NOTICE metpos: (mtime,ftime) -     59669280    59669640
+  NOTICE metinp: GDAS 1 7873   11   11   72  134 59669280 13  6 14  0
+  NOTICE   main:     59669430           1           1       -2010   78.80077    
+   142.2077      0.6633723    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   11   11   73  136 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   11   11   73  136
+  NOTICE metinp: GDAS 1 8037   11   11   73  136 59669460 13  6 14  3
+  NOTICE metinp: GDAS 1 7873   11   11   73  136 59669280 13  6 14  0
+  NOTICE   main:     59669400           1           1       -2040   79.01815    
+   142.7078      0.6644805    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   74  137
+  NOTICE   main:     59669370           1           1       -2070   79.23327    
+   143.2001      0.6650528    
+  NOTICE   main:     59669340           1           1       -2100   79.44215    
+   143.6896      0.6650479    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   74  138
+  NOTICE   main:     59669310           1           1       -2130   79.64408    
+   144.1889      0.6645313    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   11   11   74  138 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   11   11   74  138
+  NOTICE metinp: GDAS 1 8037   11   11   74  138 59669460 13  6 14  3
+  NOTICE metinp: GDAS 1 7873   11   11   74  138 59669280 13  6 14  0
+  NOTICE   main:     59669280           1           1       -2160   79.83942    
+   144.7056      0.6635350    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   74  139
+  NOTICE metpos: (mtime,ftime) -     59669100    59669460
+  NOTICE metinp: GDAS 1 7709   11   11   74  138 59669100 13  6 13 21
+  NOTICE   main:     59669250           1           1       -2190   80.03601    
+   145.2324      0.6621346    
+  NOTICE   main:     59669220           1           1       -2220   80.24110    
+   145.7510      0.6605728    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   75  140
+  NOTICE   main:     59669190           1           1       -2250   80.45251    
+   146.2538      0.6588367    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   11   11   75  140 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   11   11   75  140
+  NOTICE metinp: GDAS 1 7873   11   11   75  140 59669280 13  6 14  0
+  NOTICE metinp: GDAS 1 7709   11   11   75  140 59669100 13  6 13 21
+  NOTICE   main:     59669160           1           1       -2280   80.66578    
+   146.7427      0.6568066    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   75  141
+  NOTICE   main:     59669130           1           1       -2310   80.87705    
+   147.2181      0.6545588    
+  NOTICE   main:     59669100           1           1       -2340   81.08018    
+   147.6753      0.6526004    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   76  142
+  NOTICE metpos: (mtime,ftime) -     59668920    59669280
+  NOTICE metinp: GDAS 1 7545   11   11   75  140 59668920 13  6 13 18
+  NOTICE   main:     59669070           1           1       -2370   81.26949    
+   148.1097      0.6510252    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   11   11   76  142 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   11   11   76  142
+  NOTICE metinp: GDAS 1 7709   11   11   76  142 59669100 13  6 13 21
+  NOTICE metinp: GDAS 1 7545   11   11   76  142 59668920 13  6 13 18
+  NOTICE   main:     59669040           1           1       -2400   81.43933    
+   148.5261      0.6494995    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   76  143
+  NOTICE   main:     59669010           1           1       -2430   81.58983    
+   148.9342      0.6481118    
+  NOTICE   main:     59668980           1           1       -2460   81.71832    
+   149.3382      0.6470356    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   76  144
+  NOTICE   main:     59668950           1           1       -2490   81.81744    
+   149.7379      0.6463646    
+  NOTICE   main:     59668920           1           1       -2520   81.88490    
+   150.1359      0.6459405    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   76  145
+  NOTICE metpos: (mtime,ftime) -     59668740    59669100
+  NOTICE metsub: (kg ,xyr,xy1) -     1   11   11   76  145 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   11   11   76  145
+  NOTICE metinp: GDAS 1 7545   11   11   76  145 59668920 13  6 13 18
+  NOTICE metinp: GDAS 1 7381   11   11   76  145 59668740 13  6 13 15
+  NOTICE   main:     59668890           1           1       -2550   81.91851    
+   150.5165      0.6457565    
+  NOTICE   main:     59668860           1           1       -2580   81.92113    
+   150.8716      0.6460083    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   76  145
+  NOTICE   main:     59668830           1           1       -2610   81.89687    
+   151.2062      0.6467100    
+  NOTICE   main:     59668800           1           1       -2640   81.84760    
+   151.5204      0.6477280    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   76  146
+  NOTICE   main:     59668740           1           1       -2700   81.66346    
+   152.0899      0.6497678    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   76  147
+  NOTICE metpos: (mtime,ftime) -     59668560    59668920
+  NOTICE metinp: GDAS 1 7217   11   11   76  145 59668560 13  6 13 12
+  NOTICE   main:     59668680           1           1       -2760   81.36664    
+   152.5778      0.6513326    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   76  147
+  NOTICE   main:     59668620           1           1       -2820   80.94766    
+   152.9842      0.6536201    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   75  147
+  NOTICE   main:     59668560           1           1       -2880   80.37743    
+   153.3129      0.6568468    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   75  148
+  NOTICE metpos: (mtime,ftime) -     59668380    59668740
+  NOTICE metsub: (kg ,xyr,xy1) -     1   11   11   75  148 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   11   11   75  148
+  NOTICE metinp: GDAS 1 7217   11   11   75  148 59668560 13  6 13 12
+  NOTICE metinp: GDAS 1 7053   11   11   75  148 59668380 13  6 13  9
+  NOTICE   main:     59668500           1           1       -2940   79.69958    
+   153.5515      0.6595309    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   74  148
+  NOTICE   main:     59668440           1           1       -3000   78.96777    
+   153.7107      0.6594048    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   73  148
+  NOTICE   main:     59668380           1           1       -3060   78.14973    
+   153.8158      0.6565573    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   73  148
+  NOTICE metpos: (mtime,ftime) -     59668200    59668560
+  NOTICE metinp: GDAS 1 6889   11   11   75  148 59668200 13  6 13  6
+  NOTICE   main:     59668350           1           1       -3090   77.69643    
+   153.8467      0.6558626    
+  NOTICE   main:     59668320           1           1       -3120   77.23759    
+   153.8605      0.6566250    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   72  148
+  NOTICE   main:     59668290           1           1       -3150   76.77336    
+   153.8606      0.6583664    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   11   11   72  148 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   11   11   72  148
+  NOTICE metinp: GDAS 1 7053   11   11   72  148 59668380 13  6 13  9
+  NOTICE metinp: GDAS 1 6889   11   11   72  148 59668200 13  6 13  6
+  NOTICE   main:     59668260           1           1       -3180   76.29973    
+   153.8501      0.6606549    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   71  148
+  NOTICE   main:     59668230           1           1       -3210   75.81552    
+   153.8300      0.6634939    
+  NOTICE   main:     59668200           1           1       -3240   75.32818    
+   153.8007      0.6666675    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   70  148
+  NOTICE metpos: (mtime,ftime) -     59668020    59668380
+  NOTICE metinp: GDAS 1 6725   11   11   72  148 59668020 13  6 13  3
+  NOTICE   main:     59668170           1           1       -3270   74.84337    
+   153.7643      0.6697932    
+  NOTICE   main:     59668140           1           1       -3300   74.35549    
+   153.7226      0.6726348    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   69  148
+  NOTICE   main:     59668110           1           1       -3330   73.85757    
+   153.6766      0.6750268    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   11   11   69  148 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   11   11   69  148
+  NOTICE metinp: GDAS 1 6889   11   11   69  148 59668200 13  6 13  6
+  NOTICE metinp: GDAS 1 6725   11   11   69  148 59668020 13  6 13  3
+  NOTICE   main:     59668080           1           1       -3360   73.34138    
+   153.6277      0.6769028    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   68  148
+  NOTICE   main:     59668050           1           1       -3390   72.80137    
+   153.5777      0.6783383    
+  NOTICE   main:     59668020           1           1       -3420   72.23576    
+   153.5285      0.6794198    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   67  148
+  NOTICE metpos: (mtime,ftime) -     59667840    59668200
+  NOTICE metinp: GDAS 1 6561   11   11   69  148 59667840 13  6 13  0
+  NOTICE   main:     59667990           1           1       -3450   71.64419    
+   153.4796      0.6799998    
+  NOTICE   main:     59667960           1           1       -3480   71.03121    
+   153.4268      0.6799302    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   11   11   66  148
+  NOTICE   main:     59667930           1           1       -3510   70.39632    
+   153.3664      0.6795846    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   11   11   66  148 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   11   11   66  148
+  NOTICE metinp: GDAS 1 6725   11   11   66  148 59668020 13  6 13  3
+  NOTICE metinp: GDAS 1 6561   11   11   66  148 59667840 13  6 13  0
+  NOTICE   main:     59667900           1           1       -3540   69.73492    
+   153.2964      0.6793366    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   12   12   64  148
+  NOTICE   main:     59667870           1           1       -3570   69.04497    
+   153.2164      0.6788998    
+  NOTICE   main:     59667840           1           1       -3600   68.32848    
+   153.1292      0.6780833    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   62  147
+  NOTICE metpos: (mtime,ftime) -     59667660    59668020
+  NOTICE metinp: GDAS 1 6397   11   11   66  148 59667660 13  6 12 21
+  NOTICE   main:     59667810           1           1       -3630   67.59042    
+   153.0396      0.6770197    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   62  147 shift
+  NOTICE advpnt: (kg,nx,ny,nz) -     1   13   13   23
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   62  147
+  NOTICE metinp: GDAS 1 6561   13   13   62  147 59667840 13  6 13  0
+  NOTICE metinp: GDAS 1 6397   13   13   62  147 59667660 13  6 12 21
+  NOTICE   main:     59667780           1           1       -3660   66.83244    
+   152.9461      0.6763442    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   60  146
+  NOTICE   main:     59667750           1           1       -3690   66.05476    
+   152.8422      0.6767694    
+  NOTICE   main:     59667720           1           1       -3720   65.26868    
+   152.7224      0.6779083    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   59  146
+  NOTICE   main:     59667700           1           1       -3740   64.74998    
+   152.6326      0.6787297    
+  NOTICE   main:     59667680           1           1       -3760   64.24112    
+   152.5351      0.6796475    
+  NOTICE   main:     59667660           1           1       -3780   63.74434    
+   152.4309      0.6804684    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   57  146
+  NOTICE metpos: (mtime,ftime) -     59667480    59667840
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   57  146 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   57  146
+  NOTICE metinp: GDAS 1 6397   13   13   57  146 59667660 13  6 12 21
+  NOTICE metinp: GDAS 1 6233   13   13   57  146 59667480 13  6 12 18
+  NOTICE   main:     59667640           1           1       -3800   63.25373    
+   152.3237      0.6807884    
+  NOTICE   main:     59667620           1           1       -3820   62.76151    
+   152.2165      0.6804741    
+  NOTICE   main:     59667600           1           1       -3840   62.26446    
+   152.1090      0.6794481    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   56  146
+  NOTICE   main:     59667570           1           1       -3870   61.50967    
+   151.9479      0.6772130    
+  NOTICE   main:     59667540           1           1       -3900   60.76030    
+   151.7865      0.6765350    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   54  145
+  NOTICE   main:     59667510           1           1       -3930   60.03415    
+   151.6269      0.6780636    
+  NOTICE   main:     59667480           1           1       -3960   59.33880    
+   151.4707      0.6799523    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   53  145
+  NOTICE metpos: (mtime,ftime) -     59667300    59667660
+  NOTICE metinp: GDAS 1 6069   13   13   57  146 59667300 13  6 12 15
+  NOTICE   main:     59667450           1           1       -3990   58.66187    
+   151.3136      0.6810653    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   53  145 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   53  145
+  NOTICE metinp: GDAS 1 6233   13   13   53  145 59667480 13  6 12 18
+  NOTICE metinp: GDAS 1 6069   13   13   53  145 59667300 13  6 12 15
+  NOTICE   main:     59667420           1           1       -4020   57.99129    
+   151.1511      0.6820974    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   51  145
+  NOTICE   main:     59667390           1           1       -4050   57.32383    
+   150.9853      0.6825507    
+  NOTICE   main:     59667360           1           1       -4080   56.65453    
+   150.8215      0.6821324    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   50  144
+  NOTICE   main:     59667330           1           1       -4110   55.97958    
+   150.6655      0.6811224    
+  NOTICE   main:     59667300           1           1       -4140   55.30075    
+   150.5193      0.6800423    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   49  144
+  NOTICE metpos: (mtime,ftime) -     59667120    59667480
+  NOTICE metinp: GDAS 1 5905   13   13   53  145 59667120 13  6 12 12
+  NOTICE   main:     59667270           1           1       -4170   54.61998    
+   150.3740      0.6795797    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   49  144 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   49  144
+  NOTICE metinp: GDAS 1 6069   13   13   49  144 59667300 13  6 12 15
+  NOTICE metinp: GDAS 1 5905   13   13   49  144 59667120 13  6 12 12
+  NOTICE   main:     59667240           1           1       -4200   53.93967    
+   150.2203      0.6801763    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   47  144
+  NOTICE   main:     59667210           1           1       -4230   53.26387    
+   150.0600      0.6810248    
+  NOTICE   main:     59667180           1           1       -4260   52.59643    
+   149.8981      0.6811799    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   46  143
+  NOTICE   main:     59667150           1           1       -4290   51.93973    
+   149.7406      0.6806253    
+  NOTICE   main:     59667120           1           1       -4320   51.29247    
+   149.5909      0.6801221    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   45  143
+  NOTICE metpos: (mtime,ftime) -     59666940    59667300
+  NOTICE metinp: GDAS 1 5741   13   13   49  144 59666940 13  6 12  9
+  NOTICE   main:     59667090           1           1       -4350   50.64701    
+   149.4391      0.6801618    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   45  143 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   45  143
+  NOTICE metinp: GDAS 1 5905   13   13   45  143 59667120 13  6 12 12
+  NOTICE metinp: GDAS 1 5741   13   13   45  143 59666940 13  6 12  9
+  NOTICE   main:     59667060           1           1       -4380   49.99261    
+   149.2745      0.6802677    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   43  143
+  NOTICE   main:     59667030           1           1       -4410   49.32977    
+   149.0973      0.6800267    
+  NOTICE   main:     59667000           1           1       -4440   48.66520    
+   148.9099      0.6794756    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   42  142
+  NOTICE   main:     59666970           1           1       -4470   48.00367    
+   148.7166      0.6789411    
+  NOTICE   main:     59666940           1           1       -4500   47.34406    
+   148.5199      0.6785216    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   41  142
+  NOTICE metpos: (mtime,ftime) -     59666760    59667120
+  NOTICE metinp: GDAS 1 5577   13   13   45  143 59666760 13  6 12  6
+  NOTICE   main:     59666910           1           1       -4530   46.70016    
+   148.3175      0.6781177    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   41  142 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   41  142
+  NOTICE metinp: GDAS 1 5741   13   13   41  142 59666940 13  6 12  9
+  NOTICE metinp: GDAS 1 5577   13   13   41  142 59666760 13  6 12  6
+  NOTICE   main:     59666880           1           1       -4560   46.08619    
+   148.1082      0.6774008    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   40  142
+  NOTICE   main:     59666850           1           1       -4590   45.50364    
+   147.8953      0.6767204    
+  NOTICE   main:     59666820           1           1       -4620   44.94952    
+   147.6798      0.6764977    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   38  141
+  NOTICE   main:     59666790           1           1       -4650   44.41147    
+   147.4602      0.6762418    
+  NOTICE   main:     59666760           1           1       -4680   43.87942    
+   147.2359      0.6757786    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   37  141
+  NOTICE metpos: (mtime,ftime) -     59666580    59666940
+  NOTICE metinp: GDAS 1 5413   13   13   41  142 59666580 13  6 12  3
+  NOTICE   main:     59666730           1           1       -4710   43.36655    
+   147.0132      0.6761492    
+  NOTICE   main:     59666700           1           1       -4740   42.89137    
+   146.8003      0.6773095    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   36  140
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   36  140 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   36  140
+  NOTICE metinp: GDAS 1 5577   13   13   36  140 59666760 13  6 12  6
+  NOTICE metinp: GDAS 1 5413   13   13   36  140 59666580 13  6 12  3
+  NOTICE   main:     59666670           1           1       -4770   42.45032    
+   146.5986      0.6783824    
+  NOTICE   main:     59666640           1           1       -4800   42.03055    
+   146.4070      0.6793928    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   36  140
+  NOTICE   main:     59666610           1           1       -4830   41.62434    
+   146.2244      0.6804925    
+  NOTICE   main:     59666580           1           1       -4860   41.23013    
+   146.0502      0.6816828    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   35  140
+  NOTICE metpos: (mtime,ftime) -     59666400    59666760
+  NOTICE metinp: GDAS 1 5249   13   13   36  140 59666400 13  6 12  0
+  NOTICE   main:     59666550           1           1       -4890   40.86045    
+   145.8831      0.6830947    
+  NOTICE   main:     59666520           1           1       -4920   40.52185    
+   145.7217      0.6845624    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   34  139
+  NOTICE   main:     59666460           1           1       -4980   39.89581    
+   145.4072      0.6864840    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   33  139
+  NOTICE   main:     59666400           1           1       -5040   39.31271    
+   145.0957      0.6867716    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   33  139
+  NOTICE metpos: (mtime,ftime) -     59666220    59666580
+  NOTICE metinp: GDAS 1 5085   13   13   36  140 59666220 13  6 11 21
+  NOTICE   main:     59666340           1           1       -5100   38.77838    
+   144.8040      0.6863824    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   32  138
+  NOTICE   main:     59666280           1           1       -5160   38.28574    
+   144.5477      0.6859754    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   32  138
+  NOTICE   main:     59666220           1           1       -5220   37.81533    
+   144.3145      0.6849583    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   31  138
+  NOTICE metpos: (mtime,ftime) -     59666040    59666400
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   31  138 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   31  138
+  NOTICE metinp: GDAS 1 5085   13   13   31  138 59666220 13  6 11 21
+  NOTICE metinp: GDAS 1 4921   13   13   31  138 59666040 13  6 11 18
+  NOTICE   main:     59666160           1           1       -5280   37.36338    
+   144.0850      0.6832961    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   31  138
+  NOTICE   main:     59666100           1           1       -5340   36.94365    
+   143.8537      0.6823137    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   30  137
+  NOTICE   main:     59666040           1           1       -5400   36.55444    
+   143.6223      0.6840097    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   30  137
+  NOTICE metpos: (mtime,ftime) -     59665860    59666220
+  NOTICE metinp: GDAS 1 4757   13   13   31  138 59665860 13  6 11 15
+  NOTICE   main:     59665980           1           1       -5460   36.18251    
+   143.3808      0.6874309    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   30  137
+  NOTICE   main:     59665920           1           1       -5520   35.83674    
+   143.1308      0.6901997    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   29  137
+  NOTICE   main:     59665860           1           1       -5580   35.53060    
+   142.8802      0.6909032    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   29  136
+  NOTICE metpos: (mtime,ftime) -     59665680    59666040
+  NOTICE metinp: GDAS 1 4593   13   13   31  138 59665680 13  6 11 12
+  NOTICE   main:     59665800           1           1       -5640   35.26588    
+   142.6292      0.6893087    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   29  136
+  NOTICE   main:     59665740           1           1       -5700   35.03585    
+   142.3809      0.6864543    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   29  136
+  NOTICE   main:     59665680           1           1       -5760   34.83694    
+   142.1459      0.6835024    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   28  136
+  NOTICE metpos: (mtime,ftime) -     59665500    59665860
+  NOTICE metinp: GDAS 1 4429   13   13   31  138 59665500 13  6 11  9
+  NOTICE   main:     59665620           1           1       -5820   34.67546    
+   141.9336      0.6807024    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   28  135
+  NOTICE   main:     59665560           1           1       -5880   34.54967    
+   141.7463      0.6777378    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   28  135
+  NOTICE   main:     59665500           1           1       -5940   34.44409    
+   141.5823      0.6747466    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   28  135
+  NOTICE metpos: (mtime,ftime) -     59665320    59665680
+  NOTICE metinp: GDAS 1 4265   13   13   31  138 59665320 13  6 11  6
+  NOTICE   main:     59665440           1           1       -6000   34.33769    
+   141.4451      0.6724641    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   28  135
+  NOTICE   main:     59665380           1           1       -6060   34.21756    
+   141.3387      0.6714594    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   28  135
+  NOTICE   main:     59665320           1           1       -6120   34.08364    
+   141.2677      0.6717342    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   28  135
+  NOTICE metpos: (mtime,ftime) -     59665140    59665500
+  NOTICE metinp: GDAS 1 4101   13   13   31  138 59665140 13  6 11  3
+  NOTICE   main:     59665260           1           1       -6180   33.92828    
+   141.2062      0.6723352    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   27  135
+  NOTICE   main:     59665200           1           1       -6240   33.74767    
+   141.1252      0.6721865    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   27  135
+  NOTICE   main:     59665140           1           1       -6300   33.54521    
+   141.0287      0.6710612    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   27  135
+  NOTICE metpos: (mtime,ftime) -     59664960    59665320
+  NOTICE metinp: GDAS 1 3937   13   13   31  138 59664960 13  6 11  0
+  NOTICE   main:     59665080           1           1       -6360   33.34299    
+   140.9303      0.6693001    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   27  134
+  NOTICE   main:     59665020           1           1       -6420   33.15752    
+   140.8377      0.6675913    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   27  134
+  NOTICE   main:     59664960           1           1       -6480   32.98647    
+   140.7522      0.6662236    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   26  134
+  NOTICE metpos: (mtime,ftime) -     59664780    59665140
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   26  134 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   26  134
+  NOTICE metinp: GDAS 1 3937   13   13   26  134 59664960 13  6 11  0
+  NOTICE metinp: GDAS 1 3773   13   13   26  134 59664780 13  6 10 21
+  NOTICE   main:     59664900           1           1       -6540   32.81332    
+   140.6667      0.6658056    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   26  134
+  NOTICE   main:     59664840           1           1       -6600   32.62548    
+   140.5747      0.6667933    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   26  134
+  NOTICE   main:     59664780           1           1       -6660   32.42936    
+   140.4801      0.6691471    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   26  134
+  NOTICE metpos: (mtime,ftime) -     59664600    59664960
+  NOTICE metinp: GDAS 1 3609   13   13   26  134 59664600 13  6 10 18
+  NOTICE   main:     59664720           1           1       -6720   32.22593    
+   140.3920      0.6717050    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   26  134
+  NOTICE   main:     59664660           1           1       -6780   32.00900    
+   140.3250      0.6731425    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   26  134
+  NOTICE   main:     59664600           1           1       -6840   31.77252    
+   140.2798      0.6731700    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   25  134
+  NOTICE metpos: (mtime,ftime) -     59664420    59664780
+  NOTICE metinp: GDAS 1 3445   13   13   26  134 59664420 13  6 10 15
+  NOTICE   main:     59664540           1           1       -6900   31.51190    
+   140.2381      0.6728107    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   25  134
+  NOTICE   main:     59664480           1           1       -6960   31.22625    
+   140.1885      0.6732587    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   25  134
+  NOTICE   main:     59664420           1           1       -7020   30.91374    
+   140.1394      0.6744500    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   24  134
+  NOTICE metpos: (mtime,ftime) -     59664240    59664600
+  NOTICE metinp: GDAS 1 3281   13   13   26  134 59664240 13  6 10 12
+  NOTICE   main:     59664360           1           1       -7080   30.59050    
+   140.0860      0.6749616    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   24  134
+  NOTICE   main:     59664300           1           1       -7140   30.27637    
+   140.0292      0.6738616    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   24  134
+  NOTICE   main:     59664240           1           1       -7200   29.96896    
+   139.9796      0.6718270    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   23  133
+  NOTICE metpos: (mtime,ftime) -     59664060    59664420
+  NOTICE metinp: GDAS 1 3117   13   13   26  134 59664060 13  6 10  9
+  NOTICE   main:     59664180           1           1       -7260   29.66973    
+   139.9473      0.6698900    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   23  133
+  NOTICE   main:     59664120           1           1       -7320   29.38407    
+   139.9416      0.6688434    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   23  133
+  NOTICE   main:     59664060           1           1       -7380   29.11679    
+   139.9718      0.6689126    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   23  133
+  NOTICE metpos: (mtime,ftime) -     59663880    59664240
+  NOTICE metinp: GDAS 1 2953   13   13   26  134 59663880 13  6 10  6
+  NOTICE   main:     59664000           1           1       -7440   28.85265    
+   140.0297      0.6695341    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   22  134
+  NOTICE   main:     59663940           1           1       -7500   28.57166    
+   140.1031      0.6699651    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   22  134
+  NOTICE   main:     59663880           1           1       -7560   28.27170    
+   140.1925      0.6701426    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   22  134
+  NOTICE metpos: (mtime,ftime) -     59663700    59664060
+  NOTICE metinp: GDAS 1 2789   13   13   26  134 59663700 13  6 10  3
+  NOTICE   main:     59663820           1           1       -7620   27.96704    
+   140.2778      0.6696932    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   21  134
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   21  134 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   21  134
+  NOTICE metinp: GDAS 1 2953   13   13   21  134 59663880 13  6 10  6
+  NOTICE metinp: GDAS 1 2789   13   13   21  134 59663700 13  6 10  3
+  NOTICE   main:     59663760           1           1       -7680   27.66847    
+   140.3347      0.6682603    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   21  134
+  NOTICE   main:     59663700           1           1       -7740   27.36982    
+   140.3613      0.6658790    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   21  134
+  NOTICE metpos: (mtime,ftime) -     59663520    59663880
+  NOTICE metinp: GDAS 1 2625   13   13   21  134 59663520 13  6 10  0
+  NOTICE   main:     59663640           1           1       -7800   27.07104    
+   140.3747      0.6633962    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   21  134
+  NOTICE   main:     59663580           1           1       -7860   26.77237    
+   140.3914      0.6616671    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   20  134
+  NOTICE   main:     59663520           1           1       -7920   26.47004    
+   140.4098      0.6606194    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   20  134
+  NOTICE metpos: (mtime,ftime) -     59663340    59663700
+  NOTICE metinp: GDAS 1 2461   13   13   21  134 59663340 13  6  9 21
+  NOTICE   main:     59663460           1           1       -7980   26.14567    
+   140.4322      0.6599582    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   20  134
+  NOTICE   main:     59663400           1           1       -8040   25.78106    
+   140.4636      0.6593794    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   19  134
+  NOTICE   main:     59663340           1           1       -8100   25.37494    
+   140.4974      0.6588429    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   19  134
+  NOTICE metpos: (mtime,ftime) -     59663160    59663520
+  NOTICE metinp: GDAS 1 2297   13   13   21  134 59663160 13  6  9 18
+  NOTICE   main:     59663280           1           1       -8160   24.93474    
+   140.5225      0.6586834    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   18  134
+  NOTICE   main:     59663220           1           1       -8220   24.48138    
+   140.5427      0.6595848    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   18  134
+  NOTICE   main:     59663160           1           1       -8280   24.02634    
+   140.5603      0.6617024    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   18  134
+  NOTICE metpos: (mtime,ftime) -     59662980    59663340
+  NOTICE metinp: GDAS 1 2133   13   13   21  134 59662980 13  6  9 15
+  NOTICE   main:     59663100           1           1       -8340   23.56233    
+   140.5680      0.6628100    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   17  134
+  NOTICE   main:     59663040           1           1       -8400   23.07298    
+   140.5865      0.6611530    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   17  134
+  NOTICE   main:     59662980           1           1       -8460   22.54624    
+   140.6308      0.6577841    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   16  134
+  NOTICE metpos: (mtime,ftime) -     59662800    59663160
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   16  134 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   16  134
+  NOTICE metinp: GDAS 1 2133   13   13   16  134 59662980 13  6  9 15
+  NOTICE metinp: GDAS 1 1969   13   13   16  134 59662800 13  6  9 12
+  NOTICE   main:     59662920           1           1       -8520   21.99708    
+   140.6723      0.6542988    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   15  134
+  NOTICE   main:     59662860           1           1       -8580   21.43938    
+   140.7068      0.6513237    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   15  134
+  NOTICE   main:     59662800           1           1       -8640   20.87762    
+   140.7535      0.6471385    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   14  134
+  NOTICE metpos: (mtime,ftime) -     59662620    59662980
+  NOTICE metinp: GDAS 1 1805   13   13   16  134 59662620 13  6  9  9
+  NOTICE   main:     59662740           1           1       -8700   20.28990    
+   140.8039      0.6417778    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   14  134
+  NOTICE   main:     59662680           1           1       -8760   19.64268    
+   140.8625      0.6376097    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   13  134
+  NOTICE   main:     59662620           1           1       -8820   18.92780    
+   140.9425      0.6352903    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   12  134
+  NOTICE metpos: (mtime,ftime) -     59662440    59662800
+  NOTICE metinp: GDAS 1 1641   13   13   16  134 59662440 13  6  9  6
+  NOTICE   main:     59662560           1           1       -8880   18.17619    
+   140.9909      0.6362430    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   12  134
+  NOTICE   main:     59662500           1           1       -8940   17.42992    
+   140.9991      0.6390615    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   11  134
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13   11  134 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13   11  134
+  NOTICE metinp: GDAS 1 1805   13   13   11  134 59662620 13  6  9  9
+  NOTICE metinp: GDAS 1 1641   13   13   11  134 59662440 13  6  9  6
+  NOTICE   main:     59662440           1           1       -9000   16.67056    
+   140.9922      0.6404356    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13   10  134
+  NOTICE metpos: (mtime,ftime) -     59662260    59662620
+  NOTICE metinp: GDAS 1 1477   13   13   11  134 59662260 13  6  9  3
+  NOTICE   main:     59662410           1           1       -9030   16.29129    
+   140.9777      0.6406036    
+  NOTICE   main:     59662380           1           1       -9060   15.92966    
+   140.9557      0.6404130    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    9  134
+  NOTICE   main:     59662350           1           1       -9090   15.58532    
+   140.9303      0.6396052    
+  NOTICE   main:     59662320           1           1       -9120   15.25350    
+   140.9055      0.6381822    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    9  134
+  NOTICE   main:     59662260           1           1       -9180   14.59538    
+   140.8762      0.6349325    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    8  134
+  NOTICE metpos: (mtime,ftime) -     59662080    59662440
+  NOTICE metinp: GDAS 1 1313   13   13   11  134 59662080 13  6  9  0
+  NOTICE   main:     59662200           1           1       -9240   13.91755    
+   140.8714      0.6328443    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    7  134
+  NOTICE   main:     59662140           1           1       -9300   13.23334    
+   140.8814      0.6315867    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    7  134
+  NOTICE   main:     59662080           1           1       -9360   12.55051    
+   140.9241      0.6297721    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    6  134
+  NOTICE metpos: (mtime,ftime) -     59661900    59662260
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13    6  134 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13    6  134
+  NOTICE metinp: GDAS 1 1313   13   13    6  134 59662080 13  6  9  0
+  NOTICE metinp: GDAS 1 1149   13   13    6  134 59661900 13  6  8 21
+  NOTICE   main:     59662020           1           1       -9420   11.86095    
+   140.9808      0.6274800    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    5  134
+  NOTICE   main:     59661960           1           1       -9480   11.06340    
+   141.0299      0.6250198    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    5  135
+  NOTICE   main:     59661930           1           1       -9510   10.61015    
+   141.0407      0.6239963    
+  NOTICE   main:     59661900           1           1       -9540   10.16048    
+   141.0347      0.6234267    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    4  135
+  NOTICE metpos: (mtime,ftime) -     59661720    59662080
+  NOTICE metinp: GDAS 1  985   13   13    6  134 59661720 13  6  8 18
+  NOTICE   main:     59661870           1           1       -9570   9.709259    
+   141.0190      0.6229759    
+  NOTICE   main:     59661840           1           1       -9600   9.247464    
+   141.0008      0.6220400    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    3  135
+  NOTICE   main:     59661810           1           1       -9630   8.772029    
+   140.9798      0.6205868    
+  NOTICE   main:     59661780           1           1       -9660   8.285805    
+   140.9521      0.6190974    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    2  134
+  NOTICE   main:     59661750           1           1       -9690   7.795543    
+   140.9122      0.6178224    
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13    2  134 shift
+  NOTICE metgrd: (kg, xyr,xy1) -     1   13   13    2  134
+  NOTICE metinp: GDAS 1 1149   13   13    2  134 59661900 13  6  8 21
+  NOTICE metinp: GDAS 1  985   13   13    2  134 59661720 13  6  8 18
+  NOTICE   main:     59661720           1           1       -9720   7.313204    
+   140.8546      0.6167516    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  134
+  NOTICE metpos: (mtime,ftime) -     59661540    59661900
+  NOTICE metinp: GDAS 1  821   13   13    2  134 59661540 13  6  8 15
+  NOTICE   main:     59661690           1           1       -9750   6.862027    
+   140.7757      0.6160861    
+  NOTICE   main:     59661660           1           1       -9780   6.456009    
+   140.6776      0.6158986    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  134
+  NOTICE   main:     59661630           1           1       -9810   6.090838    
+   140.5618      0.6159995    
+  NOTICE   main:     59661600           1           1       -9840   5.762334    
+   140.4295      0.6163613    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  134
+  NOTICE   main:     59661540           1           1       -9900   5.186764    
+   140.1196      0.6182616    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  134
+  NOTICE metpos: (mtime,ftime) -     59661360    59661720
+  NOTICE metinp: GDAS 1  657   13   13    2  134 59661360 13  6  8 12
+  NOTICE   main:     59661480           1           1       -9960   4.742476    
+   139.7625      0.6210535    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  133
+  NOTICE   main:     59661420           1           1      -10020   4.449419    
+   139.3615      0.6234127    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  133
+  NOTICE   main:     59661360           1           1      -10080   4.284920    
+   138.8678      0.6262664    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  132
+  NOTICE metpos: (mtime,ftime) -     59661180    59661540
+  NOTICE metinp: GDAS 1  493   13   13    2  134 59661180 13  6  8  9
+  NOTICE   main:     59661300           1           1      -10140   4.210904    
+   138.3685      0.6274737    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  132
+  NOTICE   main:     59661240           1           1      -10200   4.214503    
+   137.8423      0.6264592    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  131
+  NOTICE   main:     59661180           1           1      -10260   4.243367    
+   137.2303      0.6264673    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  131
+  NOTICE metpos: (mtime,ftime) -     59661000    59661360
+  NOTICE metinp: GDAS 1  329   13   13    2  134 59661000 13  6  8  6
+  NOTICE   main:     59661120           1           1      -10320   4.240317    
+   136.4486      0.6233738    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  130
+  NOTICE   main:     59661090           1           1      -10350   4.260313    
+   136.0005      0.6239793    
+  NOTICE   main:     59661060           1           1      -10380   4.272466    
+   135.5337      0.6255296    
+  NOTICE advrng: (kg ,xyr,xy1) -  1   13   13    1  129
+  NOTICE metsub: (kg ,xyr,xy1) -     1   13   13    1  129 shift
+  NOTICE metsub: switch to global grid
+  NOTICE advpnt: (kg,nx,ny,nz) -     1  360  181   23
+  NOTICE metgrd: (kg, xyr,xy1) -     1  360  181    1    1
+  NOTICE metinp: GDAS 1  493  360  181    1    1 59661180 13  6  8  9
+  NOTICE metinp: GDAS 1  329  360  181    1    1 59661000 13  6  8  6
+  NOTICE   main:     59661030           1           1      -10410   4.249483    
+   135.0488      0.6267706    
+  NOTICE   main:     59661000           1           1      -10440   4.178504    
+   134.5018      0.6277182    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE metpos: (mtime,ftime) -     59660820    59661180
+  NOTICE metinp: GDAS 1  165  360  181    1    1 59660820 13  6  8  3
+  NOTICE   main:     59660970           1           1      -10470   4.079829    
+   133.8902      0.6306971    
+  NOTICE   main:     59660940           1           1      -10500   3.970947    
+   133.2654      0.6340402    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660910           1           1      -10530   3.826743    
+   132.6598      0.6369450    
+  NOTICE   main:     59660880           1           1      -10560   3.618698    
+   132.0700      0.6408600    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660850           1           1      -10590   3.344242    
+   131.4850      0.6456795    
+  NOTICE   main:     59660820           1           1      -10620   3.019085    
+   130.8875      0.6517054    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE metpos: (mtime,ftime) -     59660640    59661000
+  NOTICE metinp: GDAS 1    1  360  181    1    1 59660640 13  6  8  0
+  NOTICE   main:     59660790           1           1      -10650   2.623682    
+   130.2905      0.6566569    
+  NOTICE   main:     59660760           1           1      -10680   2.128948    
+   129.7253      0.6590244    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660730           1           1      -10710   1.550835    
+   129.2020      0.6611797    
+  NOTICE   main:     59660700           1           1      -10740   360.9083    
+   128.7195      0.6633534    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660699           1           1      -10741   360.8859    
+   128.7040      0.6634189    
+  NOTICE   main:     59660698           1           1      -10742   360.8635    
+   128.6884      0.6634842    
+  NOTICE   main:     59660697           1           1      -10743   360.8410    
+   128.6730      0.6635491    
+  NOTICE   main:     59660696           1           1      -10744   360.8184    
+   128.6575      0.6636136    
+  NOTICE   main:     59660695           1           1      -10745   360.7958    
+   128.6421      0.6636776    
+  NOTICE   main:     59660694           1           1      -10746   360.7732    
+   128.6267      0.6637411    
+  NOTICE   main:     59660693           1           1      -10747   360.7505    
+   128.6113      0.6638039    
+  NOTICE   main:     59660692           1           1      -10748   360.7278    
+   128.5960      0.6638660    
+  NOTICE   main:     59660691           1           1      -10749   360.7050    
+   128.5806      0.6639272    
+  NOTICE   main:     59660690           1           1      -10750   360.6821    
+   128.5653      0.6639875    
+  NOTICE   main:     59660689           1           1      -10751   360.6592    
+   128.5500      0.6640468    
+  NOTICE   main:     59660688           1           1      -10752   360.6362    
+   128.5347      0.6641051    
+  NOTICE   main:     59660687           1           1      -10753   360.6133    
+   128.5194      0.6641621    
+  NOTICE   main:     59660686           1           1      -10754   360.5902    
+   128.5042      0.6642178    
+  NOTICE   main:     59660685           1           1      -10755   360.5671    
+   128.4889      0.6642722    
+  NOTICE   main:     59660684           1           1      -10756   360.5439    
+   128.4737      0.6643251    
+  NOTICE   main:     59660683           1           1      -10757   360.5208    
+   128.4584      0.6643765    
+  NOTICE   main:     59660682           1           1      -10758   360.4975    
+   128.4431      0.6644262    
+  NOTICE   main:     59660681           1           1      -10759   360.4742    
+   128.4279      0.6644742    
+  NOTICE   main:     59660680           1           1      -10760   360.4509    
+   128.4126      0.6645203    
+  NOTICE   main:     59660679           1           1      -10761   360.4275    
+   128.3973      0.6645645    
+  NOTICE   main:     59660678           1           1      -10762   360.4040    
+   128.3820      0.6646066    
+  NOTICE   main:     59660677           1           1      -10763   360.3805    
+   128.3667      0.6646465    
+  NOTICE   main:     59660676           1           1      -10764   360.3569    
+   128.3514      0.6646842    
+  NOTICE   main:     59660675           1           1      -10765   360.3333    
+   128.3361      0.6647194    
+  NOTICE   main:     59660674           1           1      -10766   360.3095    
+   128.3207      0.6647521    
+  NOTICE   main:     59660673           1           1      -10767   360.2858    
+   128.3053      0.6647822    
+  NOTICE   main:     59660672           1           1      -10768   360.2619    
+   128.2899      0.6648096    
+  NOTICE   main:     59660671           1           1      -10769   360.2380    
+   128.2745      0.6648341    
+  NOTICE   main:     59660670           1           1      -10770   360.2141    
+   128.2590      0.6648556    
+  NOTICE   main:     59660669           1           1      -10771   360.1901    
+   128.2435      0.6648740    
+  NOTICE   main:     59660668           1           1      -10772   360.1660    
+   128.2280      0.6648892    
+  NOTICE   main:     59660667           1           1      -10773   360.1418    
+   128.2124      0.6649009    
+  NOTICE   main:     59660666           1           1      -10774   360.1176    
+   128.1968      0.6649091    
+  NOTICE   main:     59660665           1           1      -10775   360.0934    
+   128.1812      0.6649137    
+  NOTICE   main:     59660664           1           1      -10776   360.0690    
+   128.1655      0.6649145    
+  NOTICE   main:     59660663           1           1      -10777   360.0446    
+   128.1497      0.6649113    
+  NOTICE   main:     59660662           1           1      -10778   360.0201    
+   128.1339      0.6649041    
+  NOTICE   main:     59660661           1           1      -10779   359.9955    
+   128.1181      0.6648934    
+  NOTICE   main:     59660660           1           1      -10780   359.9709    
+   128.1022      0.6648839    
+  NOTICE   main:     59660659           1           1      -10781   359.9462    
+   128.0864      0.6648795    
+  NOTICE   main:     59660658           1           1      -10782   359.9214    
+   128.0706      0.6648805    
+  NOTICE   main:     59660657           1           1      -10783   359.8967    
+   128.0547      0.6648870    
+  NOTICE   main:     59660656           1           1      -10784   359.8719    
+   128.0389      0.6648995    
+  NOTICE   main:     59660655           1           1      -10785   359.8470    
+   128.0231      0.6649183    
+  NOTICE   main:     59660654           1           1      -10786   359.8221    
+   128.0073      0.6649436    
+  NOTICE   main:     59660653           1           1      -10787   359.7971    
+   127.9915      0.6649771    
+  NOTICE   main:     59660652           1           1      -10788   359.7721    
+   127.9757      0.6650218    
+  NOTICE   main:     59660651           1           1      -10789   359.7472    
+   127.9599      0.6650785    
+  NOTICE   main:     59660650           1           1      -10790   359.7222    
+   127.9442      0.6651470    
+  NOTICE   main:     59660649           1           1      -10791   359.6972    
+   127.9285      0.6652269    
+  NOTICE   main:     59660648           1           1      -10792   359.6723    
+   127.9129      0.6653178    
+  NOTICE   main:     59660647           1           1      -10793   359.6473    
+   127.8972      0.6654196    
+  NOTICE   main:     59660646           1           1      -10794   359.6223    
+   127.8817      0.6655317    
+  NOTICE   main:     59660645           1           1      -10795   359.5974    
+   127.8661      0.6656538    
+  NOTICE   main:     59660644           1           1      -10796   359.5723    
+   127.8506      0.6657857    
+  NOTICE   main:     59660643           1           1      -10797   359.5473    
+   127.8351      0.6659268    
+  NOTICE   main:     59660642           1           1      -10798   359.5223    
+   127.8196      0.6660769    
+  NOTICE   main:     59660641           1           1      -10799   359.4973    
+   127.8041      0.6662356    
+  NOTICE   main:     59660640           1           1      -10800   359.4722    
+   127.7887      0.6664025    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE metpos: (kgx,kt1,kt2) -            1           2           1
+  NOTICE metpos: (mtime,ftime) -     59660460    59660820
+  NOTICE metinp: GDAS 1 9021  360  181    1    1 59660460 13  6  7 21
+  NOTICE   main:     59660610           1           1      -10830   358.7226    
+   127.3680      0.6730676    
+  NOTICE   main:     59660580           1           1      -10860   357.9846    
+   127.0335      0.6811900    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660550           1           1      -10890   357.2569    
+   126.7787      0.6863068    
+  NOTICE   main:     59660520           1           1      -10920   356.5201    
+   126.5921      0.6873614    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660490           1           1      -10950   355.7710    
+   126.4535      0.6879578    
+  NOTICE   main:     59660460           1           1      -10980   354.9965    
+   126.3567      0.6866316    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE metpos: (mtime,ftime) -     59660280    59660640
+  NOTICE metinp: GDAS 1 8857  360  181    1    1 59660280 13  6  7 18
+  NOTICE   main:     59660440           1           1      -11000   354.4714    
+   126.3216      0.6850837    
+  NOTICE metpos: closed unit -            1           2        1001
+  NOTICE   main:     59660420           1           1      -11020   353.9529    
+   126.3145      0.6843835    
+  NOTICE   main:     59660400           1           1      -11040   353.4445    
+   126.3326      0.6842815    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660380           1           1      -11060   352.9486    
+   126.3734      0.6844450    
+  NOTICE   main:     59660360           1           1      -11080   352.4648    
+   126.4323      0.6846219    
+  NOTICE   main:     59660340           1           1      -11100   351.9932    
+   126.5062      0.6845151    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660310           1           1      -11130   351.3040    
+   126.6460      0.6838285    
+  NOTICE   main:     59660280           1           1      -11160   350.6281    
+   126.8265      0.6821259    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE metpos: (mtime,ftime) -     59660100    59660460
+  NOTICE metinp: GDAS 1 8693  360  181    1    1 59660100 13  6  7 15
+  NOTICE   main:     59660250           1           1      -11190   349.9583    
+   127.0561      0.6780859    
+  NOTICE   main:     59660220           1           1      -11220   349.3241    
+   127.3275      0.6718348    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660190           1           1      -11250   348.7399    
+   127.6367      0.6647400    
+  NOTICE   main:     59660160           1           1      -11280   348.1880    
+   127.9983      0.6576038    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660130           1           1      -11310   347.6796    
+   128.4191      0.6505771    
+  NOTICE   main:     59660100           1           1      -11340   347.2335    
+   128.9094      0.6426105    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE metpos: (mtime,ftime) -     59659920    59660280
+  NOTICE metinp: GDAS 1 8529  360  181    1    1 59659920 13  6  7 12
+  NOTICE   main:     59660070           1           1      -11370   346.8427    
+   129.4556      0.6341515    
+  NOTICE   main:     59660040           1           1      -11400   346.5040    
+   130.0217      0.6262760    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59660010           1           1      -11430   346.1676    
+   130.5857      0.6199304    
+  NOTICE   main:     59659980           1           1      -11460   345.8439    
+   131.1528      0.6149057    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE   main:     59659950           1           1      -11490   345.6077    
+   131.7471      0.6100079    
+  NOTICE   main:     59659920           1           1      -11520   345.4432    
+   132.3572      0.6053624    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE metpos: (mtime,ftime) -     59659740    59660100
+  NOTICE metinp: GDAS 1 8365  360  181    1    1 59659740 13  6  7  9
+  NOTICE   main:     59659890           1           1      -11550   345.3346    
+   132.9747      0.6005737    
+  NOTICE   main:     59659860           1           1      -11580   345.2762    
+   133.5977      0.5954291    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advpnt: trajectory above data domain
+  Trajectory sigma pt:   0.5901921    
+  Top of model domain:   0.5904000    
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1
+  NOTICE advrng: (kg ,xyr,xy1) -  1  360  181    1    1

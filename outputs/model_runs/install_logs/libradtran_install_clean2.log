@@ -1,0 +1,818 @@
+for dir in src_py libsrc_c libsrc_f src examples doc data GUI; do make -C $dir install || exit $?; done
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/src_py'
+make[1]: Nothing to be done for 'install'.
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/src_py'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/libsrc_c'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib
+rm -f /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib/libRadtran_c.a
+/usr/bin/install -c -m 644 ../lib/libRadtran_c.a /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib/libRadtran_c.a
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/include/libRadtran
+/usr/bin/install -c -m 644 alis.h allocnd.h ambralsfor.h ascii.h bandec.h bpdf.h cdisort.h cnv.h common_math.h triangle_surface.h c_tzs.h equation.h errors.h fortran_and_c.h function.h GLmystic.h integrat.h lidar.h linear.h locate.h matrix_operations.h miecalc.h misc.h mystic_3d.h mystic.h nca.h netCDF_surface.h netCDF_functions.h numeric.h ocean.h phasetable.h rayleigh.h raytracing.h regress.h rodents.h schwarzschild.h snow.h sofi.h specrend_uvspec.h spl.h sslidar.h sun.h sunpos.h table.h tribox3.h twomaxrnd.h dynamic_twostream.h dynamic_tenstream.h twostrebe.h uvspecrandom.h vroom.h wavelength.h wcloud3d.h   Corefinder.h  Stack.h  LinArray.h  yang56.h  sos.h  twomaxrnd3C.h /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/include/libRadtran
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/libsrc_c'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/libsrc_f'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib
+rm -f /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib/libRadtran_f.a
+/usr/bin/install -c -m 644 ../lib/libRadtran_f.a /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib/libRadtran_f.a
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/include/libRadtran
+/usr/bin/install -c -m 644 f77-uscore.h /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/include/libRadtran
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/libsrc_f'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/src'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/bin
+/usr/bin/install -c  ../bin/angres ../bin/cldprp ../bin/conv ../bin/integrate ../bin/make_angresfunc ../bin/make_slitfunction ../bin/mie ../bin/noon ../bin/phase ../bin/plkavg ../bin/pmom ../bin/read_Stamnes_tab ../bin/snowalbedo ../bin/sofi ../bin/spline ../bin/ssradar ../bin/sza2time ../bin/time2sza ../bin/uvspec ../bin/uvspecfunction ../bin/uvspec_mpi ../bin/vac2air ../bin/vrs_ocean_albedo ../bin/zenith    /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/bin
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/src'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples'
+for dir in GUI mc_solar_forward mc_thermal_backward mc_thermal_forward test_mie tests triangular_srfc write_optical_properties ; do make -C $dir all || exit $?; done
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI'
+for dir in lbl_O2A mc_clear profile_1D_wc profile_1D_wc_cooling single_scattering_lidar spectrum_terrestrial_sbdart profile_1D_wc_heating spectrum_UV radiance_principal_plane spectrum_sciamachy spectrum_solar_sbdart spectrum_GOME spectrum_flex brightness_msg transmittance_reptran spectrum_terrestrial_reptran radiance_sentinel radiance_sentinel_sunglint; do make -C $dir all || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/lbl_O2A'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/lbl_O2A'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/mc_clear'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/mc_clear'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc_cooling'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc_cooling'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/single_scattering_lidar'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/single_scattering_lidar'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_terrestrial_sbdart'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_terrestrial_sbdart'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc_heating'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc_heating'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_UV'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_UV'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_principal_plane'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_principal_plane'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_sciamachy'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_sciamachy'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_solar_sbdart'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_solar_sbdart'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_GOME'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_GOME'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_flex'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_flex'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/brightness_msg'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/brightness_msg'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/transmittance_reptran'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/transmittance_reptran'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_terrestrial_reptran'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_terrestrial_reptran'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_sentinel'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_sentinel'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_sentinel_sunglint'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_sentinel_sunglint'
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_solar_forward'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_solar_forward'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_thermal_backward'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_thermal_backward'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_thermal_forward'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_thermal_forward'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/test_mie'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/test_mie'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/tests'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/tests'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc'
+for dir in pano_flat_surface_solar pano_flat_surface_thermal pano_vertical_wall_solar pano_vertical_wall_thermal forward_flat_surface forward_flat_surface_thermal ; do make -C $dir all || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_flat_surface_solar'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_flat_surface_solar'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_flat_surface_thermal'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_flat_surface_thermal'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_vertical_wall_solar'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_vertical_wall_solar'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_vertical_wall_thermal'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_vertical_wall_thermal'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/forward_flat_surface'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/forward_flat_surface'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/forward_flat_surface_thermal'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/forward_flat_surface_thermal'
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/write_optical_properties'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/write_optical_properties'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples/
+/usr/bin/install -c -m 644 CLDGEN.INP J_UVSPEC.INP MIE_1.INP MIE_2.INP SSRADAR.INP UVSPEC_AEROSOL.INP UVSPEC_AEROSOL_MOMENTS.INP UVSPEC_AEROSOL_OPAC.INP UVSPEC_AEROSOL_REFRAC.INP UVSPEC_AVHRR_SOLAR_CH1.INP UVSPEC_AVHRR_SOLAR_CH2.INP UVSPEC_AVHRR_SOLAR_CH3.INP UVSPEC_AVHRR_THERMAL_CH3.INP UVSPEC_AVHRR_THERMAL_CH4.INP UVSPEC_AVHRR_THERMAL_CH5.INP UVSPEC_BRDF.INP UVSPEC_BRDF_AMBRALS.INP UVSPEC_BRDF_AMBRALS_FILE.INP UVSPEC_BRDF_HAPKE.INP UVSPEC_BRDF_ROSSLI.INP UVSPEC_BRDF_ROSSLI_FILE.INP UVSPEC_CLEAR.INP UVSPEC_CLOUDCOVER.INP UVSPEC_CLOUDCOVER_REDISTRIBUTION.INP UVSPEC_COOLING_IPA.INP UVSPEC_DISORT.INP UVSPEC_DTS_SOLAR.INP UVSPEC_DTS_THERM.INP UVSPEC_FDISORT2.INP UVSPEC_FILTER_SOLAR.INP UVSPEC_FILTER_THERMAL.INP UVSPEC_FLUORESCENCE.INP UVSPEC_FTWOSTR.INP UVSPEC_FULIOU.INP UVSPEC_FULIOU_IC.INP UVSPEC_FULIOU_THERMAL.INP UVSPEC_HEATING_IPA.INP UVSPEC_HEAT_NCA2016.INP UVSPEC_HEAT_NCA2019_CUBOID.INP UVSPEC_HEAT_NCA2019_TRIANGLE.INP UVSPEC_HIMALAJA.INP UVSPEC_IC_BAUM.INP UVSPEC_IC_WC.INP UVSPEC_IPA_CK.INP UVSPEC_KATO.INP UVSPEC_KATO2.INP UVSPEC_LOWTRAN_SOLAR.INP UVSPEC_LOWTRAN_THERMAL.INP UVSPEC_MC.INP UVSPEC_MC_ABS1D.INP UVSPEC_MC_ABS1D_THERMAL.INP UVSPEC_MC_ABS3D.INP UVSPEC_MC_ABS3D_AFGLUS.INP UVSPEC_MC_ABS3D_AFGLUS3D.INP UVSPEC_MC_ABS3D_THERMAL.INP UVSPEC_MC_AERIS_EDN.INP UVSPEC_MC_ALBEDO2D_SPECTRAL.INP UVSPEC_MC_AMBRALS_SPECTRAL_FILE.INP UVSPEC_MC_BACKWARD_BPDF.INP UVSPEC_MC_BACKWARD_EDIR.INP UVSPEC_MC_BACKWARD_EDN.INP UVSPEC_MC_BACKWARD_EUP.INP UVSPEC_MC_BACKWARD_FDIR.INP UVSPEC_MC_BACKWARD_FDN.INP UVSPEC_MC_BACKWARD_FILE.INP UVSPEC_MC_BACKWARD_FUP.INP UVSPEC_MC_BACKWARD_HEAT_HYBRID.INP UVSPEC_MC_BACKWARD_POL.INP UVSPEC_MC_BACKWARD_SPECTRAL.INP UVSPEC_MC_BACKWARD_THERMAL_ABS.INP UVSPEC_MC_BACKWARD_THERMAL_ACT.INP UVSPEC_MC_BACKWARD_THERMAL_EMIS.INP UVSPEC_MC_BOXAIRMASS.INP UVSPEC_MC_BPDF.INP UVSPEC_MC_CAM_POLARIZED.INP UVSPEC_MC_CLOUDGLINT.INP UVSPEC_MC_COHERENT_BACKSCATTER.INP UVSPEC_MC_CORE.INP UVSPEC_MC_CORE_INPUT.INP UVSPEC_MC_DELTASCALING.INP UVSPEC_MC_EARTHSHINE.INP UVSPEC_MC_IRRADIANCE.INP UVSPEC_MC_JACOBIAN_EDN.INP UVSPEC_MC_JACOBIAN_NOVROOM.INP UVSPEC_MC_JACOBIAN_VROOM.INP UVSPEC_MC_LIDAR.INP UVSPEC_MC_POL.INP UVSPEC_MC_RAD.INP UVSPEC_MC_RADAR.INP UVSPEC_MC_RAYTRACING.INP UVSPEC_MC_RGB_PANORAMA_FILE.INP UVSPEC_MC_SPECTRAL.INP UVSPEC_MC_SPECTRAL_REPTRAN.INP UVSPEC_MC_SPHERICAL.INP UVSPEC_MC_SPHERICAL3D_HAMSTER.INP UVSPEC_MC_SUNPHOTOMETER.INP UVSPEC_MC_SUNSHAPE.INP UVSPEC_MC_VROOM.INP UVSPEC_MONO.INP UVSPEC_OVERLAP_MAX.INP UVSPEC_OVERLAP_MAXRAND.INP UVSPEC_OVERLAP_RAND.INP UVSPEC_PROFILES1.INP UVSPEC_PROFILES2.INP UVSPEC_PROFILES3.INP UVSPEC_PROFILES4.INP UVSPEC_RADIANCES.INP UVSPEC_RADIOSONDE.INP UVSPEC_RAMAN.INP UVSPEC_REDISTRIBUTION.INP UVSPEC_REF1.INP UVSPEC_REF2.INP UVSPEC_REF3.INP UVSPEC_REPINT_SOLAR.INP UVSPEC_REPINT_THERMAL.INP UVSPEC_REPTRAN_CHANNEL_THERMAL.INP UVSPEC_REPTRAN_SOLAR.INP UVSPEC_REPTRAN_THERMAL.INP UVSPEC_RODENTS.INP UVSPEC_RODENTS_ZOUT.INP UVSPEC_RODENTS_ZOUT_THERMAL.INP UVSPEC_SATURATE_CLOUDS_WC_IC_COLUMN_A.INP UVSPEC_SATURATE_CLOUDS_WC_IC_COLUMN_B.INP UVSPEC_SATURATE_CLOUDS_WC_IC_COLUMN_C.INP UVSPEC_SCIA.INP UVSPEC_SCIA_APPROX.INP UVSPEC_SDISORT.INP UVSPEC_SIMPLE.INP UVSPEC_SO2.INP UVSPEC_SOS.INP UVSPEC_SPHER_ALB.INP UVSPEC_SSLIDAR.INP UVSPEC_SSLIDAR_POL.INP UVSPEC_TRANSMITTANCE_WL_FILE.INP UVSPEC_TWOMAXRND.INP UVSPEC_TWOMAXRND3C.INP UVSPEC_TWOMAXRND3CWCIC.INP UVSPEC_TWOMAXRNDWCIC.INP UVSPEC_TWOSTR.INP UVSPEC_TWOSTREBE.INP UVSPEC_TWOSTRPP.INP UVSPEC_TZS.INP UVSPEC_TZS_CHANNEL.INP UVSPEC_WC.INP UVSPEC_WC_IC_IPA_FILES.INP UVSPEC_WC_IPA.INP UVSPEC_WC_IPA_FILES.INP UVSPEC_WC_IPA_FILES_REDISTRIBUTION.INP UVSPEC_WC_MIE.INP UVSPEC_WC_MOMENTS.INP AMF.OUT AMF_BRO.OUT AMF_HCHO.OUT ANGRES.OUT J.OUT SSRADAR.OUT UVSPEC_AEROSOL.OUT UVSPEC_AEROSOL_MOMENTS.OUT UVSPEC_AEROSOL_OPAC.OUT UVSPEC_AEROSOL_REFRAC.OUT UVSPEC_AVHRR_SOLAR_CH1.OUT UVSPEC_AVHRR_SOLAR_CH2.OUT UVSPEC_AVHRR_SOLAR_CH3.OUT UVSPEC_AVHRR_THERMAL_CH3.OUT UVSPEC_AVHRR_THERMAL_CH4.OUT UVSPEC_AVHRR_THERMAL_CH5.OUT UVSPEC_BRDF.OUT UVSPEC_BRDF_AMBRALS.OUT UVSPEC_BRDF_AMBRALS_FILE.OUT UVSPEC_BRDF_HAPKE.OUT UVSPEC_BRDF_ROSSLI.OUT UVSPEC_BRDF_ROSSLI_FILE.OUT UVSPEC_CLEAR.OUT UVSPEC_CLOUDCOVER.OUT UVSPEC_COOLING_IPA.OUT UVSPEC_DISORT.OUT UVSPEC_DTS_SOLAR.OUT UVSPEC_DTS_THERM.OUT UVSPEC_FDISORT2.OUT UVSPEC_FILTER_SOLAR.OUT UVSPEC_FILTER_THERMAL.OUT UVSPEC_FLUORESCENCE.OUT UVSPEC_FTWOSTR.OUT UVSPEC_FULIOU.OUT UVSPEC_FULIOU_IC.OUT UVSPEC_FULIOU_THERMAL.OUT UVSPEC_HEATING_IPA.OUT UVSPEC_HEAT_NCA2016.OUT UVSPEC_HEAT_NCA2019_CUBOID.OUT UVSPEC_HEAT_NCA2019_TRIANGLE.OUT UVSPEC_HIMALAJA.OUT UVSPEC_IC_BAUM.OUT UVSPEC_IC_WC.OUT UVSPEC_IPA_CK.OUT UVSPEC_KATO.OUT UVSPEC_KATO2.OUT UVSPEC_LOWTRAN_SOLAR.OUT UVSPEC_LOWTRAN_THERMAL.OUT UVSPEC_MC.OUT UVSPEC_MC_ABS1D.OUT UVSPEC_MC_ABS1D_THERMAL.OUT UVSPEC_MC_AERIS_EDN.OUT UVSPEC_MC_ALBEDO2D_SPECTRAL.OUT UVSPEC_MC_AMBRALS_SPECTRAL_FILE.OUT UVSPEC_MC_BACKWARD_EDIR.OUT UVSPEC_MC_BACKWARD_EDN.OUT UVSPEC_MC_BACKWARD_EUP.OUT UVSPEC_MC_BACKWARD_FDIR.OUT UVSPEC_MC_BACKWARD_FDN.OUT UVSPEC_MC_BACKWARD_FILE.OUT UVSPEC_MC_BACKWARD_FUP.OUT UVSPEC_MC_BACKWARD_HEAT_HYBRID.OUT UVSPEC_MC_BACKWARD_THERMAL_ABS.OUT UVSPEC_MC_BACKWARD_THERMAL_ACT.OUT UVSPEC_MC_BACKWARD_THERMAL_EMIS.OUT UVSPEC_MC_BOXAIRMASS.OUT UVSPEC_MC_BPDF.OUT UVSPEC_MC_CAM_POLARIZED.OUT UVSPEC_MC_CLOUDGLINT.OUT UVSPEC_MC_COHERENT_BACKSCATTER.OUT UVSPEC_MC_CORE.OUT UVSPEC_MC_DELTASCALING.OUT UVSPEC_MC_EARTHSHINE.OUT UVSPEC_MC_IRRADIANCE.OUT UVSPEC_MC_JACOBIAN_EDN.OUT UVSPEC_MC_JACOBIAN_NOVROOM.OUT UVSPEC_MC_JACOBIAN_VROOM.OUT UVSPEC_MC_LIDAR.OUT UVSPEC_MC_POL.OUT UVSPEC_MC_RAD.OUT UVSPEC_MC_RADAR.OUT UVSPEC_MC_RAYTRACING.OUT UVSPEC_MC_RGB_PANORAMA_FILE.OUT UVSPEC_MC_SPECTRAL.OUT UVSPEC_MC_SPECTRAL_REPTRAN.OUT UVSPEC_MC_SPHERICAL.OUT UVSPEC_MC_SPHERICAL3D_HAMSTER.OUT UVSPEC_MC_SUNPHOTOMETER.OUT UVSPEC_MC_SUNSHAPE.OUT UVSPEC_MC_VROOM.OUT UVSPEC_OVERLAP_MAX.OUT UVSPEC_OVERLAP_MAXRAND.OUT UVSPEC_OVERLAP_RAND.OUT UVSPEC_PROFILES1.OUT UVSPEC_PROFILES2.OUT UVSPEC_PROFILES3.OUT UVSPEC_PROFILES4.OUT UVSPEC_RADIANCES.OUT UVSPEC_RADIOSONDE.OUT UVSPEC_RAMAN.OUT UVSPEC_REPINT_SOLAR.OUT UVSPEC_REPINT_THERMAL.OUT UVSPEC_REPTRAN_CHANNEL_THERMAL.OUT UVSPEC_REPTRAN_SOLAR.OUT UVSPEC_REPTRAN_THERMAL.OUT UVSPEC_REPTRAN_THERMAL_INT.OUT UVSPEC_RODENTS.OUT UVSPEC_RODENTS_ZOUT.OUT UVSPEC_RODENTS_ZOUT_THERMAL.OUT UVSPEC_SATURATE_CLOUDS_WC_IC_COLUMN_A.OUT UVSPEC_SATURATE_CLOUDS_WC_IC_COLUMN_B.OUT UVSPEC_SATURATE_CLOUDS_WC_IC_COLUMN_C.OUT UVSPEC_SCIA.OUT UVSPEC_SCIA_APPROX.OUT UVSPEC_SDISORT.OUT UVSPEC_SIMPLE.OUT UVSPEC_SO2.OUT UVSPEC_SOS.OUT UVSPEC_SPHER_ALB.OUT UVSPEC_SSLIDAR.OUT UVSPEC_SSLIDAR_POL.OUT UVSPEC_TRANSMITTANCE_WL_FILE.OUT UVSPEC_TWOMAXRND.OUT UVSPEC_TWOMAXRND3C.OUT UVSPEC_TWOMAXRND3CWCIC.OUT UVSPEC_TWOMAXRNDWCIC.OUT UVSPEC_TWOSTR.OUT UVSPEC_TWOSTREBE.OUT UVSPEC_TWOSTRPP.OUT UVSPEC_TZS.OUT UVSPEC_TZS_CHANNEL.OUT UVSPEC_WC.OUT UVSPEC_WC_IC_IPA_FILES.OUT UVSPEC_WC_IPA.OUT UVSPEC_WC_IPA_FILES.OUT UVSPEC_WC_MIE.OUT UVSPEC_WC_MOMENTS.OUT AERIS_SCALE_TAU.DAT AERO_MOMENTS.DAT AERO_SIZEDIST.DAT AERO_TAU.DAT AFGLMS50.DAT AFGLT50.DAT AFGLT_50KM_CO2.DAT AFGLT_50KM_CO2_MOD.DAT AFGLT_50KM_O3.DAT AFGLT_50KM_O3_MOD.DAT AFGLT_50KM_RH.DAT AFGLT_50KM_RH_MOD.DAT AFGLUS_BOXAIRMASS.DAT ANGRES_1_ANG.DAT ANGRES_RADDIS_1.DAT ATMOSPHERE_IPA.DAT CF.DAT CORE_INPUT.DAT IC.DAT IC50_A_R.DAT IC50_B_R.DAT IC50_C_R.DAT ICCOMPLEX.DAT ICCOMPLEXTHIN.DAT IC_REDISTRIBUTION.DAT MC_JACOBIAN_AERTAU.DAT MC_JACOBIAN_MOLABS.DAT MC_JACOBIAN_MOLSCA.DAT RAY.DAT RH50_A_WC_IC.DAT RH50_B_WC_IC.DAT RH50_C_WC_IC.DAT SCIA_SLIT.DAT SCIA_TRANS.DAT SPHER3D_GRID.DAT TRANSMITTANCE_WL.DAT TRI_SLIT.DAT UNIT_SUN.DAT UVSPEC_ALBEDO.DAT UVSPEC_ALBEDO_GRASS.DAT UVSPEC_ALBEDO_SNOW.DAT UVSPEC_BRDF_AMBRALS_FILE.DAT UVSPEC_MC_ALB.DAT UVSPEC_MC_ALBEDO2D_SPECTRAL_FILE.DAT UVSPEC_MC_ALBEDO2D_TYPE.DAT UVSPEC_MC_AMBRALS_SPECTRAL_FILE.DAT UVSPEC_MC_AMBRALS_TYPE.DAT UVSPEC_MC_ATM.DAT UVSPEC_MC_BACKWARD_HEAT_WC.DAT UVSPEC_MC_ELEV.DAT UVSPEC_MC_IC_LIDAR.DAT UVSPEC_MC_LIDAR_FILE.DAT UVSPEC_MC_RADAR_FILE.DAT UVSPEC_MC_RADAR_WC.DAT UVSPEC_MC_RGB_PANORAMA_ANGLES2x3.DAT UVSPEC_MC_SAMPLE.DAT UVSPEC_MC_SPECTRAL_ATM.DAT UVSPEC_MC_SPECTRAL_MOLTAU.DAT UVSPEC_MC_SPECTRAL_WVL.DAT UVSPEC_MC_THERMAL_WC.DAT UVSPEC_MC_WC.DAT UVSPEC_MC_WC_LIDAR.DAT UVSPEC_MC_WC_VROOM.DAT UVSPEC_TRANSMITTANCE_WL.DAT UVSPEC_TRANSMITTANCE_WL_3DABS.DAT UVSPEC_WC_IPA3D.DAT WC.DAT WC3D_2x2_EMPTY.DAT WC50.DAT WC50_A.DAT WC50_A_R.DAT WC50_B.DAT WC50_B_R.DAT WC50_C.DAT WC50_C_R.DAT WCCLOUDFRACTION.DAT WCCOMPLEX.DAT WCCOMPLEXTHIN.DAT WCLOUD3D.IPA.DAT WCSIMPLE.DAT WC_CB.DAT WC_CORE.DAT WC_REDISTRIBUTION.DAT WC_THIN.DAT AMF_atmmod.dat AMF_bro_mat_am_1a_uvspec.dat AMF_hcho_pro_uvspec.dat AMF_no2_pro_1a_uvspec.dat AMF_o3_pro_1a_uvspec.dat AMF_pres_temp_1a_uvspec.dat AMF_sza_am_1a.dat J_ATM.dat UVSPEC_RAMAN_WC.dat afglms.dat extra.dat icvroom.dat onelayer.dat phase.dat pmom.dat profile_mol3d_dummy.dat radio.dat radiosonde_afglt_rh.dat radiosonde_afglus.dat wc1.dat wc1D.dat wc2.dat wc3D.dat wc3Dneu.dat wc_no_clouds_20x10_10mu.dat wcneu.dat wcthin.dat UVSPEC_MC_RADAR_MOLTAU.NC WCSIMPLE_NETCDF_1.NC WCSIMPLE_NETCDF_2.NC WCSIMPLE_NETCDF_3.NC UVSPEC_FLUORESCENCE_arts-640-810.nc mc.spc.nc UVSPEC_TRANSMITTANCE_MOL_TAU_FILE_AFGLMS.09000.3wvn.cdf wc.gamma_007.0.mie.cdf wc.triangular_002.0.mie.cdf KTROP.UVSPEC MLS70.UVSPEC J_UVSPEC.ALB UVSPEC_MC_BACKWARD_FILE.ALB UVSPEC_MC_BACKWARD_FILE.RAYS AERO_050.LAYER AERO_085.LAYER NULL.LAYER AMF_bro_025.xs AMF_hcho.xs AMF_no2_025.xs AMF_o3_025.xs IC.001.mie WC.001.mie MIE_ICE.tab.gg MIE_ICE.tab.qext MIE_ICE.tab.ssa AFGLUS.10KM AFGLUS.70KM AERO_FILES IC_IPA_FILES_R README UVSPEC_FLUORESCENCE.FLU UVSPEC_FLUORESCENCE.TOC UVSPEC_FLUORESCENCE_kurucz_640.0_810.0.dat_vac_0.01_0.01 UVSPEC_FLUORESCENCE_kurucz_677_810_trans_0.01 UVSPEC_LOWTRAN_THERMAL.TRANS UVSPEC_SO2_TRANS WC_IPA_FILES WC_IPA_FILES_R  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples/
+for dir in GUI mc_solar_forward mc_thermal_backward mc_thermal_forward test_mie tests triangular_srfc write_optical_properties ; do make -C $dir install || exit $?; done
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI'
+for dir in lbl_O2A mc_clear profile_1D_wc profile_1D_wc_cooling single_scattering_lidar spectrum_terrestrial_sbdart profile_1D_wc_heating spectrum_UV radiance_principal_plane spectrum_sciamachy spectrum_solar_sbdart spectrum_GOME spectrum_flex brightness_msg transmittance_reptran spectrum_terrestrial_reptran radiance_sentinel radiance_sentinel_sunglint; do make -C $dir all || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/lbl_O2A'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/lbl_O2A'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/mc_clear'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/mc_clear'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc_cooling'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc_cooling'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/single_scattering_lidar'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/single_scattering_lidar'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_terrestrial_sbdart'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_terrestrial_sbdart'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc_heating'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/profile_1D_wc_heating'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_UV'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_UV'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_principal_plane'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_principal_plane'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_sciamachy'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_sciamachy'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_solar_sbdart'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_solar_sbdart'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_GOME'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_GOME'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_flex'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_flex'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/brightness_msg'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/brightness_msg'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/transmittance_reptran'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/transmittance_reptran'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_terrestrial_reptran'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/spectrum_terrestrial_reptran'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_sentinel'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_sentinel'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_sentinel_sunglint'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI/radiance_sentinel_sunglint'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//GUI
+/usr/bin/install -c -m 644 README make_example.py /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//GUI
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/GUI'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_solar_forward'
+for dir in ; do make -C $dir all || exit $?; done
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//mc_solar_forward
+/usr/bin/install -c -m 644 afglus.dat IC1D.DAT WC1D.DAT MC_SOLAR_CKFU_HR.INP MC_SOLAR_CKFU_HR.OUT  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//mc_solar_forward
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_solar_forward'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_thermal_backward'
+for dir in ; do make -C $dir all || exit $?; done
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//mc_thermal_backward
+/usr/bin/install -c -m 644 IC1D.DAT WC1D.DAT DISORT.INP MC_emabs_0.000.EDN.INP MC_emabs_0.000.EUP.INP MC_emabs_0.000.HEAT.INP MC_emabs_1.000.EDN.INP MC_emabs_1.000.EUP.INP MC_emabs_1.000.HEAT.INP MC_emabs_10.000.EDN.INP MC_emabs_10.000.EUP.INP MC_emabs_10.000.HEAT.INP MC_emabs_11.000.EDN.INP MC_emabs_11.000.EUP.INP MC_emabs_11.000.HEAT.INP MC_emabs_12.000.EDN.INP MC_emabs_12.000.EUP.INP MC_emabs_12.000.HEAT.INP MC_emabs_13.000.EDN.INP MC_emabs_13.000.EUP.INP MC_emabs_13.000.HEAT.INP MC_emabs_14.000.EDN.INP MC_emabs_14.000.EUP.INP MC_emabs_14.000.HEAT.INP MC_emabs_15.000.EDN.INP MC_emabs_15.000.EUP.INP MC_emabs_15.000.HEAT.INP MC_emabs_16.000.EDN.INP MC_emabs_16.000.EUP.INP MC_emabs_16.000.HEAT.INP MC_emabs_17.000.EDN.INP MC_emabs_17.000.EUP.INP MC_emabs_17.000.HEAT.INP MC_emabs_18.000.EDN.INP MC_emabs_18.000.EUP.INP MC_emabs_18.000.HEAT.INP MC_emabs_19.000.EDN.INP MC_emabs_19.000.EUP.INP MC_emabs_19.000.HEAT.INP MC_emabs_2.000.EDN.INP MC_emabs_2.000.EUP.INP MC_emabs_2.000.HEAT.INP MC_emabs_3.000.EDN.INP MC_emabs_3.000.EUP.INP MC_emabs_3.000.HEAT.INP MC_emabs_4.000.EDN.INP MC_emabs_4.000.EUP.INP MC_emabs_4.000.HEAT.INP MC_emabs_5.000.EDN.INP MC_emabs_5.000.EUP.INP MC_emabs_5.000.HEAT.INP MC_emabs_6.000.EDN.INP MC_emabs_6.000.EUP.INP MC_emabs_6.000.HEAT.INP MC_emabs_7.000.EDN.INP MC_emabs_7.000.EUP.INP MC_emabs_7.000.HEAT.INP MC_emabs_8.000.EDN.INP MC_emabs_8.000.EUP.INP MC_emabs_8.000.HEAT.INP MC_emabs_9.000.EDN.INP MC_emabs_9.000.EUP.INP MC_emabs_9.000.HEAT.INP MC_emabsopt_0.000.EDN.INP MC_emabsopt_0.000.EUP.INP MC_emabsopt_0.000.HEAT.INP MC_emabsopt_1.000.EDN.INP MC_emabsopt_1.000.EUP.INP MC_emabsopt_1.000.HEAT.INP MC_emabsopt_10.000.EDN.INP MC_emabsopt_10.000.EUP.INP MC_emabsopt_10.000.HEAT.INP MC_emabsopt_11.000.EDN.INP MC_emabsopt_11.000.EUP.INP MC_emabsopt_11.000.HEAT.INP MC_emabsopt_12.000.EDN.INP MC_emabsopt_12.000.EUP.INP MC_emabsopt_12.000.HEAT.INP MC_emabsopt_13.000.EDN.INP MC_emabsopt_13.000.EUP.INP MC_emabsopt_13.000.HEAT.INP MC_emabsopt_14.000.EDN.INP MC_emabsopt_14.000.EUP.INP MC_emabsopt_14.000.HEAT.INP MC_emabsopt_15.000.EDN.INP MC_emabsopt_15.000.EUP.INP MC_emabsopt_15.000.HEAT.INP MC_emabsopt_16.000.EDN.INP MC_emabsopt_16.000.EUP.INP MC_emabsopt_16.000.HEAT.INP MC_emabsopt_17.000.EDN.INP MC_emabsopt_17.000.EUP.INP MC_emabsopt_17.000.HEAT.INP MC_emabsopt_18.000.EDN.INP MC_emabsopt_18.000.EUP.INP MC_emabsopt_18.000.HEAT.INP MC_emabsopt_19.000.EDN.INP MC_emabsopt_19.000.EUP.INP MC_emabsopt_19.000.HEAT.INP MC_emabsopt_2.000.EDN.INP MC_emabsopt_2.000.EUP.INP MC_emabsopt_2.000.HEAT.INP MC_emabsopt_3.000.EDN.INP MC_emabsopt_3.000.EUP.INP MC_emabsopt_3.000.HEAT.INP MC_emabsopt_4.000.EDN.INP MC_emabsopt_4.000.EUP.INP MC_emabsopt_4.000.HEAT.INP MC_emabsopt_5.000.EDN.INP MC_emabsopt_5.000.EUP.INP MC_emabsopt_5.000.HEAT.INP MC_emabsopt_6.000.EDN.INP MC_emabsopt_6.000.EUP.INP MC_emabsopt_6.000.HEAT.INP MC_emabsopt_7.000.EDN.INP MC_emabsopt_7.000.EUP.INP MC_emabsopt_7.000.HEAT.INP MC_emabsopt_8.000.EDN.INP MC_emabsopt_8.000.EUP.INP MC_emabsopt_8.000.HEAT.INP MC_emabsopt_9.000.EDN.INP MC_emabsopt_9.000.EUP.INP MC_emabsopt_9.000.HEAT.INP MC_hybrid_0.000.EDN.INP MC_hybrid_0.000.EUP.INP MC_hybrid_0.000.HEAT.INP MC_hybrid_1.000.EDN.INP MC_hybrid_1.000.EUP.INP MC_hybrid_1.000.HEAT.INP MC_hybrid_10.000.EDN.INP MC_hybrid_10.000.EUP.INP MC_hybrid_10.000.HEAT.INP MC_hybrid_11.000.EDN.INP MC_hybrid_11.000.EUP.INP MC_hybrid_11.000.HEAT.INP MC_hybrid_12.000.EDN.INP MC_hybrid_12.000.EUP.INP MC_hybrid_12.000.HEAT.INP MC_hybrid_13.000.EDN.INP MC_hybrid_13.000.EUP.INP MC_hybrid_13.000.HEAT.INP MC_hybrid_14.000.EDN.INP MC_hybrid_14.000.EUP.INP MC_hybrid_14.000.HEAT.INP MC_hybrid_15.000.EDN.INP MC_hybrid_15.000.EUP.INP MC_hybrid_15.000.HEAT.INP MC_hybrid_16.000.EDN.INP MC_hybrid_16.000.EUP.INP MC_hybrid_16.000.HEAT.INP MC_hybrid_17.000.EDN.INP MC_hybrid_17.000.EUP.INP MC_hybrid_17.000.HEAT.INP MC_hybrid_18.000.EDN.INP MC_hybrid_18.000.EUP.INP MC_hybrid_18.000.HEAT.INP MC_hybrid_19.000.EDN.INP MC_hybrid_19.000.EUP.INP MC_hybrid_19.000.HEAT.INP MC_hybrid_2.000.EDN.INP MC_hybrid_2.000.EUP.INP MC_hybrid_2.000.HEAT.INP MC_hybrid_3.000.EDN.INP MC_hybrid_3.000.EUP.INP MC_hybrid_3.000.HEAT.INP MC_hybrid_4.000.EDN.INP MC_hybrid_4.000.EUP.INP MC_hybrid_4.000.HEAT.INP MC_hybrid_5.000.EDN.INP MC_hybrid_5.000.EUP.INP MC_hybrid_5.000.HEAT.INP MC_hybrid_6.000.EDN.INP MC_hybrid_6.000.EUP.INP MC_hybrid_6.000.HEAT.INP MC_hybrid_7.000.EDN.INP MC_hybrid_7.000.EUP.INP MC_hybrid_7.000.HEAT.INP MC_hybrid_8.000.EDN.INP MC_hybrid_8.000.EUP.INP MC_hybrid_8.000.HEAT.INP MC_hybrid_9.000.EDN.INP MC_hybrid_9.000.EUP.INP MC_hybrid_9.000.HEAT.INP DISORT.OUT MC_emabs_0.000.EDN.OUT MC_emabs_0.000.EUP.OUT MC_emabs_0.000.HEAT.OUT MC_emabs_1.000.EDN.OUT MC_emabs_1.000.EUP.OUT MC_emabs_1.000.HEAT.OUT MC_emabs_10.000.EDN.OUT MC_emabs_10.000.EUP.OUT MC_emabs_10.000.HEAT.OUT MC_emabs_11.000.EDN.OUT MC_emabs_11.000.EUP.OUT MC_emabs_11.000.HEAT.OUT MC_emabs_12.000.EDN.OUT MC_emabs_12.000.EUP.OUT MC_emabs_12.000.HEAT.OUT MC_emabs_13.000.EDN.OUT MC_emabs_13.000.EUP.OUT MC_emabs_13.000.HEAT.OUT MC_emabs_14.000.EDN.OUT MC_emabs_14.000.EUP.OUT MC_emabs_14.000.HEAT.OUT MC_emabs_15.000.EDN.OUT MC_emabs_15.000.EUP.OUT MC_emabs_15.000.HEAT.OUT MC_emabs_16.000.EDN.OUT MC_emabs_16.000.EUP.OUT MC_emabs_16.000.HEAT.OUT MC_emabs_17.000.EDN.OUT MC_emabs_17.000.EUP.OUT MC_emabs_17.000.HEAT.OUT MC_emabs_18.000.EDN.OUT MC_emabs_18.000.EUP.OUT MC_emabs_18.000.HEAT.OUT MC_emabs_19.000.EDN.OUT MC_emabs_19.000.EUP.OUT MC_emabs_19.000.HEAT.OUT MC_emabs_2.000.EDN.OUT MC_emabs_2.000.EUP.OUT MC_emabs_2.000.HEAT.OUT MC_emabs_3.000.EDN.OUT MC_emabs_3.000.EUP.OUT MC_emabs_3.000.HEAT.OUT MC_emabs_4.000.EDN.OUT MC_emabs_4.000.EUP.OUT MC_emabs_4.000.HEAT.OUT MC_emabs_5.000.EDN.OUT MC_emabs_5.000.EUP.OUT MC_emabs_5.000.HEAT.OUT MC_emabs_6.000.EDN.OUT MC_emabs_6.000.EUP.OUT MC_emabs_6.000.HEAT.OUT MC_emabs_7.000.EDN.OUT MC_emabs_7.000.EUP.OUT MC_emabs_7.000.HEAT.OUT MC_emabs_8.000.EDN.OUT MC_emabs_8.000.EUP.OUT MC_emabs_8.000.HEAT.OUT MC_emabs_9.000.EDN.OUT MC_emabs_9.000.EUP.OUT MC_emabs_9.000.HEAT.OUT MC_emabsopt_0.000.EDN.OUT MC_emabsopt_0.000.EUP.OUT MC_emabsopt_0.000.HEAT.OUT MC_emabsopt_1.000.EDN.OUT MC_emabsopt_1.000.EUP.OUT MC_emabsopt_1.000.HEAT.OUT MC_emabsopt_10.000.EDN.OUT MC_emabsopt_10.000.EUP.OUT MC_emabsopt_10.000.HEAT.OUT MC_emabsopt_11.000.EDN.OUT MC_emabsopt_11.000.EUP.OUT MC_emabsopt_11.000.HEAT.OUT MC_emabsopt_12.000.EDN.OUT MC_emabsopt_12.000.EUP.OUT MC_emabsopt_12.000.HEAT.OUT MC_emabsopt_13.000.EDN.OUT MC_emabsopt_13.000.EUP.OUT MC_emabsopt_13.000.HEAT.OUT MC_emabsopt_14.000.EDN.OUT MC_emabsopt_14.000.EUP.OUT MC_emabsopt_14.000.HEAT.OUT MC_emabsopt_15.000.EDN.OUT MC_emabsopt_15.000.EUP.OUT MC_emabsopt_15.000.HEAT.OUT MC_emabsopt_16.000.EDN.OUT MC_emabsopt_16.000.EUP.OUT MC_emabsopt_16.000.HEAT.OUT MC_emabsopt_17.000.EDN.OUT MC_emabsopt_17.000.EUP.OUT MC_emabsopt_17.000.HEAT.OUT MC_emabsopt_18.000.EDN.OUT MC_emabsopt_18.000.EUP.OUT MC_emabsopt_18.000.HEAT.OUT MC_emabsopt_19.000.EDN.OUT MC_emabsopt_19.000.EUP.OUT MC_emabsopt_19.000.HEAT.OUT MC_emabsopt_2.000.EDN.OUT MC_emabsopt_2.000.EUP.OUT MC_emabsopt_2.000.HEAT.OUT MC_emabsopt_3.000.EDN.OUT MC_emabsopt_3.000.EUP.OUT MC_emabsopt_3.000.HEAT.OUT MC_emabsopt_4.000.EDN.OUT MC_emabsopt_4.000.EUP.OUT MC_emabsopt_4.000.HEAT.OUT MC_emabsopt_5.000.EDN.OUT MC_emabsopt_5.000.EUP.OUT MC_emabsopt_5.000.HEAT.OUT MC_emabsopt_6.000.EDN.OUT MC_emabsopt_6.000.EUP.OUT MC_emabsopt_6.000.HEAT.OUT MC_emabsopt_7.000.EDN.OUT MC_emabsopt_7.000.EUP.OUT MC_emabsopt_7.000.HEAT.OUT MC_emabsopt_8.000.EDN.OUT MC_emabsopt_8.000.EUP.OUT MC_emabsopt_8.000.HEAT.OUT MC_emabsopt_9.000.EDN.OUT MC_emabsopt_9.000.EUP.OUT MC_emabsopt_9.000.HEAT.OUT MC_hybrid_0.000.EDN.OUT MC_hybrid_0.000.EUP.OUT MC_hybrid_0.000.HEAT.OUT MC_hybrid_1.000.EDN.OUT MC_hybrid_1.000.EUP.OUT MC_hybrid_1.000.HEAT.OUT MC_hybrid_10.000.EDN.OUT MC_hybrid_10.000.EUP.OUT MC_hybrid_10.000.HEAT.OUT MC_hybrid_11.000.EDN.OUT MC_hybrid_11.000.EUP.OUT MC_hybrid_11.000.HEAT.OUT MC_hybrid_12.000.EDN.OUT MC_hybrid_12.000.EUP.OUT MC_hybrid_12.000.HEAT.OUT MC_hybrid_13.000.EDN.OUT MC_hybrid_13.000.EUP.OUT MC_hybrid_13.000.HEAT.OUT MC_hybrid_14.000.EDN.OUT MC_hybrid_14.000.EUP.OUT MC_hybrid_14.000.HEAT.OUT MC_hybrid_15.000.EDN.OUT MC_hybrid_15.000.EUP.OUT MC_hybrid_15.000.HEAT.OUT MC_hybrid_16.000.EDN.OUT MC_hybrid_16.000.EUP.OUT MC_hybrid_16.000.HEAT.OUT MC_hybrid_17.000.EDN.OUT MC_hybrid_17.000.EUP.OUT MC_hybrid_17.000.HEAT.OUT MC_hybrid_18.000.EDN.OUT MC_hybrid_18.000.EUP.OUT MC_hybrid_18.000.HEAT.OUT MC_hybrid_19.000.EDN.OUT MC_hybrid_19.000.EUP.OUT MC_hybrid_19.000.HEAT.OUT MC_hybrid_2.000.EDN.OUT MC_hybrid_2.000.EUP.OUT MC_hybrid_2.000.HEAT.OUT MC_hybrid_3.000.EDN.OUT MC_hybrid_3.000.EUP.OUT MC_hybrid_3.000.HEAT.OUT MC_hybrid_4.000.EDN.OUT MC_hybrid_4.000.EUP.OUT MC_hybrid_4.000.HEAT.OUT MC_hybrid_5.000.EDN.OUT MC_hybrid_5.000.EUP.OUT MC_hybrid_5.000.HEAT.OUT MC_hybrid_6.000.EDN.OUT MC_hybrid_6.000.EUP.OUT MC_hybrid_6.000.HEAT.OUT MC_hybrid_7.000.EDN.OUT MC_hybrid_7.000.EUP.OUT MC_hybrid_7.000.HEAT.OUT MC_hybrid_8.000.EDN.OUT MC_hybrid_8.000.EUP.OUT MC_hybrid_8.000.HEAT.OUT MC_hybrid_9.000.EDN.OUT MC_hybrid_9.000.EUP.OUT MC_hybrid_9.000.HEAT.OUT  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//mc_thermal_backward
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_thermal_backward'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_thermal_forward'
+for dir in ; do make -C $dir all || exit $?; done
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//mc_thermal_forward
+/usr/bin/install -c -m 644 area2D.dat atm.dat wc1D.dat MC_THERMAL_ELEVATION_HILL.DAT DISORT_THERMAL_AG.0.INP DISORT_THERMAL_AG.0_NOSCAT.INP DISORT_THERMAL_AG.5.INP DISORT_THERMAL_AG.5_NOSCAT.INP DISORT_THERMAL_CKFU.INP DISORT_THERMAL_CKFU_HR.INP DISORT_THERMAL_SSA1.INP MC_THERMAL_AG.0.INP MC_THERMAL_AG.0_NOSCAT.INP MC_THERMAL_AG.5.INP MC_THERMAL_AG.5_NOSCAT.INP MC_THERMAL_CKFU.INP MC_THERMAL_CKFU_HR.INP MC_THERMAL_ELEVATION.INP MC_THERMAL_ELEVATION_PAR.INP MC_THERMAL_SSA1.INP SCHWARZSCHILD_THERMAL_AG.0.INP SCHWARZSCHILD_THERMAL_AG.5.INP DISORT_THERMAL_AG.0.OUT DISORT_THERMAL_AG.0_NOSCAT.OUT DISORT_THERMAL_AG.5.OUT DISORT_THERMAL_AG.5_NOSCAT.OUT DISORT_THERMAL_CKFU.OUT DISORT_THERMAL_CKFU_HR.OUT DISORT_THERMAL_SSA1.OUT MC_THERMAL_CKFU_HR.OUT MC_THERMAL_ELEVATION.OUT MC_THERMAL_ELEVATION_PAR.OUT  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//mc_thermal_forward
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/mc_thermal_forward'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/test_mie'
+for dir in ; do make -C $dir all || exit $?; done
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//test_mie
+/usr/bin/install -c -m 644 MIE_V0_IC.INP MIE_V0_WC_IAPWS.INP MIE_V0_WC_SEGELSTEIN.INP MIE_V0_IC.OUT MIE_V0_WC_IAPWS.OUT MIE_V0_WC_SEGELSTEIN.OUT /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//test_mie
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/test_mie'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/tests'
+for dir in ; do make -C $dir all || exit $?; done
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//tests
+/usr/bin/install -c -m 644 UVSPEC_AVHRR_SOLAR_CH1_FDISORT2.INP UVSPEC_AVHRR_SOLAR_CH2_FDISORT2.INP UVSPEC_AVHRR_SOLAR_CH3_FDISORT2.INP UVSPEC_AVHRR_THERMAL_CH3_FDISORT2.INP UVSPEC_AVHRR_THERMAL_CH4_FDISORT2.INP UVSPEC_AVHRR_THERMAL_CH5_FDISORT2.INP UVSPEC_BRDF_FDISORT2.INP UVSPEC_HIMALAJA_FDISORT2.INP UVSPEC_IC_BAUM_FDISORT2.INP UVSPEC_IC_WC_FDISORT2.INP UVSPEC_LOWTRAN_SOLAR_FTWOSTR.INP UVSPEC_LOWTRAN_THERMAL_FTWOSTR.INP UVSPEC_OVERLAP_MAXRAND_FDISORT2.INP UVSPEC_OVERLAP_MAX_FDISORT2.INP UVSPEC_OVERLAP_RAND_FDISORT2.INP UVSPEC_PROFILES1_FDISORT2.INP UVSPEC_PROFILES2_FDISORT2.INP UVSPEC_PROFILES3_FDISORT2.INP UVSPEC_PROFILES4_FDISORT2.INP UVSPEC_RADIANCES_FDISORT2.INP UVSPEC_RGB.INP UVSPEC_SCIA_APPROX_FDISORT2.INP UVSPEC_SCIA_FDISORT2.INP UVSPEC_TRANSMITTANCE_WL_FILE_FDISORT2.INP UVSPEC_WC_MIE_FDISORT2.INP UVSPEC_WC_MOMENTS_FDISORT2.INP UVSPEC_AVHRR_SOLAR_CH1_FDISORT2.OUT UVSPEC_AVHRR_SOLAR_CH2_FDISORT2.OUT UVSPEC_AVHRR_SOLAR_CH3_FDISORT2.OUT UVSPEC_AVHRR_THERMAL_CH3_FDISORT2.OUT UVSPEC_AVHRR_THERMAL_CH4_FDISORT2.OUT UVSPEC_AVHRR_THERMAL_CH5_FDISORT2.OUT UVSPEC_BRDF_FDISORT2.OUT UVSPEC_HIMALAJA_FDISORT2.OUT UVSPEC_IC_BAUM_FDISORT2.OUT UVSPEC_IC_WC_FDISORT2.OUT UVSPEC_LOWTRAN_SOLAR_FTWOSTR.OUT UVSPEC_LOWTRAN_THERMAL_FTWOSTR.OUT UVSPEC_OVERLAP_MAXRAND_FDISORT2.OUT UVSPEC_OVERLAP_MAX_FDISORT2.OUT UVSPEC_OVERLAP_RAND_FDISORT2.OUT UVSPEC_PROFILES1_FDISORT2.OUT UVSPEC_PROFILES2_FDISORT2.OUT UVSPEC_PROFILES3_FDISORT2.OUT UVSPEC_PROFILES4_FDISORT2.OUT UVSPEC_RADIANCES_FDISORT2.OUT UVSPEC_RGB.OUT UVSPEC_SCIA_APPROX_FDISORT2.OUT UVSPEC_SCIA_FDISORT2.OUT UVSPEC_TRANSMITTANCE_WL_FILE_FDISORT2.OUT UVSPEC_WC_MIE_FDISORT2.OUT UVSPEC_WC_MOMENTS_FDISORT2.OUT /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//tests
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/tests'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc'
+for dir in pano_flat_surface_solar pano_flat_surface_thermal pano_vertical_wall_solar pano_vertical_wall_thermal forward_flat_surface forward_flat_surface_thermal ; do make -C $dir all || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_flat_surface_solar'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_flat_surface_solar'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_flat_surface_thermal'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_flat_surface_thermal'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_vertical_wall_solar'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_vertical_wall_solar'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_vertical_wall_thermal'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/pano_vertical_wall_thermal'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/forward_flat_surface'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/forward_flat_surface'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/forward_flat_surface_thermal'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc/forward_flat_surface_thermal'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//triangular_srfc
+/usr/bin/install -c -m 644 02_gen_flat_surface.py 02_gen_shed.py 02_gen_vertical_wall.py 02_gen_zigzag_wall.py  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//triangular_srfc
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/triangular_srfc'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/write_optical_properties'
+for dir in ; do make -C $dir all || exit $?; done
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//write_optical_properties
+/usr/bin/install -c -m 644 UVSPEC_OPTICAL_PROPERTIES_AER_ANGS.INP UVSPEC_OPTICAL_PROPERTIES_AER_DEF.INP UVSPEC_OPTICAL_PROPERTIES_AER_FIL1.INP UVSPEC_OPTICAL_PROPERTIES_AER_HAZE4.INP UVSPEC_OPTICAL_PROPERTIES_AER_HAZE5.INP UVSPEC_OPTICAL_PROPERTIES_AER_HAZE6.INP UVSPEC_OPTICAL_PROPERTIES_AER_MOD1.INP UVSPEC_OPTICAL_PROPERTIES_AER_MOD2.INP UVSPEC_OPTICAL_PROPERTIES_AER_MOD3.INP UVSPEC_OPTICAL_PROPERTIES_AER_MOD4.INP UVSPEC_OPTICAL_PROPERTIES_AER_MOD5.INP UVSPEC_OPTICAL_PROPERTIES_AER_MOD6.INP UVSPEC_OPTICAL_PROPERTIES_AER_MOD7.INP UVSPEC_OPTICAL_PROPERTIES_AER_OPAC1.INP UVSPEC_OPTICAL_PROPERTIES_AER_OPAC10.INP UVSPEC_OPTICAL_PROPERTIES_AER_OPAC2.INP UVSPEC_OPTICAL_PROPERTIES_AER_OPAC3.INP UVSPEC_OPTICAL_PROPERTIES_AER_OPAC4.INP UVSPEC_OPTICAL_PROPERTIES_AER_OPAC5.INP UVSPEC_OPTICAL_PROPERTIES_AER_OPAC6.INP UVSPEC_OPTICAL_PROPERTIES_AER_OPAC7.INP UVSPEC_OPTICAL_PROPERTIES_AER_OPAC8.INP UVSPEC_OPTICAL_PROPERTIES_AER_OPAC9.INP UVSPEC_OPTICAL_PROPERTIES_AER_SEAS2.INP UVSPEC_OPTICAL_PROPERTIES_AER_VIS20.INP UVSPEC_OPTICAL_PROPERTIES_AER_VULC2.INP UVSPEC_OPTICAL_PROPERTIES_AER_VULC3.INP UVSPEC_OPTICAL_PROPERTIES_AER_VULC4.INP UVSPEC_OPTICAL_PROPERTIES_DISORT.INP UVSPEC_OPTICAL_PROPERTIES_DISORT_MOMENTS.INP UVSPEC_OPTICAL_PROPERTIES_GEN_ATM1.INP UVSPEC_OPTICAL_PROPERTIES_GEN_AZG.INP UVSPEC_OPTICAL_PROPERTIES_GEN_IAL.INP UVSPEC_OPTICAL_PROPERTIES_GEN_NABS1.INP UVSPEC_OPTICAL_PROPERTIES_GEN_NABS2.INP UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA1.INP UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA2.INP UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA3.INP UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA4.INP UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA5.INP UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA6.INP UVSPEC_OPTICAL_PROPERTIES_GEN_ZOI.INP UVSPEC_OPTICAL_PROPERTIES_IC_FILE1.INP UVSPEC_OPTICAL_PROPERTIES_IC_FU1.INP UVSPEC_OPTICAL_PROPERTIES_IC_FU2.INP UVSPEC_OPTICAL_PROPERTIES_IC_HAB1.INP UVSPEC_OPTICAL_PROPERTIES_IC_HAB2.INP UVSPEC_OPTICAL_PROPERTIES_IC_HAB3.INP UVSPEC_OPTICAL_PROPERTIES_IC_HAB4.INP UVSPEC_OPTICAL_PROPERTIES_IC_HAB5.INP UVSPEC_OPTICAL_PROPERTIES_IC_HAB6.INP UVSPEC_OPTICAL_PROPERTIES_IC_HAB7.INP UVSPEC_OPTICAL_PROPERTIES_IC_HAB8.INP UVSPEC_OPTICAL_PROPERTIES_IC_HAB9.INP UVSPEC_OPTICAL_PROPERTIES_IC_MOD1.INP UVSPEC_OPTICAL_PROPERTIES_IC_MOD2.INP UVSPEC_OPTICAL_PROPERTIES_IC_MOD3.INP UVSPEC_OPTICAL_PROPERTIES_IC_MOD4.INP UVSPEC_OPTICAL_PROPERTIES_IC_MOD5.INP UVSPEC_OPTICAL_PROPERTIES_IC_MOD6.INP UVSPEC_OPTICAL_PROPERTIES_IC_MOD7.INP UVSPEC_OPTICAL_PROPERTIES_IC_PROP1.INP UVSPEC_OPTICAL_PROPERTIES_IC_PROP2.INP UVSPEC_OPTICAL_PROPERTIES_IC_PROP3.INP UVSPEC_OPTICAL_PROPERTIES_IC_PROP4.INP UVSPEC_OPTICAL_PROPERTIES_IC_PROP5.INP UVSPEC_OPTICAL_PROPERTIES_IC_PROP6.INP UVSPEC_OPTICAL_PROPERTIES_IC_PROP7.INP UVSPEC_OPTICAL_PROPERTIES_MC.INP UVSPEC_OPTICAL_PROPERTIES_MC_3D.INP UVSPEC_OPTICAL_PROPERTIES_MC_AEROSOL_MOMENTS.INP UVSPEC_OPTICAL_PROPERTIES_MOL_ATM1.INP UVSPEC_OPTICAL_PROPERTIES_MOL_ATM2.INP UVSPEC_OPTICAL_PROPERTIES_MOL_ATM3.INP UVSPEC_OPTICAL_PROPERTIES_MOL_ATM4.INP UVSPEC_OPTICAL_PROPERTIES_MOL_ATM5.INP UVSPEC_OPTICAL_PROPERTIES_MOL_ATM6.INP UVSPEC_OPTICAL_PROPERTIES_MOL_ATM7.INP UVSPEC_OPTICAL_PROPERTIES_NETCDF_WC_FILE1.INP UVSPEC_OPTICAL_PROPERTIES_NETCDF_WC_FILE2.INP UVSPEC_OPTICAL_PROPERTIES_NETCDF_WC_FILE3.INP UVSPEC_OPTICAL_PROPERTIES_SDISORT.INP UVSPEC_OPTICAL_PROPERTIES_SSLIDAR.INP UVSPEC_OPTICAL_PROPERTIES_WC_FILE1.INP UVSPEC_OPTICAL_PROPERTIES_WC_MOD1.INP UVSPEC_OPTICAL_PROPERTIES_WC_MOD2.INP UVSPEC_OPTICAL_PROPERTIES_WC_MOD3.INP UVSPEC_OPTICAL_PROPERTIES_WC_MOD4.INP UVSPEC_OPTICAL_PROPERTIES_WC_MOD5.INP UVSPEC_OPTICAL_PROPERTIES_WC_MOD6.INP UVSPEC_OPTICAL_PROPERTIES_WC_MOD7.INP UVSPEC_OPTICAL_PROPERTIES_WC_PROP1.INP UVSPEC_OPTICAL_PROPERTIES_WC_PROP2.INP UVSPEC_OPTICAL_PROPERTIES_WC_PROP3.INP UVSPEC_OPTICAL_PROPERTIES_WC_PROP4.INP UVSPEC_OPTICAL_PROPERTIES_WC_PROP5.INP  UVSPEC_OPTICAL_PROPERTIES_AER_ANGS.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_DEF.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_FIL1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_HAZE4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_HAZE5.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_HAZE6.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_MOD1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_MOD2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_MOD3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_MOD4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_MOD5.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_MOD6.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_MOD7.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_OPAC1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_OPAC10.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_OPAC2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_OPAC3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_OPAC4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_OPAC5.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_OPAC6.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_OPAC7.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_OPAC8.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_OPAC9.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_SEAS2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_VIS20.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_VULC2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_VULC3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_AER_VULC4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_DISORT.OUT.nc UVSPEC_OPTICAL_PROPERTIES_DISORT_MOMENTS.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_ATM1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_AZG.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_IAL.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_NABS1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_NABS2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA5.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_NSCA6.OUT.nc UVSPEC_OPTICAL_PROPERTIES_GEN_ZOI.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_FILE1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_FU1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_FU2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB5.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB6.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB7.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB8.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB9.iv0.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB9.iv1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB9.iv2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_HAB9.iv3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_MOD1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_MOD2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_MOD3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_MOD4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_MOD5.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_MOD6.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_MOD7.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_PROP1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_PROP2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_PROP3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_PROP4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_PROP5.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_PROP6.OUT.nc UVSPEC_OPTICAL_PROPERTIES_IC_PROP7.OUT.nc UVSPEC_OPTICAL_PROPERTIES_MC.OUT.nc UVSPEC_OPTICAL_PROPERTIES_MC_AEROSOL_MOMENTS.OUT.nc UVSPEC_OPTICAL_PROPERTIES_MOL_ATM1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_MOL_ATM2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_MOL_ATM3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_MOL_ATM4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_MOL_ATM5.OUT.nc UVSPEC_OPTICAL_PROPERTIES_MOL_ATM6.OUT.nc UVSPEC_OPTICAL_PROPERTIES_MOL_ATM7.OUT.nc UVSPEC_OPTICAL_PROPERTIES_NETCDF_WC_FILE1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_NETCDF_WC_FILE2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_NETCDF_WC_FILE3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_POL.OUT.nc UVSPEC_OPTICAL_PROPERTIES_SDISORT.OUT.nc UVSPEC_OPTICAL_PROPERTIES_SSLIDAR.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_FILE1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_MOD1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_MOD2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_MOD3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_MOD4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_MOD5.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_MOD6.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_MOD7.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_PROP1.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_PROP2.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_PROP3.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_PROP4.OUT.nc UVSPEC_OPTICAL_PROPERTIES_WC_PROP5.OUT.nc /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/examples//write_optical_properties
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples/write_optical_properties'
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/examples'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/doc'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/doc
+/usr/bin/install -c -m644 libRadtran.pdf /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/doc
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/doc'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data'
+for dir in crs atmmod solar_flux wc ic albedo altitude aerosol correlated_k filter cloudprp scripts nca_lookup; do make -C $dir install || exit $?; done
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/crs'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/crs
+/usr/bin/install -c -m 644 crs_bro_cox.dat crs_hcho_cantrell.dat crs_oclo.dat crs_o3_dau.dat crs_o3_Molina.dat crs_o3_pab.dat crs_o3_all.dat crs_o3_dau_cf.dat crs_o3_mol_cf.dat crs_o3_pab_cf.dat qy_o3_talu.dat crs_O3_UBremen_cf.dat crs_no2_gom.dat crs_no2_012.dat crs_bro_wahner_228.dat crs_no2_davidson.dat crs_NO2_UBremen_cf.dat qy_no2_004.dat crs_hno2_007.dat qy_hno2.dat crs_SO2_UBremen_cf.dat crs_o2.dat crs_co2_lew_cf.dat crs_o2_yoshino1988.dat Minschwaner_O2_fitcoef_cold.txt Minschwaner_O2_fitcoef_mid.txt Minschwaner_O2_fitcoef_hot.txt crs_o2_yoshino2005.dat crs_o2_ogawa1975.dat crs_o2_lewis1983.dat crs_co2_yoshino96_295K.dat crs_o4_greenblatt.dat crs_o4_greenblatt.py /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/crs
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/crs'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/atmmod'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/atmmod
+/usr/bin/install -c -m 644 afglms.dat afglmw.dat afglss.dat afglsw.dat afglt.dat afglus.dat mcclams.dat mcclamw.dat afglus_no2.dat afglus_ch4_vmr.dat afglus_co_vmr.dat afglus_n2_vmr.dat afglus_n2o_vmr.dat /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/atmmod
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/atmmod'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/solar_flux'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/solar_flux
+/usr/bin/install -c -m 644 apm_0_5nm apm_1nm atlas2 atlas3 atlas_plus_modtran atlas_plus_modtran_ph kato fu kratz kratz.org kratz.new kurudz_0.1nm.dat kurudz_1.0nm.dat Thekaekara.dat NewGuey2003.dat rgb rgb_bands /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/solar_flux
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/solar_flux'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/wc'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/wc
+/usr/bin/install -c -m 644 wc.asy wc.ext wc.ssa /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/wc
+for dir in isccp mie; do make -C $dir install || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/wc/isccp'
+make[3]: Nothing to be done for 'install'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/wc/isccp'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/wc/mie'
+make[3]: Nothing to be done for 'install'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/wc/mie'
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/wc'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic'
+for dir in yang56 fu96 fu98 isccp baum baum_v3.6 hey yang2013 crystal_geometry; do make -C $dir install || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/yang56'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/ic/yang56
+/usr/bin/install -c -m 644 ext.Solid-Column     ssa.Solid-Column     g.Solid-Column ext.Hollow-Column    ssa.Hollow-Column    g.Hollow-Column ext.Rosette-4        ssa.Rosette-4        g.Rosette-4 ext.Rosette-6        ssa.Rosette-6        g.Rosette-6 ext.Rough-Aggregate  ssa.Rough-Aggregate  g.Rough-Aggregate ext.Plate            ssa.Plate            g.Plate ext.Dendrite         ssa.Dendrite         g.Dendrite ext.new.Solid-Column     ssa.new.Solid-Column     g.new.Solid-Column ext.new.Hollow-Column    ssa.new.Hollow-Column    g.new.Hollow-Column ext.new.Rosette-4        ssa.new.Rosette-4        g.new.Rosette-4 ext.new.Rosette-6        ssa.new.Rosette-6        g.new.Rosette-6 ext.new.Rough-Aggregate  ssa.new.Rough-Aggregate  g.new.Rough-Aggregate ext.new.Plate            ssa.new.Plate            g.new.Plate ext.new.Dendrite         ssa.new.Dendrite         g.new.Dendrite ext.new.Droxtal          ssa.new.Droxtal          g.new.Droxtal ext.new.Spheroid         ssa.new.Spheroid         g.new.Spheroid  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/ic/yang56
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/yang56'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/fu96'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/ic/fu96
+/usr/bin/install -c -m 644 fu96.ext fu96.ssa fu96.asy fu96.del /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/ic/fu96
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/fu96'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/fu98'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/ic/fu98
+/usr/bin/install -c -m 644 fu98.ext fu98.abs fu98.asy /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/ic/fu98
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/fu98'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/isccp'
+make[3]: Nothing to be done for 'install'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/isccp'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/baum'
+make[3]: Nothing to be done for 'install'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/baum'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/baum_v3.6'
+make[3]: Nothing to be done for 'install'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/baum_v3.6'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/hey'
+make[3]: Nothing to be done for 'install'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/hey'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/yang2013'
+make[3]: Nothing to be done for 'install'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/yang2013'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/crystal_geometry'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/ic/crystal_geometry
+/usr/bin/install -c -m 644 columns.crystal_points hexagon.crystal_points platesL40a40.crystal_points columnsL50a20.crystal_points plates.crystal_points /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/ic/crystal_geometry
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic/crystal_geometry'
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/ic'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/albedo'
+for dir in bowker85 IGBP_map; do echo making all in $dir; cd $dir; make all || exit $?; cd ..; done
+making all in bowker85
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/albedo/bowker85'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/albedo/bowker85'
+making all in IGBP_map
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/albedo/IGBP_map'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/albedo/IGBP_map'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/albedo
+/usr/bin/install -c -m 644 beet.dat  cwet.dat  lawn.dat  oat.dat   sand.dat  sno5.dat cdry.dat  gras.dat  loam.dat  rye.dat   sno2.dat  stub.dat SmithBaker1981Table1.dat Lu2006_TableV1.dat Vasilkov2005Table1.dat Bricaud1995Table2.dat  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/albedo
+for dir in bowker85 IGBP_map; do make -C $dir install || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/albedo/bowker85'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/albedo/bowker85
+/usr/bin/install -c -m 644 dry_fresh_snow.dat kentucky_blue_grass.dat typical_snow_sample.dat water.dat /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/albedo/bowker85
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/albedo/bowker85'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/albedo/IGBP_map'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/albedo/IGBP_map
+/usr/bin/install -c -m 644 SURFACE_TYPE_IGBP_10min.cdf wvl_albedo.dat /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/albedo/IGBP_map
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/albedo/IGBP_map'
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/albedo'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/altitude'
+for dir in ; do echo making all in $dir; cd $dir; make all || exit $?; cd ..; done
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/altitude
+/usr/bin/install -c -m 644 ELEVATION_GTOPO_10min.cdf /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/altitude
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/altitude'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol'
+for dir in shettle OPAC; do make -C $dir install || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/shettle'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/aerosol/shettle
+/usr/bin/install -c -m 644 tau550.1.1 tau550.1.2 tau550.2.1 tau550.2.2 tau550.3.1 tau550.3.2 tau550.4.1 tau550.4.2 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/aerosol/shettle
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/shettle'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC'
+for dir in optprop refractive_indices standard_aerosol_files; do make -C $dir all || exit $?; done
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/optprop'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/optprop'
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/refractive_indices'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/refractive_indices'
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/standard_aerosol_files'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/standard_aerosol_files'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/aerosol/OPAC
+/usr/bin/install -c -m 644 size_distr.cfg /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/aerosol/OPAC
+for dir in optprop refractive_indices standard_aerosol_files; do make -C $dir install || exit $?; done
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/optprop'
+make[4]: Nothing to be done for 'install'.
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/optprop'
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/refractive_indices'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/aerosol/OPAC/refractive_indices
+/usr/bin/install -c -m 644 cir100_refr.dat cir200_refr.dat cir300_refr.dat cucc00_refr.dat cucp00_refr.dat cuma00_refr.dat fogr00_refr.dat inso00_refr.dat miam00_refr.dat micm00_refr.dat minm00_refr.dat mitr00_refr.dat soot00_refr.dat ssam00_refr.dat ssam50_refr.dat ssam70_refr.dat ssam80_refr.dat ssam90_refr.dat ssam95_refr.dat ssam98_refr.dat ssam99_refr.dat sscm00_refr.dat sscm50_refr.dat sscm70_refr.dat sscm80_refr.dat sscm90_refr.dat sscm95_refr.dat sscm98_refr.dat sscm99_refr.dat stco00_refr.dat stma00_refr.dat suso00_refr.dat suso50_refr.dat suso70_refr.dat suso80_refr.dat suso90_refr.dat suso95_refr.dat suso98_refr.dat suso99_refr.dat waso00_refr.dat waso50_refr.dat waso70_refr.dat waso80_refr.dat waso90_refr.dat waso95_refr.dat waso98_refr.dat waso99_refr.dat /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/aerosol/OPAC/refractive_indices
+for dir in ; do make -C $dir install || exit $?; done
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/refractive_indices'
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/standard_aerosol_files'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/aerosol/OPAC/standard_aerosol_files
+/usr/bin/install -c -m 644 antarctic.dat continental_average.dat continental_clean.dat continental_polluted.dat desert.dat desert_spheroids.dat maritime_clean.dat maritime_polluted.dat maritime_tropical.dat urban.dat /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/aerosol/OPAC/standard_aerosol_files
+for dir in ; do make -C $dir install || exit $?; done
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC/standard_aerosol_files'
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol/OPAC'
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/aerosol'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k'
+for dir in kato kato2 kato2andwandji kato2.hitran96 fu kratz reptran repint; do make -C $dir install || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/kato'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/kato
+/usr/bin/install -c -m 644 co2.dat h2o.dat o2.dat o3.dat wvl.dat x_solar.dat x_thermal.dat  cross_section.table.CO2.22.cdf cross_section.table.CO2.24.cdf cross_section.table.CO2.25.cdf cross_section.table.CO2.26.cdf cross_section.table.CO2.27.cdf cross_section.table.CO2.28.cdf cross_section.table.CO2.29.cdf cross_section.table.CO2.30.cdf cross_section.table.CO2.31.cdf cross_section.table.CO2.32.cdf cross_section.table.H2O.09.cdf cross_section.table.H2O.10.cdf cross_section.table.H2O.11.cdf cross_section.table.H2O.12.cdf cross_section.table.H2O.13.cdf cross_section.table.H2O.14.cdf cross_section.table.H2O.15.cdf cross_section.table.H2O.16.cdf cross_section.table.H2O.17.cdf cross_section.table.H2O.18.cdf cross_section.table.H2O.19.cdf cross_section.table.H2O.20.cdf cross_section.table.H2O.21.cdf cross_section.table.H2O.22.cdf cross_section.table.H2O.23.cdf cross_section.table.H2O.24.cdf cross_section.table.H2O.25.cdf cross_section.table.H2O.26.cdf cross_section.table.H2O.27.cdf cross_section.table.H2O.28.cdf cross_section.table.H2O.29.cdf cross_section.table.H2O.30.cdf cross_section.table.H2O.31.cdf cross_section.table.H2O.32.cdf cross_section.table._O2.14.cdf cross_section.table._O2.16.cdf cross_section.table._O2.18.cdf cross_section.table._O2.22.cdf cross_section.table._O2.24.cdf cross_section.table._O3.30.cdf cross_section.table._O3.31.cdf cross_section.table._O3.32.cdf  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/kato
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/kato'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/kato2'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/kato2
+/usr/bin/install -c -m 644 co2.dat h2o.dat o2.dat o3.dat wvl.dat x_solar.dat x_thermal.dat cross_section.table.H2O.12.hitran2k.cdf cross_section.table.H2O.14.hitran2k.cdf cross_section.table.H2O.16.hitran2k.cdf cross_section.table.H2O.17.hitran2k.cdf cross_section.table.H2O.19.hitran2k.cdf cross_section.table.H2O.20.hitran2k.cdf cross_section.table.H2O.21.hitran2k.cdf cross_section.table.H2O.22.hitran2k.cdf cross_section.table.H2O.23.hitran2k.cdf cross_section.table.H2O.24.hitran2k.cdf cross_section.table.H2O.25.hitran2k.cdf cross_section.table.H2O.26.hitran2k.cdf cross_section.table.H2O.27.hitran2k.cdf cross_section.table.H2O.28.hitran2k.cdf cross_section.table.H2O.29.hitran2k.cdf cross_section.table.H2O.30.hitran2k.cdf cross_section.table.H2O.31.hitran2k.cdf cross_section.table.H2O.32.hitran2k.cdf cross_section.table._O2.18.hitran2k.cdf /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/kato2
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/kato2'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/kato2andwandji'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/kato2andwandji
+/usr/bin/install -c -m 644 co2.dat h2o.dat o2.dat o3.dat wvl.dat x_solar.dat x_thermal.dat cross_section.table.H2O.12.hitran2k.cdf cross_section.table.H2O.14.hitran2k.cdf cross_section.table.H2O.16.hitran2k.cdf cross_section.table.H2O.17.hitran2k.cdf cross_section.table.H2O.19.hitran2k.cdf cross_section.table.H2O.20.hitran2k.cdf cross_section.table.H2O.21.hitran2k.cdf cross_section.table.H2O.22.hitran2k.cdf cross_section.table.H2O.23.hitran2k.cdf cross_section.table.H2O.24.hitran2k.cdf cross_section.table.H2O.25.hitran2k.cdf cross_section.table.H2O.26.hitran2k.cdf cross_section.table.H2O.27.hitran2k.cdf cross_section.table.H2O.28.hitran2k.cdf cross_section.table.H2O.29.hitran2k.cdf cross_section.table.H2O.30.hitran2k.cdf cross_section.table.H2O.31.hitran2k.cdf cross_section.table.H2O.32.hitran2k.cdf cross_section.table._O2.18.hitran2k.cdf cross_section.table._O3.03.hitran2k.cdf cross_section.table._O3.04.hitran2k.cdf /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/kato2andwandji
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/kato2andwandji'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/kato2.hitran96'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/kato2.hitran96
+/usr/bin/install -c -m 644 co2.dat h2o.dat o2.dat o3.dat wvl.dat x_solar.dat x_thermal.dat  cross_section.table.H2O.12.cdf cross_section.table.H2O.14.cdf cross_section.table.H2O.16.cdf cross_section.table.H2O.17.cdf cross_section.table.H2O.19.cdf cross_section.table.H2O.20.cdf cross_section.table.H2O.21.cdf cross_section.table.H2O.22.cdf cross_section.table.H2O.23.cdf cross_section.table.H2O.24.cdf cross_section.table.H2O.25.cdf cross_section.table.H2O.26.cdf cross_section.table.H2O.27.cdf cross_section.table.H2O.28.cdf cross_section.table.H2O.29.cdf cross_section.table.H2O.30.cdf cross_section.table.H2O.31.cdf cross_section.table.H2O.32.cdf cross_section.table._O2.18.cdf  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/kato2.hitran96
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/kato2.hitran96'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/fu'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/fu
+/usr/bin/install -c -m 644 quad.dat wvl.dat x_solar.dat x_thermal.dat /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/fu
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/fu'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/kratz'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/kratz
+/usr/bin/install -c -m 644 avhrr_quad.dat avhrr_wvl.dat x_solar.dat x_thermal.dat  filter.ch1 filter.ch2 filter.ch3 filter.ch4 filter.ch5  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/kratz
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/kratz'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/reptran'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/reptran
+/usr/bin/install -c -m 644 reptran_solar_adeos.cdf reptran_solar_adeos.lookup.H2O.cdf reptran_solar_adeos.lookup.O2.cdf reptran_solar_alos.cdf reptran_solar_alos.lookup.CO2.cdf reptran_solar_alos.lookup.H2O.cdf reptran_solar_alos.lookup.O2.cdf reptran_solar_coarse.cdf reptran_solar_coarse.lookup.CH4.cdf reptran_solar_coarse.lookup.CO.cdf reptran_solar_coarse.lookup.CO2.cdf reptran_solar_coarse.lookup.H2O.cdf reptran_solar_coarse.lookup.N2.cdf reptran_solar_coarse.lookup.N2O.cdf reptran_solar_coarse.lookup.O2.cdf reptran_solar_coarse.lookup.O3.cdf reptran_solar_earthcare.cdf reptran_solar_earthcare.lookup.CH4.cdf reptran_solar_earthcare.lookup.CO.cdf reptran_solar_earthcare.lookup.CO2.cdf reptran_solar_earthcare.lookup.H2O.cdf reptran_solar_earthcare.lookup.N2O.cdf reptran_solar_earthcare.lookup.O2.cdf reptran_solar_envisat.cdf reptran_solar_envisat.lookup.CH4.cdf reptran_solar_envisat.lookup.CO.cdf reptran_solar_envisat.lookup.CO2.cdf reptran_solar_envisat.lookup.H2O.cdf reptran_solar_envisat.lookup.N2.cdf reptran_solar_envisat.lookup.N2O.cdf reptran_solar_envisat.lookup.O2.cdf reptran_solar_envisat.lookup.O3.cdf reptran_solar_ers.cdf reptran_solar_ers.lookup.CH4.cdf reptran_solar_ers.lookup.CO.cdf reptran_solar_ers.lookup.CO2.cdf reptran_solar_ers.lookup.H2O.cdf reptran_solar_ers.lookup.N2.cdf reptran_solar_ers.lookup.N2O.cdf reptran_solar_ers.lookup.O2.cdf reptran_solar_ers.lookup.O3.cdf reptran_solar_fine.cdf reptran_solar_goes-r.cdf reptran_solar_goes-r.lookup.CH4.cdf reptran_solar_goes-r.lookup.CO.cdf reptran_solar_goes-r.lookup.CO2.cdf reptran_solar_goes-r.lookup.H2O.cdf reptran_solar_goes-r.lookup.N2.cdf reptran_solar_goes-r.lookup.N2O.cdf reptran_solar_goes-r.lookup.O2.cdf reptran_solar_goes-r.lookup.O3.cdf reptran_solar_goes-s.cdf reptran_solar_goes-s.lookup.CH4.cdf reptran_solar_goes-s.lookup.CO.cdf reptran_solar_goes-s.lookup.CO2.cdf reptran_solar_goes-s.lookup.H2O.cdf reptran_solar_goes-s.lookup.N2.cdf reptran_solar_goes-s.lookup.N2O.cdf reptran_solar_goes-s.lookup.O2.cdf reptran_solar_goes-s.lookup.O3.cdf reptran_solar_goes-t.cdf reptran_solar_goes-t.lookup.CH4.cdf reptran_solar_goes-t.lookup.CO.cdf reptran_solar_goes-t.lookup.CO2.cdf reptran_solar_goes-t.lookup.H2O.cdf reptran_solar_goes-t.lookup.N2.cdf reptran_solar_goes-t.lookup.N2O.cdf reptran_solar_goes-t.lookup.O2.cdf reptran_solar_goes-t.lookup.O3.cdf reptran_solar_goes-u.cdf reptran_solar_goes-u.lookup.CH4.cdf reptran_solar_goes-u.lookup.CO.cdf reptran_solar_goes-u.lookup.CO2.cdf reptran_solar_goes-u.lookup.H2O.cdf reptran_solar_goes-u.lookup.N2.cdf reptran_solar_goes-u.lookup.N2O.cdf reptran_solar_goes-u.lookup.O2.cdf reptran_solar_goes-u.lookup.O3.cdf reptran_solar_himawari.cdf reptran_solar_himawari.lookup.CH4.cdf reptran_solar_himawari.lookup.CO.cdf reptran_solar_himawari.lookup.CO2.cdf reptran_solar_himawari.lookup.H2O.cdf reptran_solar_himawari.lookup.N2.cdf reptran_solar_himawari.lookup.N2O.cdf reptran_solar_himawari.lookup.O2.cdf reptran_solar_himawari.lookup.O3.cdf reptran_solar_landsat.cdf reptran_solar_landsat.lookup.CH4.cdf reptran_solar_landsat.lookup.CO.cdf reptran_solar_landsat.lookup.CO2.cdf reptran_solar_landsat.lookup.H2O.cdf reptran_solar_landsat.lookup.N2O.cdf reptran_solar_landsat.lookup.O2.cdf reptran_solar_medium.cdf reptran_solar_modis.cdf reptran_solar_modis.lookup.CH4.cdf reptran_solar_modis.lookup.CO.cdf reptran_solar_modis.lookup.CO2.cdf reptran_solar_modis.lookup.H2O.cdf reptran_solar_modis.lookup.N2.cdf reptran_solar_modis.lookup.N2O.cdf reptran_solar_modis.lookup.O2.cdf reptran_solar_modis.lookup.O3.cdf reptran_solar_msg.cdf reptran_solar_msg.lookup.CH4.cdf reptran_solar_msg.lookup.CO.cdf reptran_solar_msg.lookup.CO2.cdf reptran_solar_msg.lookup.H2O.cdf reptran_solar_msg.lookup.N2.cdf reptran_solar_msg.lookup.N2O.cdf reptran_solar_msg.lookup.O2.cdf reptran_solar_msg.lookup.O3.cdf reptran_solar_mtg-i.cdf reptran_solar_mtg-i.lookup.CH4.cdf reptran_solar_mtg-i.lookup.CO.cdf reptran_solar_mtg-i.lookup.CO2.cdf reptran_solar_mtg-i.lookup.H2O.cdf reptran_solar_mtg-i.lookup.N2.cdf reptran_solar_mtg-i.lookup.N2O.cdf reptran_solar_mtg-i.lookup.O2.cdf reptran_solar_mtg-i.lookup.O3.cdf reptran_solar_parasol.cdf reptran_solar_parasol.lookup.CO2.cdf reptran_solar_parasol.lookup.H2O.cdf reptran_solar_parasol.lookup.O2.cdf reptran_solar_proba.cdf reptran_solar_proba.lookup.CO2.cdf reptran_solar_proba.lookup.H2O.cdf reptran_solar_proba.lookup.O2.cdf reptran_solar_sentinel.cdf reptran_solar_sentinel.lookup.CH4.cdf reptran_solar_sentinel.lookup.CO.cdf reptran_solar_sentinel.lookup.CO2.cdf reptran_solar_sentinel.lookup.H2O.cdf reptran_solar_sentinel.lookup.N2.cdf reptran_solar_sentinel.lookup.N2O.cdf reptran_solar_sentinel.lookup.O2.cdf reptran_solar_sentinel.lookup.O3.cdf reptran_solar_seosat.cdf reptran_solar_seosat.lookup.H2O.cdf reptran_solar_seosat.lookup.O2.cdf reptran_solar_spot.cdf reptran_solar_spot.lookup.CH4.cdf reptran_solar_spot.lookup.CO.cdf reptran_solar_spot.lookup.CO2.cdf reptran_solar_spot.lookup.H2O.cdf reptran_solar_spot.lookup.N2O.cdf reptran_solar_spot.lookup.O2.cdf reptran_thermal_coarse.cdf reptran_thermal_coarse.lookup.CH4.cdf reptran_thermal_coarse.lookup.CO.cdf reptran_thermal_coarse.lookup.CO2.cdf reptran_thermal_coarse.lookup.H2O.cdf reptran_thermal_coarse.lookup.N2.cdf reptran_thermal_coarse.lookup.N2O.cdf reptran_thermal_coarse.lookup.O2.cdf reptran_thermal_coarse.lookup.O3.cdf reptran_thermal_earthcare.cdf reptran_thermal_earthcare.lookup.CH4.cdf reptran_thermal_earthcare.lookup.CO2.cdf reptran_thermal_earthcare.lookup.H2O.cdf reptran_thermal_earthcare.lookup.N2O.cdf reptran_thermal_earthcare.lookup.O3.cdf reptran_thermal_envisat.cdf reptran_thermal_envisat.lookup.CH4.cdf reptran_thermal_envisat.lookup.CO2.cdf reptran_thermal_envisat.lookup.H2O.cdf reptran_thermal_envisat.lookup.N2.cdf reptran_thermal_envisat.lookup.N2O.cdf reptran_thermal_envisat.lookup.O3.cdf reptran_thermal_ers.cdf reptran_thermal_ers.lookup.CH4.cdf reptran_thermal_ers.lookup.CO2.cdf reptran_thermal_ers.lookup.H2O.cdf reptran_thermal_ers.lookup.N2.cdf reptran_thermal_ers.lookup.N2O.cdf reptran_thermal_ers.lookup.O3.cdf reptran_thermal_fine.cdf reptran_thermal_goes-r.cdf reptran_thermal_goes-r.lookup.CH4.cdf reptran_thermal_goes-r.lookup.CO2.cdf reptran_thermal_goes-r.lookup.H2O.cdf reptran_thermal_goes-r.lookup.N2.cdf reptran_thermal_goes-r.lookup.N2O.cdf reptran_thermal_goes-r.lookup.O2.cdf reptran_thermal_goes-r.lookup.O3.cdf reptran_thermal_goes-s.cdf reptran_thermal_goes-s.lookup.CH4.cdf reptran_thermal_goes-s.lookup.CO2.cdf reptran_thermal_goes-s.lookup.H2O.cdf reptran_thermal_goes-s.lookup.N2.cdf reptran_thermal_goes-s.lookup.N2O.cdf reptran_thermal_goes-s.lookup.O2.cdf reptran_thermal_goes-s.lookup.O3.cdf reptran_thermal_goes-t.cdf reptran_thermal_goes-t.lookup.CH4.cdf reptran_thermal_goes-t.lookup.CO2.cdf reptran_thermal_goes-t.lookup.H2O.cdf reptran_thermal_goes-t.lookup.N2.cdf reptran_thermal_goes-t.lookup.N2O.cdf reptran_thermal_goes-t.lookup.O2.cdf reptran_thermal_goes-t.lookup.O3.cdf reptran_thermal_goes-u.cdf reptran_thermal_goes-u.lookup.CH4.cdf reptran_thermal_goes-u.lookup.CO2.cdf reptran_thermal_goes-u.lookup.H2O.cdf reptran_thermal_goes-u.lookup.N2.cdf reptran_thermal_goes-u.lookup.N2O.cdf reptran_thermal_goes-u.lookup.O2.cdf reptran_thermal_goes-u.lookup.O3.cdf reptran_thermal_himawari.cdf reptran_thermal_himawari.lookup.CH4.cdf reptran_thermal_himawari.lookup.CO2.cdf reptran_thermal_himawari.lookup.H2O.cdf reptran_thermal_himawari.lookup.N2.cdf reptran_thermal_himawari.lookup.N2O.cdf reptran_thermal_himawari.lookup.O2.cdf reptran_thermal_himawari.lookup.O3.cdf reptran_thermal_int.cdf reptran_thermal_int.lookup.CH4.cdf reptran_thermal_int.lookup.CO.cdf reptran_thermal_int.lookup.CO2.cdf reptran_thermal_int.lookup.H2O.cdf reptran_thermal_int.lookup.N2.cdf reptran_thermal_int.lookup.N2O.cdf reptran_thermal_int.lookup.O2.cdf reptran_thermal_int.lookup.O3.cdf reptran_thermal_landsat.cdf reptran_thermal_landsat.lookup.CH4.cdf reptran_thermal_landsat.lookup.CO2.cdf reptran_thermal_landsat.lookup.H2O.cdf reptran_thermal_landsat.lookup.N2O.cdf reptran_thermal_landsat.lookup.O3.cdf reptran_thermal_medium.cdf reptran_thermal_modis.cdf reptran_thermal_modis.lookup.CH4.cdf reptran_thermal_modis.lookup.CO.cdf reptran_thermal_modis.lookup.CO2.cdf reptran_thermal_modis.lookup.H2O.cdf reptran_thermal_modis.lookup.N2.cdf reptran_thermal_modis.lookup.N2O.cdf reptran_thermal_modis.lookup.O2.cdf reptran_thermal_modis.lookup.O3.cdf reptran_thermal_msg.cdf reptran_thermal_msg.lookup.CH4.cdf reptran_thermal_msg.lookup.CO.cdf reptran_thermal_msg.lookup.CO2.cdf reptran_thermal_msg.lookup.H2O.cdf reptran_thermal_msg.lookup.N2.cdf reptran_thermal_msg.lookup.N2O.cdf reptran_thermal_msg.lookup.O2.cdf reptran_thermal_msg.lookup.O3.cdf reptran_thermal_mtg-i.cdf reptran_thermal_mtg-i.lookup.CH4.cdf reptran_thermal_mtg-i.lookup.CO2.cdf reptran_thermal_mtg-i.lookup.H2O.cdf reptran_thermal_mtg-i.lookup.N2.cdf reptran_thermal_mtg-i.lookup.N2O.cdf reptran_thermal_mtg-i.lookup.O2.cdf reptran_thermal_mtg-i.lookup.O3.cdf reptran_thermal_sentinel.cdf reptran_thermal_sentinel.lookup.CH4.cdf reptran_thermal_sentinel.lookup.CO2.cdf reptran_thermal_sentinel.lookup.H2O.cdf reptran_thermal_sentinel.lookup.N2.cdf reptran_thermal_sentinel.lookup.N2O.cdf reptran_thermal_sentinel.lookup.O3.cdf channel_list.txt /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/reptran
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/reptran'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint'
+for dir in demourgues10 demourgues30 demourgues50 demourgues100 meier50 meier100; do make -C $dir install || exit $?; done
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/demourgues10'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/demourgues10
+/usr/bin/install -c -m 644 reptran_thermal_int.cdf reptran_thermal_int.lookup.CH4.cdf reptran_thermal_int.lookup.CO.cdf reptran_thermal_int.lookup.CO2.cdf reptran_thermal_int.lookup.H2O.cdf reptran_thermal_int.lookup.N2.cdf reptran_thermal_int.lookup.N2O.cdf reptran_thermal_int.lookup.O2.cdf reptran_thermal_int.lookup.O3.cdf  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/demourgues10
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/demourgues10'
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/demourgues30'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/demourgues30
+/usr/bin/install -c -m 644 reptran_thermal_int.cdf reptran_thermal_int.lookup.CH4.cdf reptran_thermal_int.lookup.CO.cdf reptran_thermal_int.lookup.CO2.cdf reptran_thermal_int.lookup.H2O.cdf reptran_thermal_int.lookup.N2.cdf reptran_thermal_int.lookup.N2O.cdf reptran_thermal_int.lookup.O2.cdf reptran_thermal_int.lookup.O3.cdf  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/demourgues30
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/demourgues30'
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/demourgues50'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/demourgues50
+/usr/bin/install -c -m 644 reptran_thermal_int.cdf reptran_thermal_int.lookup.CH4.cdf reptran_thermal_int.lookup.CO.cdf reptran_thermal_int.lookup.CO2.cdf reptran_thermal_int.lookup.H2O.cdf reptran_thermal_int.lookup.N2.cdf reptran_thermal_int.lookup.N2O.cdf reptran_thermal_int.lookup.O2.cdf reptran_thermal_int.lookup.O3.cdf  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/demourgues50
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/demourgues50'
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/demourgues100'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/demourgues100
+/usr/bin/install -c -m 644 reptran_thermal_int.cdf reptran_thermal_int.lookup.CH4.cdf reptran_thermal_int.lookup.CO.cdf reptran_thermal_int.lookup.CO2.cdf reptran_thermal_int.lookup.H2O.cdf reptran_thermal_int.lookup.N2.cdf reptran_thermal_int.lookup.N2O.cdf reptran_thermal_int.lookup.O2.cdf reptran_thermal_int.lookup.O3.cdf  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/demourgues100
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/demourgues100'
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/meier50'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/meier50
+/usr/bin/install -c -m 644 reptran_solar_int.cdf reptran_solar_int.lookup.CH4.cdf reptran_solar_int.lookup.CO.cdf reptran_solar_int.lookup.CO2.cdf reptran_solar_int.lookup.H2O.cdf reptran_solar_int.lookup.N2.cdf reptran_solar_int.lookup.N2O.cdf reptran_solar_int.lookup.O2.cdf reptran_solar_int.lookup.O3.cdf reptran_thermal_int.cdf reptran_thermal_int.lookup.CH4.cdf reptran_thermal_int.lookup.CO.cdf reptran_thermal_int.lookup.CO2.cdf reptran_thermal_int.lookup.H2O.cdf reptran_thermal_int.lookup.N2.cdf reptran_thermal_int.lookup.N2O.cdf reptran_thermal_int.lookup.O2.cdf reptran_thermal_int.lookup.O3.cdf  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/meier50
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/meier50'
+make[4]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/meier100'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/meier100
+/usr/bin/install -c -m 644 reptran_thermal_int.cdf reptran_thermal_int.lookup.CH4.cdf reptran_thermal_int.lookup.CO.cdf reptran_thermal_int.lookup.CO2.cdf reptran_thermal_int.lookup.H2O.cdf reptran_thermal_int.lookup.N2.cdf reptran_thermal_int.lookup.N2O.cdf reptran_thermal_int.lookup.O2.cdf reptran_thermal_int.lookup.O3.cdf  /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/correlated_k/repint/meier100
+make[4]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint/meier100'
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k/repint'
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/correlated_k'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter'
+for dir in adeos alos earthcare envisat ers goes himawari landsat modis msg parasol proba sentinel seosat spot ; do make -C $dir install || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/adeos'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/adeos
+/usr/bin/install -c -m 644 adeos1_polder_443NP adeos1_polder_443P1 adeos1_polder_443P2 adeos1_polder_443P3 adeos1_polder_490NP adeos1_polder_565NP adeos1_polder_670P1 adeos1_polder_670P2 adeos1_polder_670P3 adeos1_polder_763NP adeos1_polder_765NP adeos1_polder_865P1 adeos1_polder_865P2 adeos1_polder_865P3 adeos1_polder_910NP adeos2_polder_443 adeos2_polder_443P adeos2_polder_490 adeos2_polder_565 adeos2_polder_670P adeos2_polder_763 adeos2_polder_765 adeos2_polder_865P adeos2_polder_910 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/adeos
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/adeos'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/alos'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/alos
+/usr/bin/install -c -m 644 alos_avnir2_b1 alos_avnir2_b2 alos_avnir2_b3 alos_avnir2_b4 alos_prism /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/alos
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/alos'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/earthcare'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/earthcare
+/usr/bin/install -c -m 644 earthcare_bbr_shortwave earthcare_bbr_total earthcare_msi_b1 earthcare_msi_b2 earthcare_msi_b3 earthcare_msi_b4 earthcare_msi_b7 earthcare_msi_b8 earthcare_msi_b9 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/earthcare
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/earthcare'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/envisat'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/envisat
+/usr/bin/install -c -m 644 envisat_aatsr_ir11 envisat_aatsr_ir12 envisat_aatsr_ir37 envisat_aatsr_v16 envisat_aatsr_v555 envisat_aatsr_v659 envisat_aatsr_v870 envisat_meris_ch01 envisat_meris_ch02 envisat_meris_ch03 envisat_meris_ch04 envisat_meris_ch05 envisat_meris_ch06 envisat_meris_ch07 envisat_meris_ch08 envisat_meris_ch09 envisat_meris_ch10 envisat_meris_ch11 envisat_meris_ch12 envisat_meris_ch13 envisat_meris_ch14 envisat_meris_ch15 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/envisat
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/envisat'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/ers'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/ers
+/usr/bin/install -c -m 644 ers1_atsr_ir11 ers1_atsr_ir12 ers1_atsr_ir37 ers1_atsr_v16 ers2_atsr_ir11 ers2_atsr_ir12 ers2_atsr_ir37 ers2_atsr_v16 ers2_atsr_v555  ers2_atsr_v659  ers2_atsr_v870 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/ers
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/ers'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/goes'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/goes
+/usr/bin/install -c -m 644 goes-r_abi_ch01 goes-r_abi_ch02 goes-r_abi_ch03 goes-r_abi_ch04 goes-r_abi_ch05 goes-r_abi_ch06 goes-r_abi_ch07 goes-r_abi_ch08 goes-r_abi_ch09 goes-r_abi_ch10 goes-r_abi_ch11 goes-r_abi_ch12 goes-r_abi_ch13 goes-r_abi_ch14 goes-r_abi_ch15 goes-r_abi_ch16 goes-s_abi_ch01 goes-s_abi_ch02 goes-s_abi_ch03 goes-s_abi_ch04 goes-s_abi_ch05 goes-s_abi_ch06 goes-s_abi_ch07 goes-s_abi_ch08 goes-s_abi_ch09 goes-s_abi_ch10 goes-s_abi_ch11 goes-s_abi_ch12 goes-s_abi_ch13 goes-s_abi_ch14 goes-s_abi_ch15 goes-s_abi_ch16 goes-t_abi_ch01 goes-t_abi_ch02 goes-t_abi_ch03 goes-t_abi_ch04 goes-t_abi_ch05 goes-t_abi_ch06 goes-t_abi_ch07 goes-t_abi_ch08 goes-t_abi_ch09 goes-t_abi_ch10 goes-t_abi_ch11 goes-t_abi_ch12 goes-t_abi_ch13 goes-t_abi_ch14 goes-t_abi_ch15 goes-t_abi_ch16 goes-u_abi_ch01 goes-u_abi_ch02 goes-u_abi_ch03 goes-u_abi_ch04 goes-u_abi_ch05 goes-u_abi_ch06 goes-u_abi_ch07 goes-u_abi_ch08 goes-u_abi_ch09 goes-u_abi_ch10 goes-u_abi_ch11 goes-u_abi_ch12 goes-u_abi_ch13 goes-u_abi_ch14 goes-u_abi_ch15 goes-u_abi_ch16 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/goes
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/goes'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/himawari'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/himawari
+/usr/bin/install -c -m 644 himawari8_b01 himawari8_b02 himawari8_b03 himawari8_b04 himawari8_b05 himawari8_b06 himawari8_b07 himawari8_b08 himawari8_b09 himawari8_b10 himawari8_b11 himawari8_b12 himawari8_b13 himawari8_b14 himawari8_b15 himawari8_b16 himawari9_b01 himawari9_b02 himawari9_b03 himawari9_b04 himawari9_b05 himawari9_b06 himawari9_b07 himawari9_b08 himawari9_b09 himawari9_b10 himawari9_b11 himawari9_b12 himawari9_b13 himawari9_b14 himawari9_b15 himawari9_b16 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/himawari
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/himawari'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/landsat'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/landsat
+/usr/bin/install -c -m 644 landsat1_mss_b1 landsat1_mss_b2 landsat1_mss_b3 landsat1_mss_b4 landsat2_mss_b1 landsat2_mss_b2 landsat2_mss_b3 landsat2_mss_b4 landsat3_mss_b1 landsat3_mss_b2 landsat3_mss_b3 landsat3_mss_b4 landsat4_mss_b1 landsat4_mss_b2 landsat4_mss_b3 landsat4_mss_b4 landsat4_tm_b1 landsat4_tm_b2 landsat4_tm_b3 landsat4_tm_b4 landsat4_tm_b5 landsat4_tm_b6 landsat4_tm_b7 landsat5_mss_b1 landsat5_mss_b2 landsat5_mss_b3 landsat5_mss_b4 landsat5_tm_b1 landsat5_tm_b2 landsat5_tm_b3 landsat5_tm_b4 landsat5_tm_b5 landsat5_tm_b6 landsat5_tm_b7 landsat7_etm_b1 landsat7_etm_b2 landsat7_etm_b3 landsat7_etm_b4 landsat7_etm_b5 landsat7_etm_b6 landsat7_etm_b7 landsat7_etm_b8 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/landsat
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/landsat'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/modis'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/modis
+/usr/bin/install -c -m 644 modis_aqua_b01 modis_aqua_b02 modis_aqua_b03 modis_aqua_b04 modis_aqua_b05 modis_aqua_b06 modis_aqua_b07 modis_aqua_b08 modis_aqua_b09 modis_aqua_b10 modis_aqua_b11 modis_aqua_b12 modis_aqua_b13 modis_aqua_b14 modis_aqua_b15 modis_aqua_b16 modis_aqua_b17 modis_aqua_b18 modis_aqua_b19 modis_aqua_b20 modis_aqua_b21 modis_aqua_b22 modis_aqua_b23 modis_aqua_b24 modis_aqua_b25 modis_aqua_b26 modis_aqua_b27 modis_aqua_b28 modis_aqua_b29 modis_aqua_b30 modis_aqua_b31 modis_aqua_b32 modis_aqua_b33 modis_aqua_b34 modis_aqua_b35 modis_aqua_b36 modis_terra_b01 modis_terra_b02 modis_terra_b03 modis_terra_b04 modis_terra_b05 modis_terra_b06 modis_terra_b07 modis_terra_b08 modis_terra_b09 modis_terra_b10 modis_terra_b11 modis_terra_b12 modis_terra_b13 modis_terra_b14 modis_terra_b15 modis_terra_b16 modis_terra_b17 modis_terra_b18 modis_terra_b19 modis_terra_b20 modis_terra_b21 modis_terra_b22 modis_terra_b23 modis_terra_b24 modis_terra_b25 modis_terra_b26 modis_terra_b27 modis_terra_b28 modis_terra_b29 modis_terra_b30 modis_terra_b31 modis_terra_b32 modis_terra_b33 modis_terra_b34 modis_terra_b35 modis_terra_b36 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/modis
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/modis'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/msg'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/msg
+/usr/bin/install -c -m 644 msg1_seviri_ch006 msg1_seviri_ch008 msg1_seviri_ch016 msg1_seviri_ch039 msg1_seviri_ch062 msg1_seviri_ch073 msg1_seviri_ch087 msg1_seviri_ch097 msg1_seviri_ch108 msg1_seviri_ch120 msg1_seviri_ch134 msg1_seviri_hrv msg2_seviri_ch006 msg2_seviri_ch008 msg2_seviri_ch016 msg2_seviri_ch039 msg2_seviri_ch062 msg2_seviri_ch073 msg2_seviri_ch087 msg2_seviri_ch097 msg2_seviri_ch108 msg2_seviri_ch120 msg2_seviri_ch134 msg2_seviri_hrv msg3_seviri_ch006 msg3_seviri_ch008 msg3_seviri_ch016 msg3_seviri_ch039 msg3_seviri_ch062 msg3_seviri_ch073 msg3_seviri_ch087 msg3_seviri_ch097 msg3_seviri_ch108 msg3_seviri_ch120 msg3_seviri_ch134 msg3_seviri_hrv msg4_seviri_ch006 msg4_seviri_ch008 msg4_seviri_ch016 msg4_seviri_ch039 msg4_seviri_ch062 msg4_seviri_ch073 msg4_seviri_ch087 msg4_seviri_ch097 msg4_seviri_ch108 msg4_seviri_ch120 msg4_seviri_ch134 msg4_seviri_hrv /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/msg
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/msg'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/parasol'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/parasol
+/usr/bin/install -c -m 644 polder_1020 polder_443 polder_490 polder_565 polder_670 polder_763 polder_765 polder_865 polder_910 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/parasol
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/parasol'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/proba'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/proba
+/usr/bin/install -c -m 644 proba_chris_a01 proba_chris_a02 proba_chris_a03 proba_chris_a04 proba_chris_a05 proba_chris_a06 proba_chris_a07 proba_chris_a08 proba_chris_a09 proba_chris_a10 proba_chris_a11 proba_chris_a12 proba_chris_a13 proba_chris_a14 proba_chris_a15 proba_chris_a16 proba_chris_a17 proba_chris_a18 proba_chris_a19 proba_chris_a20 proba_chris_a21 proba_chris_a22 proba_chris_a23 proba_chris_a24 proba_chris_a25 proba_chris_a26 proba_chris_a27 proba_chris_a28 proba_chris_a29 proba_chris_a30 proba_chris_a31 proba_chris_a32 proba_chris_a33 proba_chris_a34 proba_chris_a35 proba_chris_a36 proba_chris_a37 proba_chris_a38 proba_chris_a39 proba_chris_a40 proba_chris_a41 proba_chris_a42 proba_chris_a43 proba_chris_a44 proba_chris_a45 proba_chris_a46 proba_chris_a47 proba_chris_a48 proba_chris_a49 proba_chris_a50 proba_chris_a51 proba_chris_a52 proba_chris_a53 proba_chris_a54 proba_chris_a55 proba_chris_a56 proba_chris_a57 proba_chris_a58 proba_chris_a59 proba_chris_a60 proba_chris_a61 proba_chris_a62 proba_chris_c01 proba_chris_c02 proba_chris_c03 proba_chris_c04 proba_chris_c05 proba_chris_c06 proba_chris_c07 proba_chris_c08 proba_chris_c09 proba_chris_c10 proba_chris_c11 proba_chris_c12 proba_chris_c13 proba_chris_c14 proba_chris_c15 proba_chris_c16 proba_chris_c17 proba_chris_c18 proba_chris_h01 proba_chris_h02 proba_chris_h03 proba_chris_h04 proba_chris_h05 proba_chris_h06 proba_chris_h07 proba_chris_h08 proba_chris_h09 proba_chris_h10 proba_chris_h11 proba_chris_h12 proba_chris_h13 proba_chris_h14 proba_chris_h15 proba_chris_h16 proba_chris_h17 proba_chris_h18 proba_chris_h19 proba_chris_h20 proba_chris_h21 proba_chris_h22 proba_chris_h23 proba_chris_h24 proba_chris_h25 proba_chris_h26 proba_chris_h27 proba_chris_h28 proba_chris_h29 proba_chris_h30 proba_chris_h31 proba_chris_h32 proba_chris_h33 proba_chris_h34 proba_chris_h35 proba_chris_h36 proba_chris_h37 proba_chris_l01 proba_chris_l01a proba_chris_l02 proba_chris_l02a proba_chris_l03 proba_chris_l03a proba_chris_l04 proba_chris_l04a proba_chris_l05 proba_chris_l05a proba_chris_l06 proba_chris_l06a proba_chris_l07 proba_chris_l07a proba_chris_l08 proba_chris_l08a proba_chris_l09 proba_chris_l09a proba_chris_l10 proba_chris_l10a proba_chris_l11 proba_chris_l11a proba_chris_l12 proba_chris_l12a proba_chris_l13 proba_chris_l13a proba_chris_l14 proba_chris_l14a proba_chris_l15 proba_chris_l15a proba_chris_l16 proba_chris_l16a proba_chris_l17 proba_chris_l17a proba_chris_l18 proba_chris_l18a proba_chris_w01 proba_chris_w02 proba_chris_w03 proba_chris_w04 proba_chris_w05 proba_chris_w06 proba_chris_w07 proba_chris_w08 proba_chris_w09 proba_chris_w10 proba_chris_w11 proba_chris_w12 proba_chris_w13 proba_chris_w14 proba_chris_w15 proba_chris_w16 proba_chris_w17 proba_chris_w18 README /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/proba
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/proba'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/sentinel'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/sentinel
+/usr/bin/install -c -m 644 sentinel2a_msi_b01 sentinel2a_msi_b02 sentinel2a_msi_b03 sentinel2a_msi_b04 sentinel2a_msi_b05 sentinel2a_msi_b06 sentinel2a_msi_b07 sentinel2a_msi_b08 sentinel2a_msi_b08a sentinel2a_msi_b09 sentinel2a_msi_b10 sentinel2a_msi_b11 sentinel3_olci_b01 sentinel3_olci_b02 sentinel3_olci_b03 sentinel3_olci_b04 sentinel3_olci_b05 sentinel3_olci_b06 sentinel3_olci_b07 sentinel3_olci_b08 sentinel3_olci_b09 sentinel3_olci_b10 sentinel3_olci_b11 sentinel3_olci_b12 sentinel3_olci_b13 sentinel3_olci_b14 sentinel3_olci_b15 sentinel3_olci_b16 sentinel3_olci_b17 sentinel3_olci_b18 sentinel3_olci_b19 sentinel3_olci_b20 sentinel3_olci_b21 sentinel3_slstr_b1 sentinel3_slstr_b2 sentinel3_slstr_b3 sentinel3_slstr_b4 sentinel3_slstr_b5 sentinel3_slstr_b6 sentinel3_slstr_b7 sentinel3_slstr_b8 sentinel3_slstr_b9 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/sentinel
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/sentinel'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/seosat'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/seosat
+/usr/bin/install -c -m 644 seosat_b1 seosat_b2 seosat_b3 seosat_b4 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/seosat
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/seosat'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/spot'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/spot
+/usr/bin/install -c -m 644 spot1_hrv_b1 spot1_hrv_b2 spot1_hrv_b3 spot1_hrv_pan spot2_hrv_b1 spot2_hrv_b2 spot2_hrv_b3 spot2_hrv_pan spot3_hrv_b1 spot3_hrv_b2 spot3_hrv_b3 spot3_hrv_pan spot4_hrvir_b1 spot4_hrvir_b2 spot4_hrvir_b3 spot4_hrvir_b4 spot4_hrvir_mono spot4_vegetation1_b0 spot4_vegetation1_b2 spot4_vegetation1_b3 spot4_vegetation1_b4 spot5_hrg_b1 spot5_hrg_b2 spot5_hrg_b3 spot5_hrg_b4 spot5_hrg_pan spot5_vegetation2_b0 spot5_vegetation2_b2 spot5_vegetation2_b3 spot5_vegetation2_b4 /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/filter/spot
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter/spot'
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/filter'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/cloudprp'
+make[2]: Nothing to be done for 'install'.
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/cloudprp'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/scripts'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/scripts
+/usr/bin/install -c -m 644 uvspec uvspec_commands /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/scripts
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/scripts'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/nca_lookup'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/nca_lookup
+/usr/bin/install -c -m 644 lookup_correct_cuboid_side_sort.dat lookup_correct_triangle_side_sort.dat lookup_side_triangle_sort.dat lookup_top_triangle_sort.dat lookup_correct_cuboid_top_sort.dat lookup_correct_triangle_top_sort.dat lookup_tau_cuboid_sort.dat /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/data/nca_lookup
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data/nca_lookup'
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/data'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/GUI'
+for dir in resources; do make -C $dir all || exit $?; done
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/GUI/resources'
+tar -xzf html_doc.tar.gz 
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/GUI/resources'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/bin
+/usr/bin/install -c GUI.py FloatSpin.py create.py widgets.py subprocess_fix.py app_setup.py config_setup.py exe_setup.py linux_setup.py variables.py Plot.py MakeExampleDialog.py wxmpl.py /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/bin
+for dir in resources; do make -C $dir install || exit $?; done
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/GUI/resources'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/GUI/resources
+/usr/bin/install -c -m 644 how_to.html GUI_DOC icon.png  splash.png Selected.png Label.png windows.ico default_example_image.png esa.gif /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/GUI/resources
+tar -xzvf html_doc.tar.gz -C /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/share/libRadtran/GUI/resources
+html_doc/
+html_doc/rpv_scale.html
+html_doc/fluorescence_file.html
+html_doc/thermal_bands_file.html
+html_doc/refractive_index_file.html
+html_doc/ic_layer.html
+html_doc/wc_file.html
+html_doc/mc_sensordirection.html
+html_doc/sza_file.html
+html_doc/no_absorption.html
+html_doc/ic_properties_interpolate.html
+html_doc/mol_tau_file.html
+html_doc/ic_level.html
+html_doc/no_molecular_absorption.html
+html_doc/disort_spherical_albedo.html
+html_doc/mc_emission.html
+html_doc/phi.html
+html_doc/rh_file.html
+html_doc/cox_and_munk_pcl.html
+html_doc/polradtran_aziorder.html
+html_doc/rpv_sigma.html
+html_doc/ic_ipa_files.html
+html_doc/mc_vroom.html
+html_doc/filter_function_file.html
+html_doc/spline_file.html
+html_doc/molecular_tau_file.html
+html_doc/aerosol_refrac_file.html
+html_doc/mol_modify.html
+html_doc/slit_function_file.html
+html_doc/transmittance_wl_file.html
+html_doc/mc_minscatters.html
+html_doc/rpv_theta.html
+html_doc/number_of_streams.html
+html_doc/zout_sea.html
+html_doc/mc_randomseed.html
+html_doc/pressure.html
+html_doc/aerosol_species_file.html
+html_doc/rpv_rho0.html
+html_doc/deltam.html
+html_doc/mc_visualize.html
+html_doc/sur_temperature.html
+html_doc/prndis.html
+html_doc/ctwostr_pseudospherical.html
+html_doc/wc_cloudcover.html
+html_doc/profile_file.html
+html_doc/print_disort_info.html
+html_doc/wc_files.html
+html_doc/rayleigh_crs.html
+html_doc/aerosol_moments_file.html
+html_doc/aerosol_file.html
+html_doc/polradtran_quad_type.html
+html_doc/disort_icm.html
+html_doc/aerosol_modify.html
+html_doc/rpv_k.html
+html_doc/atm_z_grid.html
+html_doc/profile_modify.html
+html_doc/mc_sensorposition.html
+html_doc/sslidar_nranges.html
+html_doc/raman.html
+html_doc/aerosol_set_tau.html
+html_doc/albedo.html
+html_doc/cox_and_munk_u10.html
+html_doc/mc_rpv_file.html
+html_doc/spline.html
+html_doc/mc_minphotons.html
+html_doc/radiosonde.html
+html_doc/ic_ipa.html
+html_doc/sslidar_polarisation.html
+html_doc/heating_rate.html
+html_doc/quiet.html
+html_doc/wc_set_gg.html
+html_doc/mc_std.html
+html_doc/mc_delta_scaling.html
+html_doc/absorption.html
+html_doc/mc_sample_grid.html
+html_doc/mol_abs_param.html
+html_doc/mc_albedo_file.html
+html_doc/bpdf_tsang_u10.html
+html_doc/wavelength_grid_file.html
+html_doc/brdf_rpv.html
+html_doc/no_scattering.html
+html_doc/cox_and_munk_u10_map.html
+html_doc/polradtran_src_code.html
+html_doc/ic_fu.html
+html_doc/mc_reference_to_nn.html
+html_doc/brdf_rpv_library.html
+html_doc/ic_properties.html
+html_doc/ic_cloudcover.html
+html_doc/mc_basename.html
+html_doc/data_files_path.html
+html_doc/thermal_bandwidth.html
+html_doc/mc_refraction.html
+html_doc/output_file.html
+html_doc/rpv_t2.html
+html_doc/output_process.html
+html_doc/mc_elevation_file.html
+html_doc/brdf_rpv_type.html
+html_doc/brdf_cam_solar_wind.html
+html_doc/aerosol_gg_file.html
+html_doc/aerosol_scale_tau.html
+html_doc/f11_mixing_ratio.html
+html_doc/z_interpolate.html
+html_doc/ipa_3d.html
+html_doc/ic_set_tau.html
+html_doc/day_of_year.html
+html_doc/aerosol_set_tau550.html
+html_doc/ic_set_tau550.html
+html_doc/sslidar.html
+html_doc/._.DS_Store
+html_doc/polradtran_nstokes.html
+html_doc/zout_interpolate.html
+html_doc/solar_file.html
+html_doc/raman_original.html
+html_doc/ck_lowtran_absorption.html
+html_doc/wc_scale_tau.html
+html_doc/profile_properties.html
+html_doc/output_format.html
+html_doc/wc_set_ssa.html
+html_doc/source.html
+html_doc/nscat.html
+html_doc/nrefrac.html
+html_doc/no_rayleigh.html
+html_doc/mc_escape.html
+html_doc/aerosol_vulcan.html
+html_doc/aerosol_set_gg.html
+html_doc/aerosol_sizedist_file.html
+html_doc/mc_polarisation.html
+html_doc/altitude.html
+html_doc/rpv_t1.html
+html_doc/nstr.html
+html_doc/wc_properties.html
+html_doc/ic_set_ssa.html
+html_doc/fluorescence.html
+html_doc/aerosol_visibility.html
+html_doc/mc_tipa.html
+html_doc/output_user.html
+html_doc/mc_backward.html
+html_doc/earth_radius.html
+html_doc/rayleigh_depol.html
+html_doc/isotropic_source_toa.html
+html_doc/reflectivity.html
+html_doc/core.css
+html_doc/albedo_library.html
+html_doc/n2o_mixing_ratio.html
+html_doc/mc_surface_reflectalways.html
+html_doc/mc_absorption.html
+html_doc/ic_modify.html
+html_doc/aerosol_profile_modtran.html
+html_doc/zout.html
+html_doc/disort_intcor.html
+html_doc/aerosol_set_ssa.html
+html_doc/transmittance.html
+html_doc/mc_panorama.html
+html_doc/mc_spherical.html
+html_doc/mc_rpv_type.html
+html_doc/.DS_Store
+html_doc/sur_temperature_file.html
+html_doc/wc_ipa_files.html
+html_doc/pressure_out.html
+html_doc/h2o_mixing_ratio.html
+html_doc/aerosol_ssa_file.html
+html_doc/aerosol_files.html
+html_doc/aerosol_species_library.html
+html_doc/aerosol_set_tau_at_wvl.html
+html_doc/albedo_file.html
+html_doc/brdf_cam.html
+html_doc/h2o_precip.html
+html_doc/f22_mixing_ratio.html
+html_doc/umu.html
+html_doc/aerosol_scale_ssa.html
+html_doc/wavelength_index.html
+html_doc/output_quantity.html
+html_doc/mc_hiddenline.html
+html_doc/tipa.html
+html_doc/cox_and_munk_solar_wind.html
+html_doc/rpv_file.html
+html_doc/cloud_overlap.html
+html_doc/aerosol_season.html
+html_doc/output.html
+html_doc/wc_scale_gg.html
+html_doc/verbose.html
+html_doc/mc_temperature_file.html
+html_doc/wc_level.html
+html_doc/wc_properties_interpolate.html
+html_doc/cloud_fraction_file.html
+html_doc/mc_panorama_alignment.html
+html_doc/cox_and_munk_uphi.html
+html_doc/mc_coherent_backscatter.html
+html_doc/aerosol_tau_file.html
+html_doc/mc_photons.html
+html_doc/mc_spectral_is_wvl.html
+html_doc/o3_crs.html
+html_doc/reverse_atmosphere.html
+html_doc/mi/
+html_doc/mi/mi20.png
+html_doc/mi/mi12.png
+html_doc/mi/mi41.png
+html_doc/mi/mi10.png
+html_doc/mi/mi36.png
+html_doc/mi/mi39.png
+html_doc/mi/mi21.png
+html_doc/mi/mi28.png
+html_doc/mi/mi22.png
+html_doc/mi/mi13.png
+html_doc/mi/mi50.png
+html_doc/mi/mi8.png
+html_doc/mi/mi16.png
+html_doc/mi/mi19.png
+html_doc/mi/mi18.png
+html_doc/mi/mi25.png
+html_doc/mi/mi6.png
+html_doc/mi/mi42.png
+html_doc/mi/mi11.png
+html_doc/mi/mi44.png
+html_doc/mi/mi26.png
+html_doc/mi/mi35.png
+html_doc/mi/mi31.png
+html_doc/mi/mi45.png
+html_doc/mi/mi7.png
+html_doc/mi/mi48.png
+html_doc/mi/mi47.png
+html_doc/mi/mi46.png
+html_doc/mi/mi9.png
+html_doc/mi/mi40.png
+html_doc/mi/mi5.png
+html_doc/mi/mi34.png
+html_doc/mi/mi27.png
+html_doc/mi/mi24.png
+html_doc/mi/mi32.png
+html_doc/mi/mi37.png
+html_doc/mi/mi3.png
+html_doc/mi/mi49.png
+html_doc/mi/mi15.png
+html_doc/mi/mi38.png
+html_doc/mi/mi4.png
+html_doc/mi/mi1.png
+html_doc/mi/mi30.png
+html_doc/mi/mi14.png
+html_doc/mi/mi17.png
+html_doc/mi/mi2.png
+html_doc/mi/mi33.png
+html_doc/mi/mi29.png
+html_doc/mi/mi43.png
+html_doc/mi/mi23.png
+html_doc/wavelength.html
+html_doc/sza.html
+html_doc/ch4_mixing_ratio.html
+html_doc/mol_file.html
+html_doc/aerosol_no_scattering.html
+html_doc/surface_temperature.html
+html_doc/ic_set_gg.html
+html_doc/rte_solver.html
+html_doc/cox_and_munk_sal.html
+html_doc/LaTeXML.cache
+html_doc/ic_no_scattering.html
+html_doc/mc_backward_writeallpixels.html
+html_doc/mc_forward_output.html
+html_doc/brightness.html
+html_doc/aerosol_refrac_index.html
+html_doc/wc_set_tau550.html
+html_doc/rayleigh_tau_file.html
+html_doc/atmosphere_file.html
+html_doc/mc_photons_file.html
+html_doc/cdisort_pseudospherical.html
+html_doc/mc_ipa.html
+html_doc/co2_mixing_ratio.html
+html_doc/mc_maxscatters.html
+html_doc/mc_bw_umu_file.html
+html_doc/fisot.html
+html_doc/filter_function_normalize.html
+html_doc/wc_layer.html
+html_doc/ic_scale_tau.html
+html_doc/radiosonde_levels_only.html
+html_doc/aerosol_default.html
+html_doc/polradtran_max_delta_tau.html
+html_doc/f12_mixing_ratio.html
+html_doc/cdisort_spherical_albedo.html
+html_doc/ic_scale_ssa.html
+html_doc/cloudcover.html
+html_doc/mc_bcond.html
+html_doc/mc_spectral_is.html
+html_doc/aerosol_haze.html
+html_doc/o2_mixing_ratio.html
+html_doc/mc_sample_cldprp.html
+html_doc/rpv_library.html
+html_doc/ic_scale_gg.html
+html_doc/reverse.html
+html_doc/wc_modify.html
+html_doc/mc_backward_output.html
+html_doc/ic_files.html
+html_doc/wc_ipa.html
+html_doc/wc_set_tau.html
+html_doc/crs_file.html
+html_doc/ic_habit.html
+html_doc/interpret_as_level.html
+html_doc/mixing_ratio.html
+html_doc/wc_scale_ssa.html
+html_doc/pseudospherical.html
+html_doc/ic_file.html
+html_doc/mc_heating.html
+html_doc/ck_fu_h2o_continuum.html
+html_doc/mc_panorama_view.html
+html_doc/crs_model.html
+html_doc/brdf_ambrals.html
+html_doc/mc_ambrals_file.html
+html_doc/surface_type.html
+html_doc/phi0.html
+html_doc/wc_no_scattering.html
+html_doc/mc_truncate.html
+html_doc/aerosol_angstrom.html
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/GUI/resources'
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6-build/GUI'

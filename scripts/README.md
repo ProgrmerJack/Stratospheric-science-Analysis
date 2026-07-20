@@ -1,0 +1,71 @@
+# Script Provenance
+
+Run scripts from the repository root with `py -3 -X utf8 <script>`. The CALIOP HDF4 extractor should be run with `py -3.12 -X utf8` on this workstation because `pyhdf` is installed in the Python 3.12 environment. Paths below show the source inputs and products each script owns.
+
+## Download And Source Extraction
+
+| Script | Main inputs | Creates or updates |
+|---|---|---|
+| `download/download_igra_regional_stations.py` | NOAA IGRA station IDs in the script | `Data/igra/stations/*-data.txt`, `Data/igra/stations/*.zip` |
+| `download/download_validation_datasets.py` | ECMWF/CDS ERA5 API | `Data/era5/era5_central_asia_monthly_pressure_2010_2025.nc`, `Data/era5/era5_central_asia_monthly_single_2010_2025.nc`, `Data/era5/era5_event_winds_2019_11.nc` |
+| `download/download_merra2_aerosol.py` | NASA CMR and GES DISC `M2TMNXAER_5.12.4` | `Data/merra2/aerosol/merra2_aerosol_monthly_2010_2025.csv`, status CSV |
+| `download/download_merra2_3d_dust_profiles.py` | Google Earth Engine `NASA/GSFC/MERRA/aer_nv/2` (`M2I3NVAER_5.12.4`) 3-hourly 72-layer aerosol mixing ratios; `DU001`--`DU005`, `DELP` and `AIRDENS` | `Data/merra2/vertical/merra2_3d_dust_profiles_monthly.csv`, layer-profile CSV and status CSV |
+| `download/download_cams_eac4_dust_profiles.py` | Copernicus ADS/CDS CAMS EAC4 monthly pressure-level dust aerosol mixing ratios | `Data/cams/eac4/cams_eac4_dust_profiles_monthly.csv`, layer-profile CSV and status CSV when ADS policies are accepted |
+| `download/download_merra2_deposition.py` | NASA CMR and GES DISC `M2TMNXADG_5.12.4` | `Data/merra2/deposition/merra2_deposition_monthly_2010_2025.csv`, status CSV |
+| `download/download_caliop_aerosol_typing.py` | NASA CMR and ASDC CALIOP Level 3 HDF4 files; configurable with `CALIOP_PRODUCT_VERSION`, `CALIOP_START_MONTH`, `CALIOP_END_MONTH`, `CALIOP_WORKERS` | CALIOP granule/monthly/status CSVs in `Data/caliop/`, including legacy V4.20 and full-mission V5.00 outputs |
+| `download/download_caliop_l2_daily_curtains.py` | NASA CMR and ASDC `CAL_LID_L2_05kmAPro-Standard-V5-00` HDF4 files; run with `py -3.12` | `Data/caliop/l2/caliop_l2_curtain_profiles_daily.csv`, bin CSV and status CSV |
+| `download/download_openaq_pm.py` | OpenAQ v3 monthly sensor API, `.env` OpenAQ key, `outputs/tables/regimes/aerosol_regime_monthly.csv` | `Data/openaq/openaq_pm25_monthly.csv`, `outputs/tables/impacts/openaq_pm25_*`, `outputs/charts/openaq_pm25_regime_anomalies.png` |
+| `download/download_who_mortality_epidemiology_inputs.py` | WHO Mortality Database ICD-10 and population archives plus OpenAQ annual exposure coverage | `Data/health/who_mortality/`, `Data/health/cause_specific_mortality_age.csv`, `Data/health/gemm_parameters.csv` and status CSV |
+| `download/prepare_ihme_gbd_epidemiology_inputs.py` | Official IHME GBD Results Tool CSV exports in `Data/health/gbd/exports/` or `IHME_GBD_EXPORTS` | `Data/health/gbd/cause_specific_mortality_age.csv`, `Data/health/gbd/gemm_parameters.csv` and status CSV when official exports are present |
+| `download/download_hysplit_gdas1_met.py` | NOAA public HYSPLIT GDAS1 S3 archive and `full_source_attribution_manifest.csv` | `Data/hysplit/met/gdas1/gdas1_required_files.csv`, optional GDAS1 downloads and download-status CSV |
+
+## Analysis And Validation
+
+| Script | Main inputs | Creates or updates |
+|---|---|---|
+| `analysis/process_near_space.py` | `Data/igra/metadata/igra2-station-list.txt`, `Data/igra/stations/*-data.txt`, paired AERONET AOD/SDA files | `outputs/tables/ingest/igra_*`, Dushanbe AERONET monthly metrics, AERONET site/regional coverage tables, `near_space_monthly_combo.csv` |
+| `analysis/atmospheric_analysis.py` | `outputs/tables/ingest/near_space_monthly_combo.csv`, IGRA/AERONET ingest tables | `outputs/tables/validation/correlation_analysis.csv`, `seasonal_comparative_analysis.csv`, and regime-support summaries under `outputs/tables/regimes/` |
+| `analysis/validation_analysis.py` | `outputs/tables/ingest/near_space_monthly_combo.csv`, ERA5, MERRA-2 aerosol, CALIOP monthly typing | `outputs/tables/validation/reanalysis_validation_monthly.csv`, validation correlations, deseasonalized tests, within-season tests, partial regressions, lag tests and layer sensitivity |
+| `analysis/aerosol_regime_analysis.py` | `outputs/tables/validation/reanalysis_validation_monthly.csv` | `outputs/tables/regimes/aerosol_regime_monthly.csv`, summary/threshold CSVs, configurable sensitivity classifications, `outputs/charts/aerosol_regime_matrix.png`, `aerosol_regime_frequency.png` |
+| `analysis/regime_change_analysis.py` | `outputs/tables/regimes/aerosol_regime_monthly.csv`, `outputs/tables/ingest/igra_station_monthly_metrics.csv`, `outputs/tables/validation/reanalysis_validation_monthly.csv` | Trend/changepoint CSVs, trend robustness CSVs, classifier sensitivity CSVs and `outputs/charts/regime_change_analysis.*` |
+| `analysis/vertical_regime_diagnostics.py` | `outputs/tables/regimes/aerosol_regime_monthly.csv`; `Data/merra2/vertical/merra2_3d_dust_profiles_monthly.csv` when available | CALIOP vertical occurrence diagnostics, CALIOP--MERRA-2 3D vertical-overlap/bias summaries and `outputs/charts/caliop_vertical_regime_diagnostics.*` |
+| `analysis/cams_vertical_bias_analysis.py` | `Data/cams/eac4/cams_eac4_dust_profiles_monthly.csv` and CALIOP vertical-regime monthly table | CAMS--CALIOP vertical-bias CSVs or status CSV when CAMS data are unavailable |
+| `analysis/caliop_l2_daily_curtain_analysis.py` | `Data/caliop/l2/caliop_l2_curtain_profiles_daily.csv`, regime table and event-ensemble table | CALIOP Level 2 daily/monthly/regime summary CSVs and `outputs/charts/caliop_l2_daily_curtain_analysis.*` |
+| `analysis/latent_regime_model.py` | `outputs/tables/regimes/aerosol_regime_monthly.csv` | Gaussian-mixture anomaly-regime model selection, centroids, posteriors, transition matrix, hand-classifier crosstab, occupancy trends and `outputs/charts/latent_regime_model.*` |
+| `analysis/pm_prediction_validation.py` | OpenAQ city-month exposure table, regime table, CALIOP vertical diagnostics and latent-regime posteriors | Year-blocked and city-held-out PM2.5 anomaly/exceedance prediction scores, coefficients, calibration table and `outputs/charts/pm_prediction_validation.*` |
+| `analysis/event_ensemble_diagnostics.py` | CALIOP vertical diagnostics, OpenAQ PM2.5 regime table, profile-heating sensitivity table, full-period ERA5 residence points and available HYSPLIT case summaries | Top-10 elevated-dust, near-surface-stagnation and mixed dust-pollution event ensemble CSVs and `outputs/charts/event_ensemble_diagnostics.*` |
+
+## Earth-System Impact Layers
+
+| Script | Main inputs | Creates or updates |
+|---|---|---|
+| `impacts/deposition_regime_analysis.py` | `Data/merra2/deposition/merra2_deposition_monthly_2010_2025.csv`, regime table | MERRA-2 deposition regime CSVs and `outputs/charts/merra2_deposition_by_regime.png` |
+| `impacts/openaq_exposure_screening.py` | `outputs/tables/impacts/openaq_pm25_regime_monthly.csv` | OpenAQ exposure-screening CSVs and `outputs/charts/openaq_pm25_exposure_screening.*` |
+| `impacts/population_health_screening.py` | `openaq_pm25_exposure_city_monthly.csv`; GHSL P2023A population grid via Earth Engine or cached `Data/population/ghsl_city_buffer_population_2025.csv` | Population-weighted PM2.5 city/regime CSVs and `outputs/charts/population_weighted_pm25_health_screening.*` |
+| `impacts/epidemiological_attribution.py` | OpenAQ exposure city-months, GHSL population buffers, World Bank `SP.DYN.CDRT.IN` crude death rates | City-month and regime attributable-mortality scenario CSVs, `Data/health/world_bank_crude_death_rate_latest.csv`, and `outputs/charts/epidemiological_attribution_by_regime.*` |
+| `impacts/full_epidemiological_attribution.py` | Annual OpenAQ city exposure; official `Data/health/gbd/` inputs when present, otherwise WHO/GEMM proxy inputs | GBD/IHME attribution CSVs when official inputs are present; otherwise bounded WHO/GEMM adult registered-mortality proxy CSVs |
+| `impacts/modis_snow_albedo_analysis.py` | Earth Engine MODIS products or cached `Data/modis/modis_snow_albedo_monthly_2000_2025.csv`, deposition/regime tables | MODIS regime/lag CSVs and `outputs/charts/modis_snow_albedo_regime_anomalies.png` |
+| `impacts/pixel_snow_darkening_screening.py` | Top coarse-dust target months, Earth Engine MODIS products, MERRA-2 deposition and MODIS regime tables | Pixel-level top-dust snow-albedo anomaly CSVs and `outputs/charts/pixel_snow_darkening_screening.*` |
+| `impacts/ceres_regime_analysis.py` | `Data/ceres/CERES_EBAF_Edition4.2.1_200003-202512.nc`, regime table | `Data/ceres/ceres_flux_monthly_2010_2025.csv`, CERES regime CSVs, `outputs/charts/ceres_flux_anomalies_by_regime.png` |
+| `impacts/radiative_closure_screening.py` | MODIS regime table and CERES regime table | First-order MODIS-CERES closure CSVs and `outputs/charts/radiative_closure_screening.*` |
+| `impacts/vertical_profile_radiative_sensitivity.py` | CALIOP/MERRA-2 vertical diagnostics and CERES clear-sky surface shortwave fluxes | Same-AOD MERRA-2-native versus CALIOP-constrained heating-placement diagnostic CSVs and `outputs/charts/vertical_profile_radiative_sensitivity.*` |
+| `impacts/snow_impurity_radiative_transfer.py` | `radiative_closure_monthly.csv` and `pixel_snow_darkening_summary.csv` | Observation-constrained snow-impurity forcing-emulator CSVs and `outputs/charts/snow_impurity_radiative_transfer.*` |
+| `impacts/full_snow_radiative_transfer.py` | Profile-heating and snow-emulator tables plus local `uvspec`, BioSNICAR and official SNICAR-ADv4 runtime assets | Representative libRadtran decks, BioSNICAR and official SNICAR-ADv4 outputs, manifest/results/status CSVs |
+
+## Trajectories And Source-Attribution Planning
+
+| Script | Main inputs | Creates or updates |
+|---|---|---|
+| `trajectories/trajectory_validation.py` | `Data/era5/era5_event_winds_2019_11.nc`, station inventory | ERA5 trajectory CSVs and `outputs/charts/era5_back_trajectories_2019_11.png` |
+| `trajectories/hysplit_ready_validation.py` | `Data/hysplit/*/tdump.*.txt`, `Data/hysplit/*/*_trj001.gif` | HYSPLIT endpoint/summary CSVs and HYSPLIT PNG panels |
+| `trajectories/select_source_attribution_targets.py` | Regime, validation, deposition and OpenAQ impact tables | `outputs/tables/trajectories/source_attribution_target_months.csv`, `source_attribution_target_summary.csv` |
+| `trajectories/era5_target_month_footprints.py` | `outputs/tables/trajectories/source_attribution_target_months.csv`, `Data/era5/era5_central_asia_monthly_pressure_2010_2025.nc` | ERA5 monthly-mean proxy footprint CSVs and `outputs/charts/era5_target_month_source_footprints.*` |
+| `trajectories/era5_ensemble_source_attribution.py` | Ranked target months and ERA5 monthly pressure-level winds | ERA5 perturbation-ensemble residence CSVs and `outputs/charts/era5_ensemble_source_attribution.*` |
+| `trajectories/era5_full_period_residence_climatology.py` | All classified months in `aerosol_regime_monthly.csv` and ERA5 monthly pressure-level winds | Full-period ERA5 perturbation-residence climatology CSVs and `outputs/charts/era5_full_period_residence_climatology.*` |
+| `trajectories/full_source_attribution_pipeline.py` | Event-ensemble table, local FLEXPART runtime, flex_extract source, HYSPLIT executable/met status and optional CTM run directory | Full source-attribution simulation manifest and status CSVs; HYSPLIT `tdump` outputs only when local HYSPLIT is configured |
+
+## Figures
+
+| Script | Main inputs | Creates or updates |
+|---|---|---|
+| `figures/make_validation_figures.py` | `outputs/tables/validation/reanalysis_validation_monthly.csv`, correlation table | Stability, AERONET, validation-correlation and CALIOP PNG panels in `outputs/charts/` |

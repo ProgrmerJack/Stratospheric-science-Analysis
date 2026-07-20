@@ -1,0 +1,27 @@
+# Python dependencies for reproducing the Central Asia aerosol-regime analysis.
+# Install with:  pip install -r requirements.txt   (Python 3.10+ recommended)
+# The Data/ archive already contains every downloaded source product, so the
+# cdsapi / earthengine-api / pyhdf packages are only needed if you re-download
+# raw inputs rather than use the archived products.
+
+# --- core analysis ---
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+xarray
+netCDF4
+
+# --- figures ---
+matplotlib
+cartopy
+Pillow
+
+# --- raw-data download (optional; needs external accounts/credentials) ---
+requests
+cdsapi            # ECMWF/Copernicus ERA5 & CAMS (needs a free CDS account + ~/.cdsapirc)
+earthengine-api   # MERRA-2 3-D dust & MODIS via Google Earth Engine (needs GEE auth)
+
+# --- CALIOP Level 2 HDF4 extraction (needs the HDF4 C library; run with Python 3.12) ---
+pyhdf

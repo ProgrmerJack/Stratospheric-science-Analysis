@@ -1,0 +1,7 @@
+GRIB meteorology required from 2012-02-05 06:00 to 2012-02-15 18:00 UTC (backward run).
+
+After flex_extract writes GRIB into the met directory, append one row per
+file to AVAILABLE (keep the 3-line header). Fixed format is:
+  YYYYMMDD HHMMSS<6 spaces>FILENAME<spaces>ON DISC
+Example:
+  20230605 060000      EA23060506           ON DISC

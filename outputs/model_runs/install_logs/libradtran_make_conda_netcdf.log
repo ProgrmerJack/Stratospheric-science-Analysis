@@ -1,0 +1,180 @@
+for dir in examples src_py libsrc_c libsrc_f src lib unittests GUI; do make -C $dir all || exit $?; done
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples'
+for dir in GUI mc_solar_forward mc_thermal_backward mc_thermal_forward test_mie tests triangular_srfc write_optical_properties ; do make -C $dir all || exit $?; done
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI'
+for dir in lbl_O2A mc_clear profile_1D_wc profile_1D_wc_cooling single_scattering_lidar spectrum_terrestrial_sbdart profile_1D_wc_heating spectrum_UV radiance_principal_plane spectrum_sciamachy spectrum_solar_sbdart spectrum_GOME spectrum_flex brightness_msg transmittance_reptran spectrum_terrestrial_reptran radiance_sentinel radiance_sentinel_sunglint; do make -C $dir all || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/lbl_O2A'
+cp lbl_O2A.INP inp.inp
+cp lbl_O2A_prev.jpg big.jpg
+cp lbl_O2A_thumb.jpg thumb.jpg	
+cp lbl_O2A_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/lbl_O2A'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/mc_clear'
+cp mc_clear.INP inp.inp
+cp mc_clear_prev.jpg big.jpg
+cp mc_clear_thumb.jpg thumb.jpg	
+cp mc_clear_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/mc_clear'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/profile_1D_wc'
+cp profile_1D_wc.INP inp.inp
+cp profile_1D_wc_prev.jpg big.jpg
+cp profile_1D_wc_thumb.jpg thumb.jpg	
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/profile_1D_wc'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/profile_1D_wc_cooling'
+cp profile_1D_wc_cooling.INP inp.inp
+cp profile_1D_wc_cooling_prev.jpg big.jpg
+cp profile_1D_wc_cooling_thumb.jpg thumb.jpg	
+cp profile_1D_wc_cooling_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/profile_1D_wc_cooling'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/single_scattering_lidar'
+cp single_scattering_lidar.INP inp.inp
+cp single_scattering_lidar_prev.jpg big.jpg
+cp single_scattering_lidar_thumb.jpg thumb.jpg	
+cp single_scattering_lidar_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/single_scattering_lidar'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_terrestrial_sbdart'
+cp spectrum_terrestrial_sbdart.INP inp.inp
+cp spectrum_terrestrial_sbdart_prev.jpg big.jpg
+cp spectrum_terrestrial_sbdart_thumb.jpg thumb.jpg
+cp spectrum_terrestrial_sbdart_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_terrestrial_sbdart'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/profile_1D_wc_heating'
+cp profile_1D_wc_heating.INP inp.inp
+cp profile_1D_wc_heating_prev.jpg big.jpg
+cp profile_1D_wc_heating_thumb.jpg thumb.jpg	
+cp profile_1D_wc_heating_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/profile_1D_wc_heating'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_UV'
+cp spectrum_UV.INP inp.inp
+cp spectrum_UV_prev.jpg big.jpg
+cp spectrum_UV_thumb.jpg thumb.jpg
+cp spectrum_UV_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_UV'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/radiance_principal_plane'
+cp radiance_principal_plane.INP inp.inp
+cp radiance_principal_plane_prev.jpg big.jpg
+cp radiance_principal_plane_thumb.jpg thumb.jpg	
+cp radiance_principal_plane_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/radiance_principal_plane'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_sciamachy'
+cp spectrum_sciamachy.INP inp.inp
+cp spectrum_sciamachy_prev.jpg big.jpg
+cp spectrum_sciamachy_thumb.jpg thumb.jpg	
+cp spectrum_sciamachy_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_sciamachy'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_solar_sbdart'
+cp spectrum_solar_sbdart.INP inp.inp
+cp spectrum_solar_sbdart_prev.jpg big.jpg
+cp spectrum_solar_sbdart_thumb.jpg thumb.jpg	
+cp spectrum_solar_sbdart_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_solar_sbdart'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_GOME'
+cp spectrum_GOME.inp inp.inp
+cp spectrum_GOME_prev.jpg big.jpg
+cp spectrum_GOME_thumb.jpg thumb.jpg
+cp spectrum_GOME_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_GOME'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_flex'
+cp spectrum_flex.inp inp.inp
+cp spectrum_flex_prev.jpg big.jpg
+cp spectrum_flex_thumb.jpg thumb.jpg
+cp spectrum_flex_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_flex'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/brightness_msg'
+cp brightness_msg.INP inp.inp
+cp brightness_msg_prev.jpg big.jpg
+cp brightness_msg_thumb.jpg thumb.jpg	
+cp brightness_msg_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/brightness_msg'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/transmittance_reptran'
+cp transmittance_reptran.INP inp.inp
+cp transmittance_reptran_prev.jpg big.jpg
+cp transmittance_reptran_thumb.jpg thumb.jpg
+cp transmittance_reptran_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/transmittance_reptran'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_terrestrial_reptran'
+cp spectrum_terrestrial_reptran.INP inp.inp
+cp spectrum_terrestrial_reptran_prev.jpg big.jpg
+cp spectrum_terrestrial_reptran_thumb.jpg thumb.jpg
+cp spectrum_terrestrial_reptran_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/spectrum_terrestrial_reptran'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/radiance_sentinel'
+cp radiance_sentinel.INP inp.inp
+cp radiance_sentinel_prev.jpg big.jpg
+cp radiance_sentinel_thumb.jpg thumb.jpg	
+cp radiance_sentinel_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/radiance_sentinel'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/radiance_sentinel_sunglint'
+cp radiance_sentinel_sunglint.INP inp.inp
+cp radiance_sentinel_sunglint_prev.jpg big.jpg
+cp radiance_sentinel_sunglint_thumb.jpg thumb.jpg	
+cp radiance_sentinel_sunglint_info.txt info.txt
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI/radiance_sentinel_sunglint'
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/GUI'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/mc_solar_forward'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/mc_solar_forward'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/mc_thermal_backward'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/mc_thermal_backward'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/mc_thermal_forward'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/mc_thermal_forward'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/test_mie'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/test_mie'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/tests'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/tests'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc'
+for dir in pano_flat_surface_solar pano_flat_surface_thermal pano_vertical_wall_solar pano_vertical_wall_thermal forward_flat_surface forward_flat_surface_thermal ; do make -C $dir all || exit $?; done
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/pano_flat_surface_solar'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/pano_flat_surface_solar'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/pano_flat_surface_thermal'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/pano_flat_surface_thermal'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/pano_vertical_wall_solar'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/pano_vertical_wall_solar'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/pano_vertical_wall_thermal'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/pano_vertical_wall_thermal'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/forward_flat_surface'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/forward_flat_surface'
+make[3]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/forward_flat_surface_thermal'
+for dir in ; do make -C $dir all || exit $?; done
+make[3]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc/forward_flat_surface_thermal'
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/triangular_srfc'
+make[2]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/write_optical_properties'
+for dir in ; do make -C $dir all || exit $?; done
+make[2]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples/write_optical_properties'
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/examples'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src_py'
+/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/envs/libradtran/bin/python3 writeLex.py
+/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src_py/aerosol_options.py:101: SyntaxWarning: invalid escape sequence '\A'
+  helpstr='Scale the aerosol optical depth using the {\AA}ngstr{\"o}m formula.', 
+/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src_py/cloud_options.py:133: SyntaxWarning: invalid escape sequence '\c'
+  helpstr='Ice crystal habit for the \citet{Yang2000}, \citet{Key2002}, \code{baum_v36}, \code{hey} parameterizations.',
+/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src_py/cloud_options.py:147: SyntaxWarning: invalid escape sequence '\c'
+  helpstr='Ice crystal habit for the \citet{yang2013} parameterization.',
+/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src_py/mc_options.py:884: SyntaxWarning: invalid escape sequence '\c'
+  Enable refraction for \code{rte_solver montecarlo}. Works only 
+/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src_py/output_options.py:49: SyntaxWarning: invalid escape sequence '\c'
+  helpstr='If specified, informative messages are turned off. See also \code{verbose}.',
+/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src_py/output_options.py:105: SyntaxWarning: invalid escape sequence '\c'
+  helpstr='Decide how the output from \code{uvspec} is processed.',
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src_py'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/libsrc_c'
+   compiling allocnd.c
+   compiling ascii.c
+   compiling bandec.c
+   compiling bpdf.c
+   compiling cdisort.c
+   compiling cnv.c
+   compiling common_math.c
+make[1]: *** No rule to make target '/opt/local/include/netcdf.h', needed by 'triangle_surface.o'.  Stop.
+make[1]: *** Waiting for unfinished jobs....
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/libsrc_c'
+make: *** [Makefile:39: all] Error 2

@@ -1,0 +1,7 @@
+benchmark,overlap,ci_lo,ci_hi,note
+matched_month_real,0.915,,,MERRA-2 month vs same CALIOP month
+unrestricted_shuffle_null,0.87,0.862,0.878,random pairing (destroys seasonality); P(null>=real)=0.0000
+within_calendar_month_shuffle_null,0.91,0.909,0.912,seasonality-preserving; P(null>=real)=0.0000
+caliop_calendar_month_climatology,0.962,,,CALIOP month vs its own calendar-month climatology (seasonal reference)
+merra2_vs_caliop_month_climatology,0.918,,,MERRA-2 month vs CALIOP calendar-month climatology
+trivial_all_0_2km,0.652,,,all mass in lowest bin (structural floor)

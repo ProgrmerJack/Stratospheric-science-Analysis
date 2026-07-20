@@ -1,0 +1,180 @@
+for dir in src_py libsrc_c libsrc_f src examples doc data GUI; do make -C $dir install || exit $?; done
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src_py'
+make[1]: Nothing to be done for 'install'.
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src_py'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/libsrc_c'
+make[1]: Warning: File '.depend' has modification time 0.042 s in the future
+   compiling triangle_surface.c
+   compiling c_tzs.c
+   compiling equation.c
+   compiling errors.c
+   compiling fortran_and_c.c
+   compiling function.c
+   compiling integrat.c
+   compiling linear.c
+   compiling locate.c
+   compiling miecalc.c
+   compiling nca.c
+   compiling netCDF_surface.c
+   compiling netCDF_functions.c
+   compiling phasetable.c
+   compiling rayleigh.c
+   compiling raytracing.c
+   compiling regress.c
+   compiling rodents.c
+   compiling schwarzschild.c
+   compiling snow.c
+   compiling sofi.c
+   compiling specrend_uvspec.c
+   compiling spl.c
+   compiling sslidar.c
+   compiling sun.c
+   compiling sunpos.c
+   compiling table.c
+   compiling tribox3.c
+   compiling twomaxrnd.c
+   compiling twostrebe.c
+   compiling dynamic_twostream.c
+   compiling dynamic_tenstream.c
+   compiling uvspecrandom.c
+   compiling wavelength.c
+   compiling wcloud3d.c
+   compiling mystic.c
+mystic.c: In function 'setup_profiles1D.constprop':
+mystic.c:19807:23: warning: argument 1 range [18446744071562067968, 18446744073709551615] exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+19807 |     atmos->ddis_eps = calloc ((size_t) atmos->Nz, sizeof (double));
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from mystic.c:15:
+/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/envs/libradtran/x86_64-conda-linux-gnu/sysroot/usr/include/stdlib.h:675:14: note: in a call to allocation function 'calloc' declared here
+  675 | extern void *calloc (size_t __nmemb, size_t __size)
+      |              ^~~~~~
+   compiling alis.c
+   compiling sos.c
+   compiling yang56.c
+   compiling vroom.c
+   compiling ambralsfor.c
+   compiling ocean.c
+   compiling Corefinder.c
+   compiling Stack.c
+   compiling LinArray.c
+   compiling twomaxrnd3C.c
+   creating ../lib/libRadtran_c.a
+rm -f ../lib/libRadtran_c.a
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib
+rm -f /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib/libRadtran_c.a
+/usr/bin/install -c -m 644 ../lib/libRadtran_c.a /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib/libRadtran_c.a
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/include/libRadtran
+/usr/bin/install -c -m 644 alis.h allocnd.h ambralsfor.h ascii.h bandec.h bpdf.h cdisort.h cnv.h common_math.h triangle_surface.h c_tzs.h equation.h errors.h fortran_and_c.h function.h GLmystic.h integrat.h lidar.h linear.h locate.h matrix_operations.h miecalc.h misc.h mystic_3d.h mystic.h nca.h netCDF_surface.h netCDF_functions.h numeric.h ocean.h phasetable.h rayleigh.h raytracing.h regress.h rodents.h schwarzschild.h snow.h sofi.h specrend_uvspec.h spl.h sslidar.h sun.h sunpos.h table.h tribox3.h twomaxrnd.h dynamic_twostream.h dynamic_tenstream.h twostrebe.h uvspecrandom.h vroom.h wavelength.h wcloud3d.h   Corefinder.h  Stack.h  LinArray.h  yang56.h  sos.h  twomaxrnd3C.h /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/include/libRadtran
+make[1]: warning:  Clock skew detected.  Your build may be incomplete.
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/libsrc_c'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/libsrc_f'
+   compiling aeropt.f
+   compiling aerprof.f
+   compiling aerwvn.f
+   compiling cozena.f
+   compiling eval.f
+   compiling inter.f
+   compiling linpol.f
+   compiling newton_co.f
+   compiling read_array.f
+   compiling setout.f
+   compiling wcloud.f
+   compiling zspl3.f
+   compiling dcsevl.f
+   compiling dei.f
+   compiling de1.f
+   compiling initds.f
+   compiling xermsg.f
+   compiling xerprn.f
+   compiling j4save.f
+   compiling xersve.f
+   compiling xerhlt.f
+   compiling xercnt.f
+   compiling xgetua.f
+   compiling fdump.f
+   compiling i1mach.f
+   compiling swde.f
+   compiling MIEV0.f
+   compiling REFICE.f
+   compiling REFWAT.f
+   compiling wrefice.f
+   compiling wrefwat.f
+   compiling bhmie.f
+   compiling DISORT.f
+   compiling ErrPack.f
+   compiling DISORTblas.f
+   compiling DISORTlapack.f
+   compiling dcheck.f
+   compiling DISORT2.f
+   compiling ErrPack2.f
+   compiling LINPAK.f
+   compiling BDREF.f
+   compiling oceabrdf.f
+   compiling dpsdisort.f
+   compiling dpmisc.f
+   compiling twostr.f
+   compiling tcheck.f
+   compiling sss.f
+   compiling xstopx.f
+   compiling cplkavg.f
+   compiling qgaust.f
+   compiling spsdisort.f
+   compiling spsmisc.f
+   compiling avhrr11.f
+   compiling avhrr12.f
+   compiling avhrr13.f
+   compiling avhrr14.f
+   compiling avhrr15.f
+   compiling avhrr21.f
+   compiling avhrr22.f
+   compiling avhrr23.f
+   compiling avhrr24.f
+   compiling avhrr31.f
+   compiling avhrr32.f
+   compiling avhrr33.f
+   compiling avhrr34.f
+   compiling avhrr35.f
+   compiling avhrr41.f
+   compiling avhrr51.f
+   compiling sssi.f
+   compiling IGBP_spectral_albedo.f
+   compiling wvapour.f
+   compiling d1mach.f
+   compiling r1mach.f
+rm -f ../lib/libRadtran_f.a
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib
+rm -f /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib/libRadtran_f.a
+/usr/bin/install -c -m 644 ../lib/libRadtran_f.a /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/lib/libRadtran_f.a
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/include/libRadtran
+/usr/bin/install -c -m 644 f77-uscore.h /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/include/libRadtran
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/libsrc_f'
+make[1]: Entering directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src'
+mkdir -p /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/bin
+/usr/bin/install -c  ../bin/angres ../bin/cldprp ../bin/conv ../bin/integrate ../bin/make_angresfunc ../bin/make_slitfunction ../bin/mie ../bin/noon ../bin/phase ../bin/plkavg ../bin/pmom ../bin/read_Stamnes_tab ../bin/snowalbedo ../bin/sofi ../bin/spline ../bin/ssradar ../bin/sza2time ../bin/time2sza ../bin/uvspec ../bin/uvspecfunction ../bin/uvspec_mpi ../bin/vac2air ../bin/vrs_ocean_albedo ../bin/zenith    /mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/libradtran/bin
+/usr/bin/install: cannot stat '../bin/angres': No such file or directory
+/usr/bin/install: cannot stat '../bin/cldprp': No such file or directory
+/usr/bin/install: cannot stat '../bin/conv': No such file or directory
+/usr/bin/install: cannot stat '../bin/integrate': No such file or directory
+/usr/bin/install: cannot stat '../bin/make_angresfunc': No such file or directory
+/usr/bin/install: cannot stat '../bin/make_slitfunction': No such file or directory
+/usr/bin/install: cannot stat '../bin/mie': No such file or directory
+/usr/bin/install: cannot stat '../bin/noon': No such file or directory
+/usr/bin/install: cannot stat '../bin/phase': No such file or directory
+/usr/bin/install: cannot stat '../bin/plkavg': No such file or directory
+/usr/bin/install: cannot stat '../bin/pmom': No such file or directory
+/usr/bin/install: cannot stat '../bin/read_Stamnes_tab': No such file or directory
+/usr/bin/install: cannot stat '../bin/snowalbedo': No such file or directory
+/usr/bin/install: cannot stat '../bin/sofi': No such file or directory
+/usr/bin/install: cannot stat '../bin/spline': No such file or directory
+/usr/bin/install: cannot stat '../bin/ssradar': No such file or directory
+/usr/bin/install: cannot stat '../bin/sza2time': No such file or directory
+/usr/bin/install: cannot stat '../bin/time2sza': No such file or directory
+/usr/bin/install: cannot stat '../bin/uvspec': No such file or directory
+/usr/bin/install: cannot stat '../bin/uvspecfunction': No such file or directory
+/usr/bin/install: cannot stat '../bin/uvspec_mpi': No such file or directory
+/usr/bin/install: cannot stat '../bin/vac2air': No such file or directory
+/usr/bin/install: cannot stat '../bin/vrs_ocean_albedo': No such file or directory
+/usr/bin/install: cannot stat '../bin/zenith': No such file or directory
+make[1]: *** [Makefile:373: install] Error 1
+make[1]: Leaving directory '/mnt/c/Users/Jack0/GitHub/Stratospheric-science-Analysis/Data/runtime/src/libRadtran-2.0.6/src'
+make: *** [Makefile:103: install] Error 2

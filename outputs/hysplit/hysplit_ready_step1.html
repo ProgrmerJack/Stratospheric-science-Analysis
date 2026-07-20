@@ -1,0 +1,751 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD><TITLE> READY HYSPLIT</TITLE>
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="expires" CONTENT="-1">
+<link rel="stylesheet" href="/hypub/style.css">
+<link rel="stylesheet" href="/hypub/hysplitnoaa.css">
+<script src="/hypub/hysplit.js"></script>
+<style>
+.mapBox {
+    width: 0px;
+    display:block;
+    height: 0px;
+    z-index:1000;
+    padding:0px;
+    border: 0px solid black;
+    overflow: hidden;
+}
+</style>
+<script src="/js/jquery-3.6.1.min.js"></script>
+<script src="/hypub/tinybox.js" type="text/javascript"></script>
+<script src="/hypub/map.js" type="text/javascript"></script>
+<script id="_fed_an_ua_tag" async type="text/javascript" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&subagency=NOAA"></script>
+</head>
+
+<BODY onload="openClose()" topmargin="0" leftmargin="0">
+<div id="page_center">
+
+<TABLE bgcolor="#FFFFFF">
+<TR>
+  <TD>
+  <div class="clearing"></div>
+  <div class="bannerContainer">
+  <div id="screenBanner"><img src="/images/banner/ARL_banner.png"
+	usemap="#ARLLinks"
+	alt="Air Resources Laboratory banner image"></div>
+  </div>
+  <map name="ARLLinks">
+  <area shape="rect" coords="165,0,950,130"
+	href="https://www.arl.noaa.gov/index.php"
+	alt="Air Resources Laboratory web site"
+	title="Air Resources Laboratory web site">
+  <area shape="circle" coords="73,65,60"
+	href="https://www.noaa.gov/"
+	alt="National Oceanic and Atmospheric Administration (NOAA)"
+	title="National Oceanic and Atmospheric Administration (NOAA)">
+  </map>
+  <img src="/hypub/rdylogo.jpg" alt="READY logo" style="float: right;" />
+  <ul class="breadcrumbs">
+        <li><a href="https://www.arl.noaa.gov">ARL Home</a></li>
+        <li>&nbsp;>&nbsp;<a href="/ready.php">READY</a></li>
+        <li>&nbsp;>&nbsp;<a href="/READYtransp.php">Transport &amp; Dispersion Modeling</a></li>
+        <li>&nbsp;>&nbsp;<a href="/HYSPLIT.php">HYSPLIT</a></li>
+                <li>&nbsp;>&nbsp;HYSPLIT Trajectory Model</li>
+      </ul>
+
+<div class="clearing">&nbsp;</div>
+<div class="page_content">
+
+<div class="floatBox" id="bestTitle">
+  <div class="left"><h1>Meteorology & Starting Location(s)</h1></div>
+   <div class="clearing">&nbsp;</div>
+</div>
+
+<div class="page_content">
+
+<FORM id="form1" ACTION="/hypub-bin/trajsrcm.pl" METHOD="POST">
+<div>
+<h2>Trajectory Calculation</h2>
+<div class="input_section">
+<table>
+<tr>
+  <td><u><b>Meteorology:</b></u>&nbsp&nbsp&nbsp </td>
+  <td colspan="2"><SELECT NAME="metdata" SIZE="1">
+        <option value="GDAS1" selected>GDAS (1 degree, global, 2006-present)</option>
+        <option value="GFS0p25">GFS (0.25 degree, global, 06/2019-present)</option>
+        <option value="GDAS0p5">GDAS (0.5 degree, global, 09/2007-06/2019)</option>
+        <option value="NAM12">NAM 12km (pressure, U.S., 05/2007-present)</option>
+        <option value="HRRR">HRRR 3km (sigma, U.S., 06/2019-present)</option>
+        <option value="HRRR.V1">HRRRV1 3km (sigma, U.S., 06/2015-07/2019)</option>
+        <option value="NAMS">NAM 12km (hybrid sigma-pressure, U.S., 03/2010-present)</option>
+        <option value="NARR">NARR 32km (N.A., 1979-2019)</option>
+        <option value="EDAS40">EDAS 40km (U.S., 2004-present)</option>
+        <option value="EDAS">EDAS 80km (U.S., 1997-2004)</option>
+        <option value="NGM">NGM (N.A., 1991-1997)</option>
+        <option value="reanalysis">REANALYSIS (global, 1948-present)</option>
+        <option value="WRF27km">WRF 27km (U.S., 1980-present)</option>
+        <option value="WRFARW">WRF ARW (CAPTEX Tracer Experiment)</option>
+        <option value="CFSR">CFSR (CAPTEX 10/23/1994 - 10/27/1994)</option>
+        <option value="MM5">MM5 (METREX Tracer Experiment)</option>
+        <option value="Research">RESEARCH</option>
+      </SELECT>
+    </td>
+    <td nowrap>
+     <div id="headerDiv">
+       <div id="titleText"><a id="myHeader" href="javascript:toggle2('Arcdata','myHeader');" >More info</a><img src="/hypub/dropdown_closed.gif"></div>
+     </div>
+     <div style="clear:both;"></div>
+    </td>
+   </tr>
+   <tr>
+    <td width="50%" colspan="7">
+     <div id="contentDiv">
+       <div id="Arcdata" style="display: none;">
+          <p>For more information on the archived data sets, see this link:</p>
+          <a href="/archives.php" target="_blank">Archived Data Sets</a>
+       </div>
+     </div>
+    </td>
+</tr>
+</table>
+<br>
+<br>
+<table>
+<tr>
+<td colspan="10" align="left"><b><u>Source Location</u></b> (enter using <b><u>one</u></b> of the following methods):
+</td>
+</tr>
+<tr>
+  <td colspan="10" align="center">
+       <div id="mapSquare" class="mapBox">
+          <div id="map" style="width: 660px; height: 450px"></div>
+       </div>
+  </td>
+</tr>
+<tr>
+<td nowrap><a id="gmap"></a></td>
+</tr>
+<tr>
+<td nowrap><p>Click a location on the map or select from below:</p></td>
+</tr>
+<tr>
+<td nowrap><INPUT TYPE="RADIO" NAME="SOURCELOC" VALUE="decdegree" ID="ddl" CHECKED>Decimal Degrees Latitude: </td>
+<td colspan="4"><INPUT id="LatId" TYPE="text" NAME="Lat" size="9">
+<SELECT id="nsId" NAME="Latns">
+<option selected>N</option>
+<option>S</option>
+</SELECT>
+</td>
+<td colspan="5">Longitude: <INPUT id="LonId" TYPE="text" NAME="Lon" size="10">
+<SELECT id="ewId" NAME="Lonew">
+<option selected>W</option>
+<option>E</option>
+    </SELECT>
+  </td>
+</tr>
+<tr>
+<td><INPUT TYPE="RADIO" NAME="SOURCELOC" VALUE="dms">DDD/MM/SS Latitude: </td>
+<td><INPUT TYPE="text" NAME="Latd" size="5"></td>
+<td><INPUT TYPE="text" NAME="Latm" size="5"></td>
+<td><INPUT TYPE="text" NAME="Lats" size="5"></td>
+<td><SELECT NAME="Latdns">
+<option selected>N</option>
+<option>S</option>
+</SELECT>
+</td>
+<td>Longitude: </td>
+<td><INPUT TYPE="text" NAME="Lond" size="5"></td>
+<td><INPUT TYPE="text" NAME="Lonm" size="5"></td>
+<td><INPUT TYPE="text" NAME="Lons" size="5"></td>
+<td><SELECT NAME="Londew">
+<option selected>W</option>
+<option>E</option>
+    </SELECT>
+  </td>
+</tr>
+<tr>
+  <td></td><td align="center">Deg.</td><td align="center">Min.</td><td align="center">Sec.</td><td></td>
+  <td></td><td align="center">Deg.</td><td align="center">Min.</td><td align="center">Sec.</td><td></td>
+</tr>
+</table>
+<table>
+<tr>
+<td nowrap><INPUT TYPE="RADIO" NAME="SOURCELOC" VALUE="city">City (Country or State: name: lat: lon): </td>
+<td colspan="2"><SELECT NAME="CITYNAME" SIZE="1">
+    <OPTION SELECTED>
+<OPTION>AK:  Nome:  64.50:  -165.43
+<OPTION>AK:  Juneau:  58.37:  -134.58
+<OPTION>AK:  Fairbanks:  64.82:  -147.87
+<OPTION>AK:  Barrow:  71.30:  -156.78
+<OPTION>AK:  Anchorage:  61.17:  -150.02
+<OPTION>AK:  Seward:  60.18:  -149.75
+<OPTION>AK:  McGrath:  62.97:  -155.62
+<OPTION>AK:  Ketchikan:  55.35:  -131.70
+<OPTION>AK:  Bettles:  66.92:  -151.52
+<OPTION>AK:  Adak:  51.88:  -176.65
+<OPTION>AL:  Huntsville:  34.65:  -86.77
+<OPTION>AL:  Birmingham:  33.57:  -86.75
+<OPTION>AL:  Dothan:  31.32:  -85.45
+<OPTION>AL:  Montgomery:  32.30:  -86.40
+<OPTION>AL:  Evergreen:  31.42:  -87.05
+<OPTION>AL:  Camden:  31.99:  -87.29
+<OPTION>AL:  Mobile:  30.68:  -88.25
+<OPTION>AL:  Florence:  34.83:  -87.66
+<OPTION>AL:  Fort Payne:  34.44:  -85.68
+<OPTION>AR:  Little Rock:  35.22:  -92.38
+<OPTION>AR:  Texarkana:  33.45:  -94.00
+<OPTION>AR:  Jonesboro:  35.83:  -90.65
+<OPTION>AR:  Pine Bluff:  34.17:  -91.93
+<OPTION>AR:  Fort Smith:  35.35:  -94.37
+<OPTION>AR:  Fayetteville:  36.00:  -94.17
+<OPTION>AZ:  Tucson:  32.12:  -110.93
+<OPTION>AZ:  Phoenix:  33.44:  -112.02
+<OPTION>AZ:  Flagstaff:  35.13:  -111.67
+<OPTION>AZ:  Yuma:  32.65:  -114.62
+<OPTION>AZ:  Parker:  34.13:  -114.28
+<OPTION>AZ:  Gila Bend:  32.89:  -112.72
+<OPTION>AZ:  Globe:  33.38:  -110.77
+<OPTION>CA:  San Diego:  32.73:  -117.17
+<OPTION>CA:  Los Angeles:  34.03:  -118.33
+<OPTION>CA:  San Jose:  37.36:  -121.92
+<OPTION>CA:  Fresno:  36.77:  -119.72
+<OPTION>CA:  Redding:  40.56:  -122.36
+<OPTION>CA:  Bishop:  37.60:  -118.60
+<OPTION>CA:  San Luis Obispo:  35.23:  -120.65
+<OPTION>CA:  Blue Canyon:  39.26:  -120.71
+<OPTION>CA:  Fairfield:  38.25:  -122.04
+<OPTION>CA:  Stockton:  37.96:  -121.31
+<OPTION>CA:  San Francisco:  37.76:  -122.43
+<OPTION>CA:  Needles:  34.77:  -114.62
+<OPTION>CA:  Bakersfield:  35.43:  -119.05
+<OPTION>CA:  Imperial:  32.84:  -115.57
+<OPTION>CA:  Eureka:  40.77:  -124.10
+<OPTION>CA:  Sacramento:  38.56:  -121.47
+<OPTION>CA:  Santa Rosa:  38.52:  -122.82
+<OPTION>CA:  Monterey:  36.58:  -121.85
+<OPTION>CA:  Livermore:  37.69:  -121.81
+<OPTION>CA:  Palm Springs:  33.83:  -116.50
+<OPTION>CA:  Alturas:  41.48:  -120.57
+<OPTION>CA:  Yreka:  41.74:  -122.58
+<OPTION>CO:  Denver:  39.75:  -104.87
+<OPTION>CO:  Pueblo:  38.29:  -104.52
+<OPTION>CO:  Grand Junction:  39.12:  -108.53
+<OPTION>CO:  Durango:  37.15:  -107.75
+<OPTION>CO:  Burlington:  39.15:  -102.17
+<OPTION>CO:  Steamboat Springs:  40.48:  -106.82
+<OPTION>CO:  Trinidad:  37.25:  -104.33
+<OPTION>CO:  Ft Collins:  40.58:  -105.08
+<OPTION>CO:  Colorado Springs:  38.82:  -104.72
+<OPTION>CO:  Lamar:  38.07:  -102.68
+<OPTION>CO:  Leadville:  39.22:  -106.32
+<OPTION>CO:  Alamosa:  37.46:  -105.87
+<OPTION>CT:  Hartford:  41.73:  -72.65
+<OPTION>CT:  Bridgeport:  41.17:  -73.13
+<OPTION>DC:  Washington:  38.85:  -77.04
+<OPTION>DE:  Dover:  39.13:  -75.47
+<OPTION>FL:  Tampa:  27.97:  -82.53
+<OPTION>FL:  Orlando:  28.55:  -81.33
+<OPTION>FL:  Miami Int'l:  25.80:  -80.28
+<OPTION>FL:  Key West:  24.58:  -81.75
+<OPTION>FL:  Palm Beach:  26.68:  -80.09
+<OPTION>FL:  Ocala:  29.17:  -82.22
+<OPTION>FL:  Cross City:  29.64:  -83.12
+<OPTION>FL:  Tallahassee:  30.38:  -84.37
+<OPTION>FL:  Pensacola:  30.47:  -87.20
+<OPTION>FL:  Panama City:  30.20:  -85.68
+<OPTION>FL:  Naples:  26.16:  -81.77
+<OPTION>FL:  St Augustine:  29.96:  -81.34
+<OPTION>FL:  Jacksonville:  30.49:  -81.69
+<OPTION>FL:  Gainesville:  29.69:  -82.27
+<OPTION>FL:  Daytona Beach:  29.18:  -81.05
+<OPTION>GA:  Atlanta:  33.65:  -84.42
+<OPTION>GA:  Augusta:  33.37:  -81.96
+<OPTION>GA:  Macon:  32.70:  -83.65
+<OPTION>GA:  Savannah:  32.13:  -81.20
+<OPTION>GA:  Albany:  31.53:  -84.18
+<OPTION>GA:  Valdosta:  30.85:  -83.28
+<OPTION>GA:  Alma:  31.54:  -82.51
+<OPTION>GA:  St Simons Island:  31.15:  -81.39
+<OPTION>GA:  Columbus:  32.52:  -84.93
+<OPTION>GA:  Athens:  33.95:  -83.32
+<OPTION>GA:  Metter:  32.40:  -82.06
+<OPTION>GU:  Saipan:  15.21:  145.72
+<OPTION>GU:  Tinian:  14.96:  145.65
+<OPTION>GU:  Rota:  14.16:  145.23
+<OPTION>GU:  Guam:  13.48:  144.81
+<OPTION>HI:  Kona:  19.74:  -156.04
+<OPTION>HI:  Kahului:  20.89:  -156.44
+<OPTION>HI:  Lihue:  21.98:  -159.34
+<OPTION>HI:  Honolulu:  21.33:  -157.94
+<OPTION>HI:  Hilo:  19.72:  -155.06
+<OPTION>HI:  Lanai City:  20.78:  -156.95
+<OPTION>HI:  Kaunankaki:  21.15:  -157.10
+<OPTION>IA:  Des Moines:  41.53:  -93.65
+<OPTION>IA:  Waterloo:  42.55:  -92.40
+<OPTION>IA:  Sioux City:  42.40:  -96.38
+<OPTION>IA:  Mason City:  43.15:  -93.33
+<OPTION>IA:  Dubuque:  42.40:  -90.70
+<OPTION>IA:  Ottumwa:  41.01:  -92.42
+<OPTION>IA:  Creston:  41.06:  -94.37
+<OPTION>IA:  Fort Dodge:  42.51:  -94.18
+<OPTION>IA:  Burlington:  40.81:  -91.12
+<OPTION>IA:  Cedar Rapids:  41.88:  -91.70
+<OPTION>ID:  Boise:  43.57:  -116.22
+<OPTION>ID:  Twin Falls:  42.48:  -114.48
+<OPTION>ID:  Sun Valley:  43.50:  -114.30
+<OPTION>ID:  Salmon:  45.12:  -113.88
+<OPTION>ID:  Pocatello:  42.92:  -112.60
+<OPTION>ID:  Lewiston:  46.38:  -117.02
+<OPTION>ID:  Idaho Falls:  43.52:  -112.07
+<OPTION>ID:  Bonners Ferry:  48.68:  -116.34
+<OPTION>ID:  McCall:  44.88:  -116.10
+<OPTION>IL:  Springfield:  39.85:  -89.67
+<OPTION>IL:  Chicago:  41.98:  -87.90
+<OPTION>IL:  Peoria:  40.67:  -89.68
+<OPTION>IL:  Rockford:  42.20:  -89.10
+<OPTION>IL:  Mount Vernon:  38.32:  -88.86
+<OPTION>IN:  South Bend:  41.70:  -86.32
+<OPTION>IN:  Indianapolis:  39.73:  -86.27
+<OPTION>IN:  Lafayette:  40.40:  -86.87
+<OPTION>IN:  Fort Wayne:  41.00:  -85.20
+<OPTION>IN:  Evansville:  38.05:  -87.53
+<OPTION>IN:  Quincy:  39.94:  -91.20
+<OPTION>IN:  Moline:  41.50:  -90.52
+<OPTION>IN:  Terre Haute:  39.45:  -87.30
+<OPTION>IN:  Muncie:  40.19:  -85.38
+<OPTION>IN:  Bloomington:  39.16:  -86.52
+<OPTION>IN:  Greensburg:  39.33:  -85.52
+<OPTION>IN:  Gary:  41.62:  -87.42
+<OPTION>IN:  Rensselaer:  40.95:  -87.18
+<OPTION>KS:  Goodland:  39.37:  -101.70
+<OPTION>KS:  Liberal:  37.05:  -100.97
+<OPTION>KS:  Dodge City:  37.77:  -99.97
+<OPTION>KS:  Wichita:  37.65:  -97.43
+<OPTION>KS:  Topeka:  39.07:  -95.62
+<OPTION>KS:  Hill City:  39.22:  -99.50
+<OPTION>KS:  Garden City:  37.93:  -100.72
+<OPTION>KS:  Medicine Lodge:  37.30:  -98.58
+<OPTION>KS:  Hays:  38.86:  -99.27
+<OPTION>KS:  Chanute:  37.67:  -95.48
+<OPTION>KS:  Salina:  38.80:  -97.65
+<OPTION>KY:  Paducah:  37.07:  -88.77
+<OPTION>KY:  Louisville:  38.23:  -85.67
+<OPTION>KY:  London:  37.13:  -84.07
+<OPTION>KY:  Somerset:  37.07:  -84.61
+<OPTION>KY:  Hazard:  37.25:  -83.19
+<OPTION>KY:  Jackson:  37.56:  -83.38
+<OPTION>KY:  Mount Sterling:  38.05:  -83.94
+<OPTION>KY:  Morehead:  38.18:  -83.44
+<OPTION>KY:  Bowling Green:  36.97:  -86.43
+<OPTION>KY:  Middlesboro:  36.61:  -83.72
+<OPTION>KY:  Pikeville:  37.48:  -82.52
+<OPTION>LA:  New Orleans:  30.03:  -90.03
+<OPTION>LA:  Shreveport:  32.47:  -93.82
+<OPTION>LA:  Lake Charles:  30.12:  -93.22
+<OPTION>LA:  Baton Rouge:  30.53:  -91.15
+<OPTION>LA:  Monroe:  32.52:  -92.05
+<OPTION>LA:  Alexandria:  31.38:  -92.30
+<OPTION>MA:  Concord:  43.20:  -71.50
+<OPTION>MA:  Worcester:  42.27:  -71.87
+<OPTION>MA:  Pittsfield:  42.45:  -73.25
+<OPTION>MA:  Nantucket:  41.25:  -70.07
+<OPTION>MA:  Cape Cod:  41.78:  -70.50
+<OPTION>MA:  Boston:  42.37:  -71.03
+<OPTION>MD:  Baltimore:  39.18:  -76.67
+<OPTION>MD:  Oakland:  39.52:  -79.27
+<OPTION>MD:  Salisbury:  38.33:  -75.50
+<OPTION>MD:  Point of Rocks:  39.28:  -77.53
+<OPTION>MD:  Hagerstown:  39.70:  -77.72
+<OPTION>ME:  Portland:  43.65:  -70.32
+<OPTION>ME:  Caribou:  46.86:  -68.01
+<OPTION>ME:  Bangor:  44.80:  -68.78
+<OPTION>ME:  Millinocket:  45.66:  -68.71
+<OPTION>ME:  Eastport:  44.90:  -67.01
+<OPTION>ME:  Rumford:  44.53:  -70.53
+<OPTION>ME:  Frenchville:  47.28:  -68.38
+<OPTION>ME:  Bar Harbor:  44.39:  -68.20
+<OPTION>ME:  Clayton Lake:  46.61:  -69.52
+<OPTION>ME:  Houlton:  46.13:  -67.84
+<OPTION>ME:  Greenville:  45.47:  -69.55
+<OPTION>ME:  Augusta:  44.32:  -69.80
+<OPTION>MI:  Marquette:  46.54:  -87.41
+<OPTION>MI:  Detroit:  42.23:  -83.33
+<OPTION>MI:  Sault St Marie:  46.47:  -84.37
+<OPTION>MI:  Saginaw:  43.53:  -84.08
+<OPTION>MI:  Lansing:  42.77:  -84.60
+<OPTION>MI:  Ironwood:  46.53:  -90.13
+<OPTION>MI:  Port Huron:  42.92:  -82.53
+<OPTION>MI:  Alpena:  45.07:  -83.57
+<OPTION>MI:  Traverse City:  44.73:  -85.58
+<OPTION>MI:  Newberry:  46.53:  -85.51
+<OPTION>MI:  Houghton:  47.15:  -88.48
+<OPTION>MI:  Iron Mountain:  45.82:  -88.06
+<OPTION>MI:  Holland:  42.75:  -86.10
+<OPTION>MI:  Big Rapids:  43.72:  -85.50
+<OPTION>MI:  Jackson:  42.27:  -84.47
+<OPTION>MI:  South Haven:  42.41:  -86.35
+<OPTION>MI:  Pentwater:  43.78:  -86.49
+<OPTION>MI:  Kalamazoo:  42.23:  -85.55
+<OPTION>MI:  Grand Rapids:  42.88:  -85.52
+<OPTION>MI:  Escanaba:  45.73:  -87.08
+<OPTION>MI:  Bad Axe:  43.79:  -82.99
+<OPTION>MI:  Flint:  42.98:  -83.73
+<OPTION>MI:  Houghton Lake:  44.38:  -84.68
+<OPTION>MI:  Otsego County Airport:  45.02:  -84.68
+<OPTION>MI:  Pellston:  45.58:  -84.80
+<OPTION>MN:  Minneapolis:  44.88:  -93.22
+<OPTION>MN:  Duluth:  46.83:  -92.18
+<OPTION>MN:  International Falls:  48.57:  -93.38
+<OPTION>MN:  St Cloud:  45.55:  -94.07
+<OPTION>MN:  Fergus Falls:  46.30:  -96.07
+<OPTION>MN:  Marshall:  44.45:  -95.82
+<OPTION>MN:  Bemidji:  47.48:  -94.88
+<OPTION>MN:  Baudette:  48.71:  -94.58
+<OPTION>MO:  St Louis:  38.75:  -90.37
+<OPTION>MO:  Springfield:  37.23:  -93.38
+<OPTION>MO:  Poplar Bluff:  36.77:  -90.47
+<OPTION>MO:  Columbia:  38.82:  -92.22
+<OPTION>MO:  Kansas City:  39.32:  -94.72
+<OPTION>MO:  Farmington:  37.76:  -90.43
+<OPTION>MO:  Branson:  36.56:  -93.19
+<OPTION>MO:  West Plains:  36.77:  -91.90
+<OPTION>MO:  Rolla:  37.89:  -91.77
+<OPTION>MO:  Osage Beach:  38.13:  -92.60
+<OPTION>MO:  Nevada:  37.83:  -94.37
+<OPTION>MO:  Joplin:  37.14:  -94.52
+<OPTION>MO:  Spickard:  40.25:  -93.72
+<OPTION>MO:  St Joseph:  40.28:  -95.53
+<OPTION>MS:  Tupelo:  34.27:  -88.77
+<OPTION>MS:  Jackson:  32.32:  -90.08
+<OPTION>MS:  Meridian:  32.33:  -88.75
+<OPTION>MS:  Mccomb:  31.18:  -90.47
+<OPTION>MS:  Gulfport:  30.40:  -89.07
+<OPTION>MS:  Greenwood:  33.50:  -90.08
+<OPTION>MS:  Clarksdale:  34.30:  -90.51
+<OPTION>MT:  Missoula:  46.92:  -114.08
+<OPTION>MT:  Glasgow:  48.22:  -106.62
+<OPTION>MT:  Butte:  45.95:  -112.50
+<OPTION>MT:  Billings:  45.80:  -108.53
+<OPTION>MT:  Kalispell:  48.30:  -114.27
+<OPTION>MT:  Helena:  46.60:  -112.00
+<OPTION>MT:  Havre:  48.55:  -109.77
+<OPTION>MT:  Sidney:  47.72:  -104.18
+<OPTION>MT:  Miles City:  46.43:  -105.87
+<OPTION>MT:  Jordan:  47.33:  -106.93
+<OPTION>MT:  Glendive:  47.13:  -104.80
+<OPTION>MT:  Wolf Point:  48.10:  -105.58
+<OPTION>MT:  Lewistown:  47.05:  -109.45
+<OPTION>MT:  Great Falls:  47.48:  -111.37
+<OPTION>MT:  Baker:  46.38:  -104.24
+<OPTION>MT:  Broadus:  45.42:  -105.46
+<OPTION>MT:  Livingston:  45.70:  -110.47
+<OPTION>NC:  Raleigh-Durham:  35.87:  -78.78
+<OPTION>NC:  CapeHatteras:  35.27:  -75.55
+<OPTION>NC:  Newport:  34.78:  -76.88
+<OPTION>NC:  Greenville:  35.63:  -77.30
+<OPTION>NC:  Charlotte:  35.20:  -80.84
+<OPTION>NC:  Hickory:  35.75:  -81.38
+<OPTION>NC:  Elizabeth City:  36.26:  -76.17
+<OPTION>NC:  Asheville:  35.57:  -82.55
+<OPTION>NC:  Winston-Salem:  36.13:  -80.23
+<OPTION>NC:  Wilmington:  34.27:  -77.92
+<OPTION>NC:  New Bern:  35.08:  -77.04
+<OPTION>NC:  Roanoke Rapids:  36.43:  -77.70
+<OPTION>NC:  Rocky Mount:  35.85:  -77.87
+<OPTION>NC:  Fayetteville:  34.98:  -78.88
+<OPTION>ND:  Minot:  48.27:  -101.28
+<OPTION>ND:  Fargo:  46.90:  -96.80
+<OPTION>ND:  Bismarck:  46.77:  -100.75
+<OPTION>ND:  Grand Forks:  47.95:  -97.18
+<OPTION>ND:  Williston:  48.18:  -103.63
+<OPTION>ND:  Devil's Lake:  48.11:  -98.87
+<OPTION>ND:  Dickinson:  46.78:  -102.80
+<OPTION>ND:  Jamestown:  46.92:  -98.68
+<OPTION>NE:  North Platte:  41.13:  -100.68
+<OPTION>NE:  Hastings:  40.60:  -98.43
+<OPTION>NE:  Lincoln:  40.85:  -96.75
+<OPTION>NE:  Norfolk:  41.98:  -97.43
+<OPTION>NE:  Valentine:  42.87:  -100.55
+<OPTION>NE:  Scottsbluff:  41.87:  -103.60
+<OPTION>NE:  Mccook:  40.22:  -100.58
+<OPTION>NE:  Alliance:  42.05:  -102.80
+<OPTION>NE:  Omaha:  41.30:  -95.90
+<OPTION>NE:  Chadron:  42.82:  -103.00
+<OPTION>NH:  Mt Washington:  44.27:  -71.30
+<OPTION>NJ:  Trenton:  40.28:  -74.82
+<OPTION>NJ:  Atlantic City:  39.45:  -74.57
+<OPTION>NM:  Albuquerque:  35.05:  -106.60
+<OPTION>NM:  Roswell:  33.30:  -104.53
+<OPTION>NM:  Tucumcari:  35.18:  -103.60
+<OPTION>NM:  Silver City:  32.63:  -108.17
+<OPTION>NM:  Sante Fe:  35.62:  -106.08
+<OPTION>NM:  Las Cruces:  32.30:  -106.77
+<OPTION>NM:  Hobbs:  32.68:  -103.20
+<OPTION>NM:  Gallup:  35.52:  -108.78
+<OPTION>NM:  Clayton:  36.45:  -103.15
+<OPTION>NM:  Carlsbad:  32.33:  -104.27
+<OPTION>NV:  Las Vegas:  36.08:  -115.17
+<OPTION>NV:  Elko:  40.83:  -115.78
+<OPTION>NV:  Reno:  39.50:  -119.78
+<OPTION>NV:  Ely:  39.28:  -114.85
+<OPTION>NV:  Austin:  39.83:  -117.13
+<OPTION>NV:  Wendover:  40.72:  -114.04
+<OPTION>NV:  Eureka:  39.60:  -116.01
+<OPTION>NV:  Winnemuca:  40.90:  -117.81
+<OPTION>NY:  New York City:  40.77:  -73.98
+<OPTION>NY:  Syracuse:  43.12:  -76.12
+<OPTION>NY:  Buffalo:  42.93:  -78.73
+<OPTION>NY:  Albany:  42.75:  -73.80
+<OPTION>NY:  Rochester:  43.12:  -77.67
+<OPTION>NY:  Elmira:  42.17:  -76.90
+<OPTION>NY:  Massena:  44.93:  -74.85
+<OPTION>NY:  Binghamton:  42.22:  -75.98
+<OPTION>NY:  Saranac Lake:  44.39:  -74.21
+<OPTION>NY:  Newburgh:  41.50:  -74.10
+<OPTION>NY:  Southampton:  40.89:  -72.48
+<OPTION>OH:  Toledo:  41.60:  -83.80
+<OPTION>OH:  Columbus:  40.00:  -82.88
+<OPTION>OH:  Cleveland:  41.42:  -81.87
+<OPTION>OH:  Dayton:  39.90:  -84.20
+<OPTION>OH:  Cincinnati:  39.05:  -84.66
+<OPTION>OH:  New Philadelphia:  40.49:  -81.44
+<OPTION>OH:  Zanesville:  39.95:  -82.01
+<OPTION>OH:  Maysville:  38.69:  -83.79
+<OPTION>OH:  Portsmouth:  38.84:  -82.85
+<OPTION>OH:  Bellefontaine:  40.41:  -83.74
+<OPTION>OK:  Tulsa:  36.20:  -95.90
+<OPTION>OK:  Oklahoma City:  35.40:  -97.60
+<OPTION>OK:  Ardmore:  34.30:  -97.02
+<OPTION>OK:  Enid:  36.38:  -97.80
+<OPTION>OK:  Clinton:  35.35:  -99.20
+<OPTION>OR:  Portland:  45.60:  -122.60
+<OPTION>OR:  Salem:  44.92:  -123.00
+<OPTION>OR:  Roseburg:  43.25:  -123.35
+<OPTION>OR:  Pendleton:  45.68:  -118.85
+<OPTION>OR:  Burns:  43.58:  -118.95
+<OPTION>OR:  Lakeview:  42.16:  -120.39
+<OPTION>OR:  Medford:  42.37:  -122.87
+<OPTION>OR:  The Dalles:  45.60:  -121.18
+<OPTION>OR:  John Day:  44.42:  -118.95
+<OPTION>OR:  Redmond:  44.26:  -121.17
+<OPTION>OR:  Klamath Falls:  42.18:  -121.75
+<OPTION>OR:  Crater Lake:  42.93:  -122.07
+<OPTION>OR:  Brookings:  42.06:  -124.25
+<OPTION>OR:  Baker:  44.83:  -117.82
+<OPTION>PA:  Pittsburgh:  40.35:  -79.93
+<OPTION>PA:  Philadelphia:  39.88:  -75.25
+<OPTION>PA:  Erie:  42.08:  -80.18
+<OPTION>PA:  Mercer:  41.23:  -80.24
+<OPTION>PA:  Butler:  40.86:  -79.90
+<OPTION>PA:  Brookville:  41.16:  -79.08
+<OPTION>PA:  Reading:  40.38:  -75.97
+<OPTION>PA:  Mt Pocono:  41.14:  -75.38
+<OPTION>PA:  Allentown:  40.65:  -75.43
+<OPTION>PA:  State College:  40.85:  -77.85
+<OPTION>PA:  Harrisburg:  40.19:  -76.76
+<OPTION>PA:  Johnstown:  40.32:  -78.83
+<OPTION>PA:  Williamsport:  41.24:  -76.92
+<OPTION>PA:  Altoona:  40.30:  -78.32
+<OPTION>PA:  Bradford:  41.80:  -78.64
+<OPTION>PR:  San Juan:  18.40:  -66.00
+<OPTION>PR:  Vieques:  18.12:  -65.45
+<OPTION>PR:  Culebra:  18.31:  -65.28
+<OPTION>PR:  Roosevelt:  18.25:  -65.63
+<OPTION>PR:  Ponce:  18.01:  -66.56
+<OPTION>PR:  Mayaguez:  18.25:  -67.15
+<OPTION>PR:  Aquadilla:  18.49:  -67.13
+<OPTION>RI:  Providence:  41.73:  -71.43
+<OPTION>SC:  Columbia:  33.95:  -81.14
+<OPTION>SC:  Florence:  34.15:  -79.71
+<OPTION>SC:  Greenville:  34.84:  -82.37
+<OPTION>SC:  Walterboro:  32.91:  -80.67
+<OPTION>SC:  Beaufort:  32.43:  -80.67
+<OPTION>SC:  Orangeburg:  33.28:  -80.51
+<OPTION>SC:  Charleston:  32.90:  -80.03
+<OPTION>SC:  Lumberton:  34.63:  -79.04
+<OPTION>SC:  Myrtle Beach:  33.70:  -78.89
+<OPTION>SD:  Sioux Falls:  43.58:  -96.73
+<OPTION>SD:  Watertown:  44.92:  -97.15
+<OPTION>SD:  Rapid City:  44.05:  -103.07
+<OPTION>SD:  Pierre:  44.38:  -100.28
+<OPTION>SD:  Aberdeen:  45.45:  -98.43
+<OPTION>SD:  Mobridge:  45.54:  -100.41
+<OPTION>TN:  Nashville:  36.17:  -86.78
+<OPTION>TN:  Jackson:  35.60:  -88.92
+<OPTION>TN:  Knoxville:  35.82:  -83.98
+<OPTION>TN:  Lewisburg:  35.44:  -86.79
+<OPTION>TN:  Memphis:  35.05:  -90.00
+<OPTION>TN:  Union City:  36.38:  -88.99
+<OPTION>TN:  Bristol:  36.48:  -82.40
+<OPTION>TN:  Chattanooga:  35.03:  -85.20
+<OPTION>TN:  Altamont:  35.42:  -85.73
+<OPTION>TN:  Crossville:  35.94:  -85.03
+<OPTION>TN:  Gainesboro:  36.36:  -85.65
+<OPTION>TN:  Waynesboro:  35.32:  -87.75
+<OPTION>TN:  Dover:  36.47:  -87.84
+<OPTION>TX:  San Antonio:  29.53:  -98.47
+<OPTION>TX:  Houston:  29.65:  -95.28
+<OPTION>TX:  Midland:  32.00:  -102.08
+<OPTION>TX:  ElPaso:  31.80:  -106.40
+<OPTION>TX:  Dallas:  32.90:  -97.03
+<OPTION>TX:  Brownsville:  25.90:  -97.43
+<OPTION>TX:  Austin:  30.30:  -97.70
+<OPTION>TX:  Waco:  31.62:  -97.22
+<OPTION>TX:  San Angelo:  31.37:  -100.50
+<OPTION>TX:  Lubbock:  33.65:  -101.82
+<OPTION>TX:  Abilene:  32.42:  -99.68
+<OPTION>TX:  Amarillo:  35.23:  -101.70
+<OPTION>TX:  Lufkin:  31.33:  -94.72
+<OPTION>TX:  Wichita Falls:  33.90:  -98.50
+<OPTION>TX:  Sanderson:  30.17:  -102.42
+<OPTION>TX:  Laredo:  27.53:  -99.47
+<OPTION>TX:  Del Rio:  29.37:  -100.92
+<OPTION>TX:  Tyler:  32.37:  -95.40
+<OPTION>TX:  Paris:  33.63:  -95.45
+<OPTION>TX:  Alpine:  30.36:  -103.67
+<OPTION>TX:  Panther Junction:  29.33:  -103.20
+<OPTION>TX:  Wink:  31.76:  -104.15
+<OPTION>TX:  Corpus Christi:  27.77:  -97.50
+<OPTION>UT:  Salt Lake City:  40.78:  -111.97
+<OPTION>UT:  Price:  39.62:  -110.75
+<OPTION>UT:  Moab:  38.77:  -109.75
+<OPTION>UT:  Logan:  41.78:  -111.85
+<OPTION>UT:  Cedar City:  37.70:  -113.10
+<OPTION>VA:  Richmond:  37.50:  -77.33
+<OPTION>VA:  Charlottesville:  38.13:  -78.45
+<OPTION>VA:  Norfolk:  36.90:  -76.20
+<OPTION>VA:  Roanoke:  37.32:  -79.97
+<OPTION>VA:  Farmville:  37.35:  -78.43
+<OPTION>VA:  Danville:  36.57:  -79.33
+<OPTION>VA:  Blacksburg:  37.23:  -80.42
+<OPTION>VA:  Staunton:  38.27:  -78.90
+<OPTION>VI:  St Croix:  17.70:  -64.90
+<OPTION>VI:  St Thomas:  18.34:  -64.96
+<OPTION>VT:  Burlington:  44.47:  -73.15
+<OPTION>VT:  Rutland:  43.54:  -72.95
+<OPTION>VT:  Fryeburg:  43.98:  -70.95
+<OPTION>VT:  Montpelier:  44.20:  -72.57
+<OPTION>VT:  St Johnsbury:  44.42:  -72.02
+<OPTION>VT:  Springfield:  43.34:  -72.52
+<OPTION>WA:  Spokane:  47.63:  -117.53
+<OPTION>WA:  Seattle:  47.45:  -122.30
+<OPTION>WA:  Olympia:  46.97:  -122.90
+<OPTION>WA:  Wenatchee:  47.40:  -120.20
+<OPTION>WA:  Moses Lake:  47.20:  -119.32
+<OPTION>WA:  Omak:  48.42:  -119.53
+<OPTION>WA:  Bellingham:  48.80:  -122.53
+<OPTION>WA:  Yakima:  46.57:  -120.53
+<OPTION>WA:  Pasco:  46.24:  -119.10
+<OPTION>WA:  Port Angeles:  48.12:  -123.50
+<OPTION>WI:  Milwaukee:  42.95:  -87.90
+<OPTION>WI:  Rhinelander:  45.63:  -89.45
+<OPTION>WI:  Oshkosh:  44.00:  -88.57
+<OPTION>WI:  Madison:  43.13:  -89.33
+<OPTION>WI:  Menomonee Falls:  43.11:  -88.10
+<OPTION>WI:  LaCrosse:  43.87:  -91.25
+<OPTION>WI:  Ludington:  43.96:  -86.41
+<OPTION>WI:  Manitowoc:  44.14:  -87.67
+<OPTION>WI:  Sturgeon Bay:  44.83:  -87.37
+<OPTION>WI:  Wisconsin Rapids:  44.36:  -89.83
+<OPTION>WI:  Wausau:  44.93:  -89.62
+<OPTION>WI:  Green Bay:  44.48:  -88.13
+<OPTION>WI:  Eau Claire:  44.87:  -91.48
+<OPTION>WV:  Charleston:  38.37:  -81.60
+<OPTION>WV:  Morgantown:  39.63:  -79.95
+<OPTION>WV:  Lewisburg:  37.87:  -80.40
+<OPTION>WV:  Snowshoe:  38.42:  -79.98
+<OPTION>WV:  Beckley:  37.78:  -81.12
+<OPTION>WV:  Clarksburg:  39.28:  -80.23
+<OPTION>WV:  Elkins:  38.88:  -79.85
+<OPTION>WV:  Huntington:  38.37:  -82.55
+<OPTION>WY:  Riverton:  43.03:  -108.41
+<OPTION>WY:  Yellowstone:  44.55:  -110.42
+<OPTION>WY:  Rawlins:  41.78:  -107.22
+<OPTION>WY:  Douglas:  42.74:  -105.39
+<OPTION>WY:  Worland:  43.97:  -107.95
+<OPTION>WY:  Jackson:  43.60:  -110.73
+<OPTION>WY:  Sheridan:  44.77:  -106.97
+<OPTION>WY:  Rock Springs:  41.60:  -109.07
+<OPTION>WY:  Laramie:  41.30:  -105.57
+<OPTION>WY:  Sidney:  41.13:  -102.96
+<OPTION>WY:  Cheyenne:  41.15:  -104.82
+<OPTION>WY:  Casper:  42.92:  -106.47
+<OPTION>CN:  Beijing:  39.93:  116.28
+<OPTION>DE:  Berlin:  52.52:  13.42
+<OPTION>IN:  Bombay:  19.12:  72.85
+<OPTION>AR:  Buenos Aires:  -34.58:  -58.48
+<OPTION>EG:  Cairo:  30.13:  31.40
+<OPTION>ZA:  Cape Town:  -33.98:  18.60
+<OPTION>VE:  Caracas:  10.60:  -66.98
+<OPTION>FI:  Helsinki:  60.32:  24.97
+<OPTION>AU:  Hobart:  -42.83:  147.48
+<OPTION>CN:  Hong Kong:  22.33:  114.18
+<OPTION>IL:  Jerusalem:  31.87:  35.22
+<OPTION>PT:  Lisboa:  38.77:  -9.13
+<OPTION>LU:  Luxembourg:  49.62:  6.22
+<OPTION>UK:  London:  51.48:  -0.45
+<OPTION>AU:  Melbourne:  -37.81:  144.97
+<OPTION>MX:  Mexico City:  19.43:  -99.10
+<OPTION>CA:  Montreal:  45.47:  -73.75
+<OPTION>RU:  Moscow:  55.98:  37.50
+<OPTION>IN:  New Delhi:  28.58:  77.20
+<OPTION>CA:  Ottawa:  45.32:  -75.67
+<OPTION>FR:  Paris:  49.02:  2.53
+<OPTION>BR:  Rio de Janeiro:  -22.90:  -43.17
+<OPTION>SA:  Riyadh:  24.70:  46.73
+<OPTION>IT:  Rome:  41.90:  12.48
+<OPTION>AU:  Sydney:  -33.85:  151.20
+<OPTION>JP:  Tokyo:  35.68:  139.77
+<OPTION>CH:  Zurich:  47.48:  8.53
+</SELECT>
+</td>
+</tr>
+
+<tr>
+<td><INPUT TYPE="RADIO" NAME="SOURCELOC" VALUE="wmocode">Airport or WMO ID (i.e., dca): </td>
+<td colspan="2"><INPUT TYPE="text" NAME="WMO" size="4">
+<a href="https://www.ready.noaa.gov/data/weather/text/sfstns.txt" target="_blank"> ID Lookup</a></td>
+</tr>
+
+</table>
+
+</div><!-- class="input_section" -->
+
+<center><INPUT TYPE="reset" VALUE="Reset Form">
+<INPUT TYPE="button" VALUE="Next>>" onClick="isReady()">
+</center>
+</FORM>
+</div><!-- class="page_content" -->
+</div><!-- class="page_content" -->
+
+<center>
+
+
+	<table cellspacing="10" class="footer" width="95%"><tr>
+		<td ><img src="/hypub/noaa_logo.gif" border="0"></td>
+		<td>
+
+	<a href="https://www.noaa.gov/organization/information-technology/privacy">Privacy Policy</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+	<a href="https://hysplitbbs.arl.noaa.gov/">Contact Us</a>
+	<br>
+		Web site owner:
+		<a href="https://www.arl.noaa.gov/">Air Resources Laboratory</a>,
+		<a href="https://research.noaa.gov/">NOAA's Office of Atmospheric Research</a>,
+		<a href="https://www.noaa.gov/">National Oceanic and Atmospheric Administration</a>.
+		</td>
+	</tr></table>
+</center>
+
+
+</TD>
+</TR>
+</TABLE>
+</div><!-- class="centered_content" -->
+
+<script src="/hypub/map.js"></script>
+
+</BODY>
+</HTML>
