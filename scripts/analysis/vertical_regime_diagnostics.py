@@ -18,6 +18,10 @@ MONTHLY_OUT = VALIDATION_DIR / "caliop_vertical_regime_monthly.csv"
 SUMMARY_OUT = VALIDATION_DIR / "caliop_vertical_regime_summary.csv"
 TESTS_OUT = VALIDATION_DIR / "caliop_vertical_stability_tests.csv"
 BIAS_SUMMARY_OUT = VALIDATION_DIR / "caliop_merra2_vertical_bias_summary.csv"
+SEASON_REGIME_OUT = VALIDATION_DIR / "vertical_season_regime_information.csv"
+PROCESS_CLIMATOLOGY_OUT = VALIDATION_DIR / "seasonal_process_climatology.csv"
+PROCESS_ANOMALY_OUT = VALIDATION_DIR / "seasonal_process_anomaly_correlations.csv"
+DEPOSITION_PATH = BASE_DIR / "Data" / "merra2" / "deposition" / "merra2_deposition_monthly_2010_2025.csv"
 FIGURE_OUT = CHART_DIR / "caliop_vertical_regime_diagnostics.png"
 FIGURE_PDF_OUT = CHART_DIR / "caliop_vertical_regime_diagnostics.pdf"
 
@@ -41,6 +45,12 @@ LAYERS = [
     ("5_10km", 5.0, 10.0, 7.5),
     ("10_15km", 10.0, 15.0, 12.5),
 ]
+# The CALIOP V5 L3 altitude grid stops at 12.05 km, so the nominal 10-15 km bin is
+# only populated to 12.05 km. Midpoints of the populated ranges give a sensitivity
+# test on the top-bin weight; the nominal midpoints above stay the published index
+# because MERRA-2 is passed through the same weights for like-for-like comparison.
+POPULATED_TOP_KM = 12.05
+POPULATED_CENTERS = [1.0, 3.5, 7.5, 0.5 * (10.0 + POPULATED_TOP_KM)]
 AEROSOL_TYPES = {
     "dust": ["regional_dust_detection_fraction"],
     "polluted_dust": ["regional_polluted_dust_detection_fraction"],
@@ -93,6 +103,7 @@ def profile_metrics(row: pd.Series, aerosol_type: str, prefixes: list[str]) -> d
         return {
             f"{aerosol_type}_raw_detection_sum": np.nan,
             f"{aerosol_type}_center_altitude_km": np.nan,
+            f"{aerosol_type}_center_altitude_km_populated_top": np.nan,
             f"{aerosol_type}_near_surface_fraction_0_2km": np.nan,
             f"{aerosol_type}_free_troposphere_fraction_2_5km": np.nan,
             f"{aerosol_type}_elevated_fraction_gt_5km": np.nan,
@@ -116,6 +127,9 @@ def profile_metrics(row: pd.Series, aerosol_type: str, prefixes: list[str]) -> d
     out = {
         f"{aerosol_type}_raw_detection_sum": float(raw.sum()),
         f"{aerosol_type}_center_altitude_km": float(np.sum(normalized * centers)),
+        f"{aerosol_type}_center_altitude_km_populated_top": float(
+            np.sum(normalized * np.asarray(POPULATED_CENTERS, dtype=float))
+        ),
         f"{aerosol_type}_near_surface_fraction_0_2km": float(normalized[0]),
         f"{aerosol_type}_free_troposphere_fraction_2_5km": float(normalized[1]),
         f"{aerosol_type}_elevated_fraction_gt_5km": float(normalized[2] + normalized[3]),
@@ -144,66 +158,77 @@ def add_vertical_metrics(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_merra2_vertical_comparison(monthly: pd.DataFrame) -> pd.DataFrame:
+    """Join terrain-resolved MERRA-2 dust metrics and compare them with CALIOP like for like.
+
+    Profile-shape comparisons use the same four AMSL bins as CALIOP (0-2, 2-5, 5-10 and
+    10 km to the 12 km CALIOP top) and the same normalised-bin index; the physical MERRA-2
+    mass centroids are reported separately above sea level and above ground.
+    """
     if not MERRA3D_PATH.exists():
         return monthly
     merra = pd.read_csv(MERRA3D_PATH)
     merra = merra[merra["scope"].eq("regional")].copy()
-    keep = [
-        "month",
-        "dust_column_burden_kg_m2",
-        "dust_burden_0_15km_kg_m2",
-        "dust_center_altitude_km",
-        "dust_fraction_0_15km",
-        "dust_fraction_0_15norm_0_2km",
-        "dust_fraction_0_15norm_2_5km",
-        "dust_fraction_0_15norm_5_10km",
-        "dust_fraction_0_15norm_10_15km",
-    ]
-    merra = merra[[column for column in keep if column in merra.columns]].rename(
-        columns={column: f"merra2_3d_{column}" for column in keep if column != "month"}
-    )
+    renames = {f"dust_fraction_amsl_norm_{label}": f"merra2_3d_dust_fraction_0_15norm_{label}" for label, *_ in LAYERS}
+    keep = ["dust_column_burden_kg_m2", "dust_burden_support_kg_m2", "dust_center_altitude_amsl_km",
+            "dust_center_altitude_agl_km", "dust_fraction_agl_0_2km", "dust_bin_index_center_amsl_km",
+            "dust_fraction_above_collocated_blh", "dust_fraction_above_regional_blh",
+            "dust_fraction_above_dushanbe_blh", "domain_mean_terrain_km"]
+    renames.update({column: f"merra2_3d_{column}" for column in keep})
+    merra = merra[["month", *renames]].rename(columns=renames)
     out = monthly.merge(merra, on="month", how="left")
     caliop_cols = [f"dust_plus_polluted_dust_normalized_fraction_{label}" for label, *_ in LAYERS]
-    merra_cols = [
-        "merra2_3d_dust_fraction_0_15norm_0_2km",
-        "merra2_3d_dust_fraction_0_15norm_2_5km",
-        "merra2_3d_dust_fraction_0_15norm_5_10km",
-        "merra2_3d_dust_fraction_0_15norm_10_15km",
-    ]
-    if all(column in out for column in merra_cols):
-        caliop = out[caliop_cols].astype(float).to_numpy()
-        model = out[merra_cols].astype(float).to_numpy()
-        out["merra2_3d_caliop_vertical_overlap_score"] = np.nansum(np.minimum(caliop, model), axis=1)
-        out.loc[np.isnan(caliop).all(axis=1) | np.isnan(model).all(axis=1), "merra2_3d_caliop_vertical_overlap_score"] = np.nan
+    merra_cols = [f"merra2_3d_dust_fraction_0_15norm_{label}" for label, *_ in LAYERS]
+    caliop = out[caliop_cols].astype(float).to_numpy()
+    model = out[merra_cols].astype(float).to_numpy()
+    out["merra2_3d_caliop_vertical_overlap_score"] = np.nansum(np.minimum(caliop, model), axis=1)
+    out.loc[np.isnan(caliop).all(axis=1) | np.isnan(model).all(axis=1), "merra2_3d_caliop_vertical_overlap_score"] = np.nan
+    blh_km = out["era5_dushanbe_blh_m"].fillna(out.get("era5_blh_m")) / 1000.0
+    above_values = []
+    for idx, row in out.iterrows():
+        profile = row[merra_cols].astype(float).to_numpy()
+        if not np.isfinite(profile).any() or not np.isfinite(blh_km.loc[idx]):
+            above_values.append(np.nan)
+            continue
+        above = np.asarray([fraction_above_threshold(lower, upper, float(blh_km.loc[idx])) for _, lower, upper, _ in LAYERS])
+        above_values.append(float(np.nansum(profile * above)))
+    # Same normalised-bin formula and threshold as the published CALIOP above-BLH metric.
+    out["merra2_3d_dust_above_blh_fraction_0_15norm"] = above_values
+    out["merra2_3d_minus_caliop_center_altitude_bias_km"] = (
+        out["merra2_3d_dust_bin_index_center_amsl_km"] - out["dust_plus_polluted_dust_center_altitude_km"])
+    out["merra2_3d_minus_caliop_near_surface_fraction_bias"] = (
+        out["merra2_3d_dust_fraction_0_15norm_0_2km"] - out["dust_plus_polluted_dust_near_surface_fraction_0_2km"])
+    out["merra2_3d_minus_caliop_above_blh_fraction_bias"] = (
+        out["merra2_3d_dust_above_blh_fraction_0_15norm"] - out["dust_plus_polluted_dust_above_blh_fraction"])
+    return out
 
-        blh_km = out["era5_dushanbe_blh_m"].fillna(out.get("era5_blh_m")) / 1000.0
-        above_values = []
+
+def add_blh_reference_variants(monthly: pd.DataFrame) -> pd.DataFrame:
+    """CALIOP above-BLH fractions with the BLH (a height above ground) placed above sea level.
+
+    The published metric compares ERA5 Dushanbe BLH directly with the AMSL CALIOP bins. The
+    variants add a surface height: the AERONET Dushanbe site elevation for Dushanbe BLH, and the
+    area-mean MERRA-2 model terrain of the domain for the domain-mean ERA5 BLH. The top bin is
+    closed at the 12 km CALIOP data top rather than its nominal 15 km.
+    """
+    out = monthly.copy()
+    columns = [f"dust_plus_polluted_dust_normalized_fraction_{label}" for label, *_ in LAYERS]
+    edges = [(lower, min(upper, 12.0)) for _, lower, upper, _ in LAYERS]
+    variants = {
+        "dust_plus_polluted_dust_above_dushanbe_blh_amsl_fraction":
+            out["Elevation(meters)"].median() / 1000.0 + out["era5_dushanbe_blh_m"] / 1000.0,
+        "dust_plus_polluted_dust_above_regional_blh_amsl_fraction":
+            out.get("merra2_3d_domain_mean_terrain_km", np.nan) + out["era5_blh_m"] / 1000.0,
+    }
+    for name, threshold in variants.items():
+        values = []
         for idx, row in out.iterrows():
-            profile = row[merra_cols].astype(float).to_numpy()
-            if not np.isfinite(profile).any():
-                above_values.append(np.nan)
+            profile = row[columns].astype(float).to_numpy()
+            level = float(threshold.loc[idx]) if np.ndim(threshold) else float(threshold)
+            if not np.isfinite(profile).any() or not np.isfinite(level):
+                values.append(np.nan)
                 continue
-            above = np.asarray(
-                [fraction_above_threshold(lower, upper, float(blh_km.loc[idx])) for _, lower, upper, _ in LAYERS],
-                dtype=float,
-            )
-            above_values.append(float(np.nansum(profile * above)))
-        out["merra2_3d_dust_above_blh_fraction_0_15norm"] = above_values
-
-    if "merra2_3d_dust_center_altitude_km" in out:
-        out["merra2_3d_minus_caliop_center_altitude_bias_km"] = (
-            out["merra2_3d_dust_center_altitude_km"] - out["dust_plus_polluted_dust_center_altitude_km"]
-        )
-    if "merra2_3d_dust_fraction_0_15norm_0_2km" in out:
-        out["merra2_3d_minus_caliop_near_surface_fraction_bias"] = (
-            out["merra2_3d_dust_fraction_0_15norm_0_2km"]
-            - out["dust_plus_polluted_dust_near_surface_fraction_0_2km"]
-        )
-    if "merra2_3d_dust_above_blh_fraction_0_15norm" in out:
-        out["merra2_3d_minus_caliop_above_blh_fraction_bias"] = (
-            out["merra2_3d_dust_above_blh_fraction_0_15norm"]
-            - out["dust_plus_polluted_dust_above_blh_fraction"]
-        )
+            values.append(float(np.nansum(profile * [fraction_above_threshold(lo, hi, level) for lo, hi in edges])))
+        out[name] = values
     return out
 
 
@@ -225,24 +250,31 @@ def summarize(monthly: pd.DataFrame) -> pd.DataFrame:
         "above_blh_fraction",
     ]
     rows = []
-    for aerosol_type in AEROSOL_TYPES:
-        for regime, group in monthly.groupby("regime", dropna=False):
-            for metric in metrics:
-                column = f"{aerosol_type}_{metric}"
-                values = group[column].dropna().astype(float)
-                low, high = bootstrap_ci(values, rng)
-                rows.append(
-                    {
-                        "aerosol_type": aerosol_type,
-                        "regime": regime,
-                        "metric": metric,
-                        "n": int(values.size),
-                        "mean": float(values.mean()) if values.size else np.nan,
-                        "median": float(values.median()) if values.size else np.nan,
-                        "ci95_low": low,
-                        "ci95_high": high,
-                    }
-                )
+
+    def collect(metric_names: list[str], generator: np.random.Generator) -> None:
+        for aerosol_type in AEROSOL_TYPES:
+            for regime, group in monthly.groupby("regime", dropna=False):
+                for metric in metric_names:
+                    column = f"{aerosol_type}_{metric}"
+                    values = group[column].dropna().astype(float)
+                    low, high = bootstrap_ci(values, generator)
+                    rows.append(
+                        {
+                            "aerosol_type": aerosol_type,
+                            "regime": regime,
+                            "metric": metric,
+                            "n": int(values.size),
+                            "mean": float(values.mean()) if values.size else np.nan,
+                            "median": float(values.median()) if values.size else np.nan,
+                            "ci95_low": low,
+                            "ci95_high": high,
+                        }
+                    )
+
+    collect(metrics, rng)
+    # Separate stream so that adding this sensitivity metric leaves the intervals of the
+    # reported metrics above bit-identical.
+    collect(["center_altitude_km_populated_top"], np.random.default_rng(20260922))
     order = {name: idx for idx, name in enumerate(REGIME_ORDER)}
     return (
         pd.DataFrame(rows)
@@ -261,9 +293,20 @@ def bias_summary(monthly: pd.DataFrame) -> pd.DataFrame:
         "merra2_3d_minus_caliop_center_altitude_bias_km",
         "merra2_3d_minus_caliop_near_surface_fraction_bias",
         "merra2_3d_minus_caliop_above_blh_fraction_bias",
+        "merra2_3d_dust_center_altitude_amsl_km",
+        "merra2_3d_dust_center_altitude_agl_km",
+        "merra2_3d_dust_fraction_agl_0_2km",
+        "merra2_3d_dust_fraction_0_15norm_0_2km",
+        "merra2_3d_dust_bin_index_center_amsl_km",
+        "merra2_3d_dust_fraction_above_collocated_blh",
+        "merra2_3d_dust_fraction_above_regional_blh",
+        "dust_plus_polluted_dust_above_dushanbe_blh_amsl_fraction",
+        "dust_plus_polluted_dust_above_regional_blh_amsl_fraction",
     ]
     rows = []
-    for regime, group in monthly.groupby("regime", dropna=False):
+    # Identical months for both products: those with a CALIOP profile.
+    sample = monthly[monthly["dust_plus_polluted_dust_center_altitude_km"].notna()]
+    for regime, group in sample.groupby("regime", dropna=False):
         for metric in metrics:
             if metric not in group:
                 continue
@@ -324,186 +367,307 @@ def fit_hac(df: pd.DataFrame, y_col: str, predictors: list[str], label: str) -> 
     }
 
 
+OUTCOMES = {
+    # outcome column: (label, BLH anomaly column entering the outcome definition or None)
+    "dust_plus_polluted_dust_center_altitude_km": ("CALIOP occurrence index centre (AMSL)", None),
+    "dust_plus_polluted_dust_near_surface_fraction_0_2km": ("CALIOP 0-2 km AMSL occurrence fraction", None),
+    "dust_plus_polluted_dust_above_blh_fraction": ("CALIOP above Dushanbe BLH (published)", "blh_anom"),
+    "dust_plus_polluted_dust_above_dushanbe_blh_amsl_fraction": ("CALIOP above Dushanbe BLH + site elevation", "blh_anom"),
+    "dust_plus_polluted_dust_above_regional_blh_amsl_fraction": ("CALIOP above domain-mean BLH + mean terrain", "regional_blh_anom"),
+    "merra2_3d_dust_center_altitude_amsl_km": ("MERRA-2 mass centroid (AMSL)", None),
+    "merra2_3d_dust_center_altitude_agl_km": ("MERRA-2 mass centroid (AGL)", None),
+    "merra2_3d_dust_fraction_agl_0_2km": ("MERRA-2 0-2 km AGL mass fraction", None),
+    "merra2_3d_dust_fraction_above_collocated_blh": ("MERRA-2 mass above collocated BLH", "regional_blh_anom"),
+}
+
+
 def stability_tests(monthly: pd.DataFrame) -> pd.DataFrame:
+    """HAC(12) anomaly regressions of vertical outcomes on aerosol and meteorological anomalies.
+
+    Rows use the months with a CALIOP profile. 'dushanbe' predictors reproduce the published design;
+    'regional' predictors use domain-mean ERA5 BLH, 10 m wind and precipitation.
+    """
     df = monthly.copy()
-    base_predictors = {
+    sources = {
         "theta_gradient_anom": "theta_gradient_med",
         "blh_anom": "era5_dushanbe_blh_m",
         "wind10_anom": "era5_dushanbe_wind10_ms",
         "precip_anom": "era5_dushanbe_total_precipitation_m",
+        "regional_blh_anom": "era5_blh_m",
+        "regional_wind10_anom": "era5_wind10_ms",
+        "regional_precip_anom": "era5_total_precipitation_m",
         "dust_aod_anom": "regional_dust_aod",
         "polluted_dust_aod_anom": "regional_polluted_dust_aod",
     }
-    for out_col, source_col in base_predictors.items():
-        if source_col in df:
-            df[out_col] = month_anomaly(df, source_col)
-    metrics = [
-        "dust_plus_polluted_dust_center_altitude_km",
-        "dust_plus_polluted_dust_near_surface_fraction_0_2km",
-        "dust_plus_polluted_dust_above_blh_fraction",
-    ]
-    for metric in metrics:
-        df[f"{metric}_anom"] = month_anomaly(df, metric)
+    for out_col, source_col in sources.items():
+        df[out_col] = month_anomaly(df, source_col)
+    met = {"dushanbe": ["blh_anom", "wind10_anom", "precip_anom"],
+           "regional": ["regional_blh_anom", "regional_wind10_anom", "regional_precip_anom"]}
     rows = []
-    for metric in metrics:
+    caliop_months = df["dust_plus_polluted_dust_center_altitude_km"].notna()
+    for metric, (label, _) in OUTCOMES.items():
+        if metric not in df or df[metric].notna().sum() < 24:
+            continue
+        df[f"{metric}_anom"] = month_anomaly(df, metric)
         y_col = f"{metric}_anom"
-        rows.append(fit_hac(df, y_col, ["dust_aod_anom", "polluted_dust_aod_anom"], "aerosol_aod_only"))
-        rows.append(
-            fit_hac(
-                df,
-                y_col,
-                ["theta_gradient_anom", "blh_anom", "wind10_anom", "precip_anom"],
-                "meteorology_only",
-            )
-        )
-        # Non-circular control: for the BLH-relative outcome, ERA5 BLH appears in BOTH
-        # the response and the predictors. This model drops BLH so the meteorological
-        # skill for the above-BLH fraction cannot be a mechanical BLH-in-outcome
-        # artefact; for the BLH-independent outcomes (centre altitude, near-surface
-        # fraction) it simply isolates the non-BLH meteorological contribution.
-        rows.append(
-            fit_hac(
-                df,
-                y_col,
-                ["theta_gradient_anom", "wind10_anom", "precip_anom"],
-                "meteorology_no_blh",
-            )
-        )
-        rows.append(
-            fit_hac(
-                df,
-                y_col,
-                [
-                    "theta_gradient_anom",
-                    "blh_anom",
-                    "wind10_anom",
-                    "precip_anom",
-                    "dust_aod_anom",
-                    "polluted_dust_aod_anom",
-                ],
-                "meteorology_plus_aod",
-            )
-        )
+        # Anomalies use all available months (as published); fits use the CALIOP months only,
+        # so every outcome is evaluated on identical rows.
+        df.loc[~caliop_months, y_col] = np.nan
+        aod = ["dust_aod_anom", "polluted_dust_aod_anom"]
+        for scope, (blh, wind, precip) in met.items():
+            specs = [("aerosol_aod_only", aod),
+                     ("meteorology_only", ["theta_gradient_anom", blh, wind, precip]),
+                     ("meteorology_no_blh", ["theta_gradient_anom", wind, precip]),
+                     ("meteorology_plus_aod", ["theta_gradient_anom", blh, wind, precip, *aod])]
+            # fit_hac reports the coefficient of the column named blh_anom.
+            frame = df if blh == "blh_anom" else df.drop(columns="blh_anom").rename(columns={blh: "blh_anom"})
+            for name, predictors in specs:
+                if scope == "regional" and name == "aerosol_aod_only":
+                    continue
+                result = fit_hac(frame, y_col, ["blh_anom" if p == blh else p for p in predictors], name)
+                rows.append({"outcome_label": label, "met_scope": scope, **result})
     return pd.DataFrame(rows)
 
 
-def plot(monthly: pd.DataFrame, summary: pd.DataFrame, tests: pd.DataFrame) -> None:
-    plt.rcParams.update(
-        {
-            "font.family": "sans-serif",
-            "font.sans-serif": ["Arial", "DejaVu Sans", "Helvetica"],
-            "font.size": 8,
-            "axes.labelsize": 8,
-            "xtick.labelsize": 7,
-            "ytick.labelsize": 7,
-            "pdf.fonttype": 42,
-            "ps.fonttype": 42,
-        }
-    )
-    regimes = [r for r in REGIME_ORDER if r in monthly["regime"].dropna().unique()]
+def regime_permutation_p(y: np.ndarray, seasonal: np.ndarray, regime: np.ndarray, reps: int = 2000, seed: int = 20260922) -> float:
+    """P for the regime SSR reduction when regime labels are shuffled only within each seasonal group."""
+    def ssr_reduction(labels):
+        base = pd.get_dummies(pd.Series(seasonal), drop_first=False).to_numpy(float)
+        full = np.column_stack([base, pd.get_dummies(pd.Series(labels), drop_first=True).to_numpy(float)])
+        ssr = []
+        for x in (base, full):
+            beta = np.linalg.lstsq(x, y, rcond=None)[0]
+            ssr.append(float(np.sum((y - x @ beta) ** 2)))
+        return ssr[0] - ssr[1]
+    observed = ssr_reduction(regime)
+    groups = [np.flatnonzero(seasonal == g) for g in np.unique(seasonal)]
+    rng = np.random.default_rng(seed)
+    count = 0
+    for _ in range(reps):
+        shuffled = regime.copy()
+        for g in groups:
+            shuffled[g] = regime[rng.permutation(g)]
+        count += ssr_reduction(shuffled) >= observed - 1e-12
+    return (count + 1) / (reps + 1)
+
+
+def season_regime_information(monthly: pd.DataFrame, seed: int = 20260922, reps: int = 2000,
+                              regime_col: str = "regime") -> pd.DataFrame:
+    """Does the regime label explain vertical structure beyond the seasonal climatology?
+
+    Nested OLS on identical months: seasonal fixed effects (calendar month, primary; or four
+    seasons) versus the same plus regime fixed effects. Reported: adjusted R2 of both models,
+    the classical nested F-test, a HAC(12) Wald test of the regime terms, leave-one-year-out
+    RMSE of both models, and a year-block bootstrap interval for the RMSE reduction.
+    """
+    import statsmodels.formula.api as smf
+    df = monthly[monthly["dust_plus_polluted_dust_center_altitude_km"].notna() & monthly[regime_col].notna()].copy()
+    df = df.sort_values("month").reset_index(drop=True)
+    df["regime"] = df[regime_col]
+    rng = np.random.default_rng(seed)
+    rows = []
+    for metric, (label, _) in OUTCOMES.items():
+        if metric not in df or "above" in metric:
+            continue
+        sub = df.dropna(subset=[metric]).rename(columns={metric: "y"})
+        for seasonal in ["C(calendar_month)", "C(season)"]:
+            base = smf.ols(f"y ~ {seasonal}", data=sub).fit()
+            full = smf.ols(f"y ~ {seasonal} + C(regime)", data=sub).fit()
+            hac = smf.ols(f"y ~ {seasonal} + C(regime)", data=sub).fit(cov_type="HAC", cov_kwds={"maxlags": 12})
+            names = [n for n in hac.params.index if n.startswith("C(regime)")]
+            restriction = np.zeros((len(names), len(hac.params)))
+            for i, n in enumerate(names):
+                restriction[i, list(hac.params.index).index(n)] = 1.0
+            wald = hac.wald_test(restriction, scalar=True)
+            f_value, f_p, _ = full.compare_f_test(base)
+            errors = {"base": np.full(len(sub), np.nan), "full": np.full(len(sub), np.nan)}
+            for year in sorted(sub["year"].unique()):
+                train, test = sub["year"] != year, sub["year"] == year
+                for key, formula in [("base", f"y ~ {seasonal}"), ("full", f"y ~ {seasonal} + C(regime)")]:
+                    fit = smf.ols(formula, data=sub[train]).fit()
+                    errors[key][test.to_numpy()] = sub.loc[test, "y"].to_numpy() - fit.predict(sub[test]).to_numpy()
+            years = sub["year"].to_numpy()
+            levels = np.unique(years)
+            sse = np.array([[np.sum(errors[k][years == y] ** 2) for k in ("base", "full")] for y in levels])
+            counts = np.array([np.sum(years == y) for y in levels])
+            draws = rng.integers(len(levels), size=(reps, len(levels)))
+            boot = np.sqrt(sse[draws].sum(axis=1) / counts[draws].sum(axis=1)[:, None])
+            reduction = 100 * (boot[:, 0] - boot[:, 1]) / boot[:, 0]
+            rmse = np.sqrt(np.array([np.mean(errors["base"] ** 2), np.mean(errors["full"] ** 2)]))
+            fine = "C(regime)[T.Fine-mode stagnation]"
+            coarse = "C(regime)[T.Coarse dust transport]"
+            contrast = np.zeros(len(hac.params))
+            if coarse in hac.params.index:
+                contrast[list(hac.params.index).index(coarse)] = 1.0
+            if fine in hac.params.index:
+                contrast[list(hac.params.index).index(fine)] -= 1.0
+            est = float(contrast @ hac.params.to_numpy())
+            se = float(np.sqrt(contrast @ hac.cov_params().to_numpy() @ contrast))
+            group_col = seasonal[2:-1]
+            permutation_p = regime_permutation_p(sub["y"].to_numpy(float), sub[group_col].to_numpy(),
+                                                 sub["regime"].to_numpy(), seed=seed)
+            rows.append({"classifier": regime_col, "outcome": metric, "outcome_label": label, "seasonal_terms": seasonal, "n": int(len(sub)),
+                         "regime_levels": int(sub["regime"].nunique()),
+                         "adj_r2_season_only": base.rsquared_adj, "adj_r2_season_plus_regime": full.rsquared_adj,
+                         "partial_r2_regime": (base.ssr - full.ssr) / base.ssr,
+                         "f_stat": f_value, "f_p": f_p, "hac12_wald_stat": float(wald.statistic), "hac12_wald_p": float(wald.pvalue),
+                         "within_group_permutation_p": permutation_p,
+                         "loyo_rmse_season_only": rmse[0], "loyo_rmse_season_plus_regime": rmse[1],
+                         "loyo_rmse_reduction_percent": 100 * (rmse[0] - rmse[1]) / rmse[0],
+                         "reduction_ci95_low": np.quantile(reduction, .025), "reduction_ci95_high": np.quantile(reduction, .975),
+                         "coarse_minus_fine_adjusted": est, "coarse_minus_fine_ci95_low": est - 1.96 * se,
+                         "coarse_minus_fine_ci95_high": est + 1.96 * se})
+    return pd.DataFrame(rows)
+
+
+PROCESS_DRIVERS = {
+    "theta_gradient_med": "IGRA stability (K)",
+    "era5_blh_m": "ERA5 domain-mean BLH (m)",
+    "era5_wind10_ms": "ERA5 domain-mean 10 m wind (m s-1)",
+    "era5_wind_700_ms": "ERA5 domain-mean 700 hPa wind (m s-1)",
+    "era5_total_precipitation_m": "ERA5 domain-mean precipitation (m day-1)",
+    "merra2_dust_emission_mg_m2_month": "MERRA-2 domain dust emission (mg m-2 month-1)",
+    "merra2_dust_wet_deposition_mg_m2_month": "MERRA-2 domain dust wet deposition (mg m-2 month-1)",
+}
+PROCESS_OUTCOMES = {
+    "regional_DUEXTTAU": "MERRA-2 dust AOD",
+    "merra_fine_fraction": "MERRA-2 fine-species AOD fraction",
+    "FineModeFraction_500nm[eta]": "Dushanbe AERONET fine-mode fraction",
+    "Coarse_Mode_AOD_500nm[tau_c]": "Dushanbe AERONET coarse-mode AOD",
+    "dust_plus_polluted_dust_center_altitude_km": "CALIOP occurrence centroid (AMSL, km)",
+    "merra2_3d_dust_center_altitude_agl_km": "MERRA-2 dust mass centroid (AGL, km)",
+    "merra2_3d_dust_fraction_agl_0_2km": "MERRA-2 0-2 km AGL dust fraction",
+}
+
+
+def add_process_variables(monthly: pd.DataFrame) -> pd.DataFrame:
+    """MERRA-2 domain dust emission and wet deposition (kg m-2 s-1) as mg m-2 month-1."""
+    deposition = pd.read_csv(DEPOSITION_PATH)[["month", "central_asia_dust_emission", "central_asia_dust_wet_deposition"]]
+    seconds = pd.PeriodIndex(deposition["month"], freq="M").days_in_month * 86400.0
+    deposition["merra2_dust_emission_mg_m2_month"] = deposition["central_asia_dust_emission"] * seconds * 1e6
+    deposition["merra2_dust_wet_deposition_mg_m2_month"] = deposition["central_asia_dust_wet_deposition"] * seconds * 1e6
+    return monthly.merge(deposition[["month", "merra2_dust_emission_mg_m2_month", "merra2_dust_wet_deposition_mg_m2_month"]],
+                         on="month", how="left")
+
+
+def process_diagnostics(monthly: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Seasonal-cycle and monthly-anomaly coupling between candidate drivers and aerosol outcomes.
+
+    The climatology is the calendar-month mean over 2010-07..2025-10 for each variable's available
+    months. Anomaly correlations use calendar-month anomalies and the AR(1) effective sample size of
+    validation_analysis.corr_stats.
+    """
+    from validation_analysis import corr_stats
+    columns = [c for c in [*PROCESS_DRIVERS, *PROCESS_OUTCOMES] if c in monthly]
+    climatology = monthly.groupby("calendar_month")[columns].agg(["mean", "count"])
+    climatology.columns = [f"{c}_{stat}" for c, stat in climatology.columns]
+    frame = monthly[["month", *columns]].copy()
+    rows = []
+    for driver in [c for c in PROCESS_DRIVERS if c in monthly]:
+        for outcome in [c for c in PROCESS_OUTCOMES if c in monthly]:
+            anomaly = frame[["month"]].copy()
+            anomaly["x"] = month_anomaly(monthly, driver)
+            anomaly["y"] = month_anomaly(monthly, outcome)
+            seasonal = climatology[[f"{driver}_mean", f"{outcome}_mean"]].dropna()
+            result = corr_stats(anomaly, "x", "y")
+            rows.append({"driver": PROCESS_DRIVERS[driver], "outcome": PROCESS_OUTCOMES[outcome],
+                         "seasonal_cycle_r": float(np.corrcoef(seasonal.iloc[:, 0], seasonal.iloc[:, 1])[0, 1]),
+                         **({f"anomaly_{k}": v for k, v in result.items()} if result else {})})
+    return climatology.reset_index(), pd.DataFrame(rows)
+
+
+def _regime_bars(ax, monthly, regimes, columns, labels, colors, rng, ylabel, title, ylim):
     x = np.arange(len(regimes))
-    fig, axes = plt.subplots(2, 2, figsize=(7.4, 5.8), dpi=300, constrained_layout=True)
-    axes = axes.ravel()
-
-    bin_cols = [f"dust_plus_polluted_dust_normalized_fraction_{label}" for label, *_ in LAYERS]
-    bin_labels = ["0-2 km", "2-5 km", "5-10 km", "10-15 km"]
-    bin_colors = ["#4C78A8", "#F58518", "#72B7B2", "#9D755D"]
-    bottom = np.zeros(len(regimes))
-    for col, label, color in zip(bin_cols, bin_labels, bin_colors):
-        values = monthly.groupby("regime")[col].mean().reindex(regimes).to_numpy(dtype=float)
-        axes[0].bar(x, values, bottom=bottom, color=color, label=label)
-        bottom += np.nan_to_num(values)
-    axes[0].set_xticks(x)
-    axes[0].set_xticklabels(regimes, rotation=30, ha="right")
-    axes[0].set_ylabel("Normalized occurrence fraction")
-    axes[0].set_title("CALIOP dust + polluted-dust vertical occurrence")
-    axes[0].legend(frameon=False, fontsize=7, ncol=2)
-
-    merra_cols = [
-        "merra2_3d_dust_fraction_0_15norm_0_2km",
-        "merra2_3d_dust_fraction_0_15norm_2_5km",
-        "merra2_3d_dust_fraction_0_15norm_5_10km",
-        "merra2_3d_dust_fraction_0_15norm_10_15km",
-    ]
-    if all(col in monthly for col in merra_cols):
-        bottom = np.zeros(len(regimes))
-        for col, label, color in zip(merra_cols, bin_labels, bin_colors):
-            values = monthly.groupby("regime")[col].mean().reindex(regimes).to_numpy(dtype=float)
-            axes[1].bar(x, values, bottom=bottom, color=color, label=label)
-            bottom += np.nan_to_num(values)
-        axes[1].set_xticks(x)
-        axes[1].set_xticklabels(regimes, rotation=30, ha="right")
-        axes[1].set_ylabel("Normalized burden fraction")
-        axes[1].set_title("MERRA-2 3D dust vertical burden")
-
-        rng = np.random.default_rng(20260707)
+    width = 0.8 / len(columns)
+    for idx, (column, label, color) in enumerate(zip(columns, labels, colors)):
         means, low, high = [], [], []
         for regime in regimes:
-            values = monthly.loc[monthly["regime"].eq(regime), "merra2_3d_minus_caliop_center_altitude_bias_km"]
+            values = monthly.loc[monthly["regime"].eq(regime), column]
             means.append(float(values.mean()))
-            ci_low, ci_high = bootstrap_ci(values, rng)
-            low.append(ci_low)
-            high.append(ci_high)
-        means_arr = np.asarray(means, dtype=float)
-        axes[2].bar(x, means_arr, color=[REGIME_COLORS[r] for r in regimes])
-        axes[2].errorbar(
-            x,
-            means_arr,
-            yerr=[means_arr - np.asarray(low, dtype=float), np.asarray(high, dtype=float) - means_arr],
-            fmt="none",
-            ecolor="black",
-            linewidth=0.8,
-            capsize=2,
-        )
-        axes[2].axhline(0, color="black", linewidth=0.7)
-        axes[2].set_xticks(x)
-        axes[2].set_xticklabels(regimes, rotation=30, ha="right")
-        axes[2].set_ylabel("Bias (km)")
-        axes[2].set_title("MERRA-2 minus CALIOP layer height")
-    else:
-        for ax_idx, metric, title, ylabel in [
-            (1, "center_altitude_km", "Occurrence-weighted layer height", "Altitude (km)"),
-            (2, "above_blh_fraction", "Fraction above ERA5 Dushanbe BLH", "Fraction"),
-        ]:
-            sub = summary[
-                summary["aerosol_type"].eq("dust_plus_polluted_dust")
-                & summary["metric"].eq(metric)
-                & summary["regime"].isin(regimes)
-            ].set_index("regime").reindex(regimes)
-            means = sub["mean"].to_numpy(dtype=float)
-            err_low = means - sub["ci95_low"].to_numpy(dtype=float)
-            err_high = sub["ci95_high"].to_numpy(dtype=float) - means
-            axes[ax_idx].bar(x, means, color=[REGIME_COLORS[r] for r in regimes])
-            axes[ax_idx].errorbar(x, means, yerr=[err_low, err_high], fmt="none", ecolor="black", linewidth=0.8, capsize=2)
-            axes[ax_idx].set_xticks(x)
-            axes[ax_idx].set_xticklabels(regimes, rotation=30, ha="right")
-            axes[ax_idx].set_ylabel(ylabel)
-            axes[ax_idx].set_title(title)
+            ci = bootstrap_ci(values, rng)
+            low.append(ci[0])
+            high.append(ci[1])
+        means = np.asarray(means)
+        offset = (idx - (len(columns) - 1) / 2) * width
+        ax.bar(x + offset, means, width=width, color=color, label=label)
+        ax.errorbar(x + offset, means, yerr=[means - np.asarray(low), np.asarray(high) - means],
+                    fmt="none", ecolor="black", linewidth=0.7, capsize=1.5)
+    ax.set_xticks(x)
+    ax.set_xticklabels(regimes, rotation=30, ha="right")
+    ax.set_ylabel(ylabel)
+    ax.set_title(title)
+    ax.legend(frameon=False, fontsize=6.5, loc="upper center", ncol=1)
+    ax.set_ylim(0, ylim)
 
-    r2 = tests.pivot(index="metric", columns="model", values="adj_r2")
-    # Foreground only the two predictor-independent (valid) outcomes. The
-    # boundary-layer-relative outcome is a circular specification (boundary-layer
-    # height enters both the response and the predictors) and is documented in
-    # SI Table S11 rather than shown here, so the figure cannot be misread.
-    display_metrics = [
-        "dust_plus_polluted_dust_center_altitude_km_anom",
-        "dust_plus_polluted_dust_near_surface_fraction_0_2km_anom",
-    ]
-    labels = ["Layer height", "0-2 km share"]
-    model_order = ["aerosol_aod_only", "meteorology_only", "meteorology_plus_aod"]
-    model_labels = ["AOD", "Met", "Met + AOD"]
-    width = 0.24
-    for idx, model in enumerate(model_order):
-        values = r2.reindex(display_metrics)[model].to_numpy(dtype=float)
-        axes[3].bar(np.arange(len(labels)) + (idx - 1) * width, values, width=width, label=model_labels[idx])
-    axes[3].axhline(0, color="black", linewidth=0.6)
-    axes[3].set_xticks(np.arange(len(labels)))
-    axes[3].set_xticklabels(labels, rotation=20, ha="right")
-    axes[3].set_ylabel("Adjusted R2")
-    axes[3].set_ylim(-0.05, 0.15)
-    axes[3].set_title("Monthly-anomaly vertical predictability (both $\\approx$0)")
-    axes[3].legend(frameon=False, fontsize=7)
 
+def plot(monthly: pd.DataFrame, tests: pd.DataFrame, information: pd.DataFrame) -> None:
+    plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "DejaVu Sans", "Helvetica"],
+                         "font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+                         "pdf.fonttype": 42, "ps.fonttype": 42})
+    sample = monthly[monthly["dust_plus_polluted_dust_center_altitude_km"].notna()]
+    regimes = [r for r in REGIME_ORDER if r in sample["regime"].dropna().unique()]
+    x = np.arange(len(regimes))
+    fig, axes = plt.subplots(3, 2, figsize=(7.4, 8.6), dpi=300, constrained_layout=True)
+    axes = axes.ravel()
+    bin_labels = ["0-2 km", "2-5 km", "5-10 km", "10-12 km"]
+    bin_colors = ["#4C78A8", "#F58518", "#72B7B2", "#9D755D"]
+    for ax, prefix, ylabel, title in [
+        (axes[0], "dust_plus_polluted_dust_normalized_fraction_", "Normalised occurrence fraction",
+         "CALIOP dust occurrence (AMSL bins)"),
+        (axes[1], "merra2_3d_dust_fraction_0_15norm_", "Normalised burden fraction",
+         "MERRA-2 dust mass (same bins)"),
+    ]:
+        bottom = np.zeros(len(regimes))
+        for (label, *_), name, color in zip(LAYERS, bin_labels, bin_colors):
+            values = sample.groupby("regime")[prefix + label].mean().reindex(regimes).to_numpy(dtype=float)
+            ax.bar(x, values, bottom=bottom, color=color, label=name)
+            bottom += np.nan_to_num(values)
+        ax.set_xticks(x)
+        ax.set_xticklabels(regimes, rotation=30, ha="right")
+        ax.set_ylabel(ylabel)
+        ax.set_title(title)
+    axes[0].legend(frameon=False, fontsize=7, ncol=2)
+    rng = np.random.default_rng(20260707)
+    _regime_bars(axes[2], sample, regimes,
+                 ["dust_plus_polluted_dust_center_altitude_km", "merra2_3d_dust_center_altitude_amsl_km",
+                  "merra2_3d_dust_center_altitude_agl_km"],
+                 ["CALIOP occurrence index (AMSL)", "MERRA-2 mass centroid (AMSL)", "MERRA-2 mass centroid (AGL)"],
+                 ["#9D755D", "#4C78A8", "#A0CBE8"], rng, "Vertical-centroid altitude (km)", "Vertical-centroid altitude by regime", 4.6)
+    _regime_bars(axes[3], sample, regimes,
+                 ["dust_plus_polluted_dust_near_surface_fraction_0_2km", "merra2_3d_dust_fraction_0_15norm_0_2km",
+                  "merra2_3d_dust_fraction_agl_0_2km"],
+                 ["CALIOP occurrence, 0-2 km AMSL bin", "MERRA-2 mass, 0-2 km AMSL bin", "MERRA-2 mass, 0-2 km AGL (near-surface)"],
+                 ["#9D755D", "#4C78A8", "#A0CBE8"], rng, "Fraction", "0-2 km fraction by regime", 1.15)
+
+    outcomes = [("dust_plus_polluted_dust_center_altitude_km", "CALIOP\ncentroid"),
+                ("dust_plus_polluted_dust_near_surface_fraction_0_2km", "CALIOP\n0-2 km AMSL"),
+                ("merra2_3d_dust_center_altitude_agl_km", "MERRA-2\ncentroid AGL"),
+                ("merra2_3d_dust_fraction_agl_0_2km", "MERRA-2\n0-2 km AGL")]
+    r2 = tests[tests["met_scope"].eq("dushanbe")].pivot(index="metric", columns="model", values="adj_r2")
+    width = 0.26
+    for idx, (model, name) in enumerate([("aerosol_aod_only", "AOD"), ("meteorology_only", "Met"), ("meteorology_plus_aod", "Met + AOD")]):
+        values = r2.reindex([f"{o}_anom" for o, _ in outcomes])[model].to_numpy(dtype=float)
+        axes[4].bar(np.arange(len(outcomes)) + (idx - 1) * width, values, width=width, label=name)
+    axes[4].axhline(0, color="black", linewidth=0.6)
+    axes[4].set_xticks(np.arange(len(outcomes)))
+    axes[4].set_xticklabels([o[1] for o in outcomes])
+    axes[4].set_ylabel("Adjusted $R^2$")
+    axes[4].set_ylim(-0.06, 0.2)
+    axes[4].set_title("Monthly-anomaly predictability")
+    axes[4].legend(frameon=False, fontsize=7)
+
+    info = information[information["seasonal_terms"].eq("C(calendar_month)")].set_index("outcome")
+    info = info.reindex([o for o, _ in outcomes])
+    axes[5].bar(np.arange(len(outcomes)) - 0.18, info["adj_r2_season_only"], width=0.36, color="#BAB0AC", label="Calendar month")
+    axes[5].bar(np.arange(len(outcomes)) + 0.18, info["adj_r2_season_plus_regime"], width=0.36, color="#E15759", label="Calendar month + regime")
+    for i, p_value in enumerate(info["hac12_wald_p"]):
+        axes[5].text(i + 0.18, info["adj_r2_season_plus_regime"].iloc[i] + 0.02, f"P={p_value:.2g}", ha="center", fontsize=6)
+    axes[5].set_xticks(np.arange(len(outcomes)))
+    axes[5].set_xticklabels([o[1] for o in outcomes])
+    axes[5].set_ylabel("Adjusted $R^2$")
+    axes[5].set_ylim(0, 1)
+    axes[5].set_title("Information added by regime beyond season")
+    axes[5].legend(frameon=False, fontsize=7, loc="upper left")
     for idx, ax in enumerate(axes):
         ax.grid(axis="y", color="#DDDDDD", linewidth=0.4)
         ax.spines["top"].set_visible(False)
@@ -514,31 +678,45 @@ def plot(monthly: pd.DataFrame, summary: pd.DataFrame, tests: pd.DataFrame) -> N
     plt.close(fig)
 
 
-def self_check(monthly: pd.DataFrame, summary: pd.DataFrame, tests: pd.DataFrame) -> None:
+def self_check(monthly: pd.DataFrame, summary: pd.DataFrame, tests: pd.DataFrame, information: pd.DataFrame) -> None:
     assert len(monthly) >= 150, "expected CALIOP-overlap monthly diagnostics"
     assert monthly["dust_plus_polluted_dust_center_altitude_km"].notna().sum() >= 100
     assert summary["n"].max() >= 20
     assert tests["adj_r2"].notna().any()
-    for path in (MONTHLY_OUT, SUMMARY_OUT, TESTS_OUT, FIGURE_OUT, FIGURE_PDF_OUT):
+    sample = monthly[monthly["dust_plus_polluted_dust_center_altitude_km"].notna()]
+    assert sample["merra2_3d_dust_center_altitude_amsl_km"].notna().all(), "MERRA-2 must cover every CALIOP month"
+    assert (sample["merra2_3d_dust_center_altitude_amsl_km"] > sample["merra2_3d_dust_center_altitude_agl_km"]).all()
+    assert information["n"].eq(sample["regime"].notna().sum()).all(), "nested models must use identical months"
+    for path in (MONTHLY_OUT, SUMMARY_OUT, TESTS_OUT, SEASON_REGIME_OUT, FIGURE_OUT, FIGURE_PDF_OUT):
         assert path.exists() and path.stat().st_size > 0, f"missing {path}"
 
 
 def main() -> None:
+    from reproducibility import write_run_record
     VALIDATION_DIR.mkdir(parents=True, exist_ok=True)
     CHART_DIR.mkdir(parents=True, exist_ok=True)
     regimes = pd.read_csv(REGIME_PATH)
-    monthly = add_merra2_vertical_comparison(add_vertical_metrics(regimes))
+    monthly = add_process_variables(add_blh_reference_variants(add_merra2_vertical_comparison(add_vertical_metrics(regimes))))
     monthly.to_csv(MONTHLY_OUT, index=False)
     summary = summarize(monthly)
     summary.to_csv(SUMMARY_OUT, index=False)
-    model_bias = bias_summary(monthly)
-    model_bias.to_csv(BIAS_SUMMARY_OUT, index=False)
+    bias_summary(monthly).to_csv(BIAS_SUMMARY_OUT, index=False)
     tests = stability_tests(monthly)
     tests.to_csv(TESTS_OUT, index=False)
-    plot(monthly, summary, tests)
-    self_check(monthly, summary, tests)
-    print(summary.query("aerosol_type == 'dust_plus_polluted_dust' and metric == 'center_altitude_km'").to_string(index=False))
-    print(tests.to_string(index=False))
+    from regime_change_analysis import BASE_MONTHLY_PATH, CALIOP_CLASSIFIER_COLUMNS, classify_variant
+    no_caliop = classify_variant(pd.read_csv(BASE_MONTHLY_PATH), masked_columns=CALIOP_CLASSIFIER_COLUMNS)
+    monthly = monthly.merge(no_caliop[["month", "regime"]].rename(columns={"regime": "regime_no_caliop"}), on="month", how="left")
+    information = season_regime_information(monthly)
+    information_no_caliop = season_regime_information(monthly, regime_col="regime_no_caliop")
+    pd.concat([information, information_no_caliop], ignore_index=True).to_csv(SEASON_REGIME_OUT, index=False)
+    climatology, anomaly_coupling = process_diagnostics(monthly)
+    climatology.to_csv(PROCESS_CLIMATOLOGY_OUT, index=False)
+    anomaly_coupling.to_csv(PROCESS_ANOMALY_OUT, index=False)
+    plot(monthly, tests, information)
+    self_check(monthly, summary, tests, information)
+    write_run_record(SEASON_REGIME_OUT.with_suffix(".run.json"), [REGIME_PATH, MERRA3D_PATH, Path(__file__)], seed=20260922,
+                     specification="Nested OLS, calendar-month (primary) or season fixed effects vs the same plus regime; F test, HAC(12) Wald test, leave-one-year-out RMSE with 2000 year-block bootstrap draws; HAC(12) anomaly regressions on CALIOP months.")
+    print(information.to_string(index=False))
 
 
 if __name__ == "__main__":

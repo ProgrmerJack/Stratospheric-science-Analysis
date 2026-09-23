@@ -1,0 +1,144 @@
+"""Regression checks for calendar alignment, paired model comparisons and vertical integration."""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "analysis"))
+from validation_analysis import ar1, corr_stats, within_season_correlations
+from pm_prediction_validation import paired_rmse_decomposition
+from reproducibility import write_run_record
+
+
+def test_ar1_does_not_bridge_missing_months():
+    s = pd.Series([1., 4., 2., 8., 3., 7., 5., 10.],
+                  index=pd.PeriodIndex(["2020-01", "2020-02", "2020-03", "2020-05", "2020-06", "2020-07", "2020-09", "2020-10"], freq="M"))
+    # Five actual adjacent-month pairs; March->May and July->September excluded.
+    expected = np.corrcoef([4, 2, 3, 7, 10], [1, 4, 8, 3, 5])[0, 1]
+    assert ar1(s) == pytest.approx(expected)
+
+
+def test_correlation_rejects_duplicate_months_and_handles_constant():
+    d = pd.DataFrame({"month": ["2020-01"] * 4, "x": [1, 2, 3, 4], "y": [4, 3, 2, 1]})
+    with pytest.raises(ValueError, match="one observation"):
+        corr_stats(d, "x", "y")
+    d["month"] = pd.period_range("2020-01", periods=4, freq="M").astype(str)
+    d["x"] = 1
+    assert corr_stats(d, "x", "y") is None
+
+
+def test_son_anomalies_against_month_dummy_residuals():
+    from scipy.stats import pearsonr
+    root = Path(__file__).resolve().parents[1]
+    d = pd.read_csv(root / "outputs/tables/validation/reanalysis_validation_monthly.csv")
+    x, y = "theta_gradient_med", "FineModeFraction_500nm[eta]"
+    month = pd.to_datetime(d.month).dt.month
+    residuals = []
+    # Independent least-squares removal of calendar-month effects, on each series' valid rows.
+    design = pd.get_dummies(month, dtype=float).to_numpy()
+    for col in [x, y]:
+        a = d[col].to_numpy(); valid = np.isfinite(a)
+        beta = np.linalg.lstsq(design[valid], a[valid], rcond=None)[0]
+        residuals.append(a - design @ beta)
+    valid = month.isin([9, 10, 11]).to_numpy() & np.isfinite(residuals[0]) & np.isfinite(residuals[1])
+    expected = pearsonr(residuals[0][valid], residuals[1][valid]).statistic
+    result = within_season_correlations(d).query("season == 'SON' and metric == 'fine_fraction'")
+    assert set(result["mode"]) == {"raw", "calendar_month_anomaly"}
+    assert result.set_index("mode").loc["calendar_month_anomaly", "r"] == pytest.approx(expected, abs=1e-12)
+
+
+def prediction_fixture():
+    rows = []
+    for city in ["a", "b", "c", "d"]:
+        for model, error in [("aerosol_column", 3), ("aerosol_meteorology", 2), ("aerosol_meteorology_vertical_regime", 1)]:
+            rows.append(dict(city=city, month="2020-01", year=2020, fold=ord(city)-97, model=model,
+                             task="regression", cv="city_held_out", target_local=10., prediction=10.+error))
+    return pd.DataFrame(rows)
+
+
+def test_paired_decomposition_adds_to_total():
+    result = paired_rmse_decomposition(prediction_fixture(), reps=50).set_index("contrast")
+    assert result.loc["meteorology_added", "rmse_reduction"] == pytest.approx(1)
+    assert result.loc["vertical_regime_added", "rmse_reduction"] == pytest.approx(1)
+    assert result.loc["total_added", "rmse_reduction"] == pytest.approx(2)
+    assert result.loc["total_added", "reduction_ci95_low"] == pytest.approx(2)
+    parts = result.loc[["meteorology_added", "vertical_regime_added"], "reduction_percent_aerosol_baseline"].sum()
+    assert parts == pytest.approx(result.loc["total_added", "reduction_percent_aerosol_baseline"])
+
+
+def test_paired_decomposition_rejects_unmatched_predictions():
+    with pytest.raises(ValueError, match="same observations"):
+        paired_rmse_decomposition(prediction_fixture().iloc[1:], reps=10)
+
+
+def test_run_record_hashes_actual_input(tmp_path):
+    import hashlib, json
+    p = tmp_path / "input.csv"; p.write_bytes(b"x\n1\n")
+    out = tmp_path / "run.json"
+    write_run_record(out, [p], seed=7, specification="test")
+    record = json.loads(out.read_text())
+    assert record["inputs_sha256"][str(p)] == hashlib.sha256(b"x\n1\n").hexdigest()
+    with pytest.raises(FileNotFoundError):
+        write_run_record(out, [tmp_path / "absent"], seed=None, specification="invalid")
+
+
+def _merra_module():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "download"))
+    import download_merra2_3d_dust_profiles as merra
+    return merra
+
+
+def test_column_integrals_two_layer_analytic():
+    merra = _merra_module()
+    dz = np.full((72, 1, 1), 1000.0)
+    burden = np.zeros((72, 1, 1))
+    burden[71], burden[70] = 2e-3, 1e-3  # surface layer 1-2 km AMSL, next layer 2-3 km AMSL
+    out = merra.column_integrals(burden, dz, np.array([[1.0]]), {"blh": np.array([[0.5]])})
+    assert out["support"][0, 0] == pytest.approx(3e-3)
+    assert out["moment_amsl"][0, 0] / out["support"][0, 0] == pytest.approx((2e-3 * 1.5 + 1e-3 * 2.5) / 3e-3)
+    assert out["moment_agl"][0, 0] / out["support"][0, 0] == pytest.approx((2e-3 * 0.5 + 1e-3 * 1.5) / 3e-3)
+    assert out["amsl_0_2km"][0, 0] == pytest.approx(2e-3)
+    assert out["agl_0_2km"][0, 0] == pytest.approx(3e-3)
+    assert out["above_blh"][0, 0] == pytest.approx(2e-3)  # half the surface layer plus the layer above
+
+
+def test_column_integrals_clip_at_top_and_reject_bad_input():
+    merra = _merra_module()
+    dz = np.full((72, 1, 1), 1000.0)
+    burden = np.zeros((72, 1, 1)); burden[71] = 1.0
+    out = merra.column_integrals(burden, dz, np.array([[11.5]]), {})
+    assert out["support"][0, 0] == pytest.approx(0.5)
+    assert out["moment_amsl"][0, 0] / out["support"][0, 0] == pytest.approx(11.75)
+    with pytest.raises(ValueError):
+        merra.column_integrals(-burden, dz, np.array([[1.0]]), {})
+    with pytest.raises(ValueError):
+        merra.column_integrals(burden, dz * 0, np.array([[1.0]]), {})
+
+
+def test_cell_area_weights_halve_domain_edge_cells():
+    merra = _merra_module()
+    w = merra.cell_area_weights()
+    s = lambda deg: np.sin(np.deg2rad(deg))
+    # Row 0 is the 50.0 N cell (49.75-50.25 N), of which only 49.75-50.0 N lies in the domain.
+    assert w[0, 10] / w[1, 10] == pytest.approx((s(50.0) - s(49.75)) / (s(49.75) - s(49.25)), rel=1e-9)
+    assert w[10, 0] == pytest.approx(w[10, 10] * 0.5, rel=1e-9)   # 55.0 E column half inside
+
+
+def test_difference_breakpoint_finds_planted_shift():
+    from radiosonde_trend_homogeneity import difference_breakpoint
+    rng = np.random.default_rng(1)
+    values = rng.normal(0, 0.3, 180)
+    values[120:] -= 1.5
+    idx, stat, p = difference_breakpoint(values, permutations=200)
+    assert abs(idx - 120) <= 2 and p < 0.01
+    idx0, stat0, p0 = difference_breakpoint(rng.normal(0, 0.3, 180), permutations=200)
+    assert p0 > 0.05
+
+
+def test_station_list_parser_uses_corrected_almaty_coordinates():
+    from radiosonde_trend_homogeneity import station_coordinates
+    coords = station_coordinates().set_index("station")
+    assert coords.loc["KZM00036872", "station_lat"] == pytest.approx(43.3636)
+    assert coords.loc["KZM00038341", "station_lon"] == pytest.approx(71.3)

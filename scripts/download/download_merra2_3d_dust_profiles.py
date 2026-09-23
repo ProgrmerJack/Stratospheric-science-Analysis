@@ -1,3 +1,18 @@
+"""MERRA-2 3-D dust vertical metrics over Central Asia, resolved per native grid cell.
+
+For every month and native 0.5 x 0.625 degree cell, Earth Engine (NASA/GSFC/MERRA/aer_nv/2,
+the M2I3NVAER 3-hourly model-level collection) returns the time mean of each model layer's
+dust burden (sum of DU001-DU005 mixing ratios x DELP / g) and thickness (DELP / (AIRDENS g)).
+Layer heights are then built upward from each cell's own model surface (MERRA-2 PHIS / g), so
+metrics above mean sea level (AMSL, the CALIOP altitude reference) and above ground level (AGL)
+are computed on the same layer geometry and never mixed. Regional values are area-weighted
+ratios of sums over 35-50 N, 55-90 E.
+
+Earth Engine labels this collection with origin (-180.5, -90.5); the pixel data themselves sit on
+the true MERRA-2 grid (centres -180 + 0.625 i, -90 + 0.5 j; verified by corr(log PS, PHIS) =
+-0.9995 at zero offset versus <= -0.987 for any one-cell shift). Requests therefore use grids
+aligned to Earth Engine's pixel edges (no resampling) and true coordinates are assigned here.
+"""
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -11,31 +26,34 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "Data"
 OUT_DIR = DATA_DIR / "merra2" / "vertical"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+CELL_DIR = OUT_DIR / "native_cells"
+CONSTANTS = DATA_DIR / "merra2" / "constants" / "MERRA2_101.const_2d_asm_Nx.00000000.nc4"
+CONSTANTS_URL = "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2_MONTHLY/M2C0NXASM.5.12.4/1980/" + CONSTANTS.name
+ERA5_SINGLE = DATA_DIR / "era5" / "era5_central_asia_monthly_single_2010_2025" / "data_stream-moda_stepType-avgua.nc"
 
 COLLECTION = "NASA/GSFC/MERRA/aer_nv/2"
-CENTRAL_ASIA_BOUNDS = [55.0, 35.0, 90.0, 50.0]
 DUSHANBE_LON = 68.86
 DUSHANBE_LAT = 38.56
-SCALE_M = int(os.environ.get("MERRA2_3D_SCALE_M", "55000"))
-MAX_WORKERS = int(os.environ.get("MERRA2_3D_WORKERS", "3"))
+MAX_WORKERS = int(os.environ.get("MERRA2_3D_WORKERS", "4"))
 START_MONTH = os.environ.get("MERRA2_3D_START_MONTH", "2010-01")
 END_MONTH = os.environ.get("MERRA2_3D_END_MONTH", "2023-06")
 EE_PROJECT = os.environ.get("EE_PROJECT", "project-6304b1d4-77dd-4f92-823")
 
 MONTHLY_OUT = OUT_DIR / "merra2_3d_dust_profiles_monthly.csv"
-LAYERS_OUT = OUT_DIR / "merra2_3d_dust_profile_layers_monthly.csv"
 STATUS_OUT = OUT_DIR / "merra2_3d_dust_profiles_status.csv"
 
 G = 9.80665
-ALTITUDE_BINS_KM = [
-    ("0_2km", 0.0, 2.0),
-    ("2_5km", 2.0, 5.0),
-    ("5_10km", 5.0, 10.0),
-    ("10_15km", 10.0, 15.0),
-    ("gt_15km", 15.0, np.inf),
-]
+LEVELS = list(range(1, 73))  # level 1 is the model top, level 72 the surface layer
 DUST_BINS = ["DU001", "DU002", "DU003", "DU004", "DU005"]
+DOMAIN = {"lat": (35.0, 50.0), "lon": (55.0, 90.0)}
+TOP_KM = 12.0  # CALIOP V5 L3 altitude grid ends at 12.05 km AMSL
+# Native indices of the true cell centres 35.0..50.0 N and 55.0..90.0 E.
+LAT_INDEX = np.arange(280, 249, -1)  # north to south, as returned by computePixels
+LON_INDEX = np.arange(376, 433)
+LAT = -90.0 + 0.5 * LAT_INDEX
+LON = -180.0 + 0.625 * LON_INDEX
+# Nominal CALIOP bins (AMSL) and the bin midpoints used by the CALIOP occurrence index.
+AMSL_BINS = [("0_2km", 0.0, 2.0, 1.0), ("2_5km", 2.0, 5.0, 3.5), ("5_10km", 5.0, 10.0, 7.5), ("10_15km", 10.0, TOP_KM, 12.5)]
 
 
 def load_dotenv_keys() -> None:
@@ -54,8 +72,10 @@ def load_dotenv_keys() -> None:
 
 def initialize_ee():
     import ee
-
-    ee.Initialize(project=os.environ.get("EE_PROJECT", EE_PROJECT))
+    import google.auth
+    credentials, _ = google.auth.default(scopes=ee.oauth.SCOPES)
+    ee.Initialize(credentials=credentials, project=os.environ.get("EE_PROJECT", EE_PROJECT))
+    ee.data.setDeadline(600_000)  # a stalled request fails (and is retried on rerun) instead of blocking a worker
     return ee
 
 
@@ -63,207 +83,192 @@ def month_periods(start: str, end: str) -> list[pd.Period]:
     return list(pd.period_range(start=start, end=end, freq="M"))
 
 
-def next_month(period: pd.Period) -> pd.Period:
-    return period + 1
+def model_terrain_km() -> np.ndarray:
+    """MERRA-2 surface geopotential height (km) on the extraction grid."""
+    import netCDF4
+    if not CONSTANTS.exists():
+        import requests
+        token = os.environ.get("EARTHDATA_TOKEN") or os.environ.get("Earthdata")
+        if not token:
+            raise RuntimeError("Set EARTHDATA_TOKEN (or Earthdata in .env) to download the MERRA-2 constants file")
+        response = requests.get(CONSTANTS_URL, headers={"Authorization": "Bearer " + token.removeprefix("Bearer ")}, timeout=300)
+        response.raise_for_status()
+        CONSTANTS.parent.mkdir(parents=True, exist_ok=True)
+        CONSTANTS.write_bytes(response.content)
+    with netCDF4.Dataset(CONSTANTS) as ds:
+        lat = np.asarray(ds["lat"][:], dtype=float)
+        lon = np.asarray(ds["lon"][:], dtype=float)
+        if not (np.allclose(lat[LAT_INDEX], LAT) and np.allclose(lon[LON_INDEX], LON)):
+            raise ValueError("MERRA-2 constants grid does not match the extraction grid")
+        phis = np.asarray(ds["PHIS"][:], dtype=float).squeeze()
+    return phis[np.ix_(LAT_INDEX, LON_INDEX)] / G / 1000.0
 
 
-def overlap_fraction(lower_km: float, upper_km: float, bin_lower: float, bin_upper: float) -> float:
-    upper = upper_km if np.isfinite(upper_km) else bin_upper
-    if not np.isfinite(bin_upper):
-        return 1.0 if upper_km > bin_lower else 0.0
-    overlap = max(0.0, min(upper, bin_upper) - max(lower_km, bin_lower))
-    thickness = max(upper_km - lower_km, 1e-12)
-    return overlap / thickness
+def fetch_month(ee, period: pd.Period) -> Path:
+    """Monthly means of per-layer dust burden (kg m-2) and thickness (m) on the native grid."""
+    target = CELL_DIR / f"merra2_dust_layers_{period}.npz"
+    if target.exists():
+        return target
 
+    def per_image(image):
+        names = [f"B_{k}" for k in LEVELS]
+        dust = None
+        for dust_bin in DUST_BINS:
+            q = image.select([f"{dust_bin}_{k}" for k in LEVELS]).rename(names)
+            dust = q if dust is None else dust.add(q)
+        delp = image.select([f"DELP_{k}" for k in LEVELS]).rename(names)
+        rho = image.select([f"AIRDENS_{k}" for k in LEVELS]).rename(names)
+        thickness = delp.divide(rho.multiply(G)).rename([f"DZ_{k}" for k in LEVELS])
+        return dust.multiply(delp).divide(G).addBands(thickness).toFloat()
 
-def profile_from_properties(month: str, scope: str, props: dict, image_count: int) -> tuple[dict, list[dict]]:
-    levels = np.arange(1, 73)
-    dust_mmr = np.asarray([props.get(f"DUST_{level}") for level in levels], dtype=float)
-    delp = np.asarray([props.get(f"DELP_{level}") for level in levels], dtype=float)
-    airdens = np.asarray([props.get(f"AIRDENS_{level}") for level in levels], dtype=float)
-    valid = np.isfinite(dust_mmr) & np.isfinite(delp) & np.isfinite(airdens) & (airdens > 0) & (delp > 0)
-    dust_mmr = np.where(valid, dust_mmr, 0.0)
-    delp = np.where(valid, delp, np.nan)
-    airdens = np.where(valid, airdens, np.nan)
-
-    dust_burden = dust_mmr * delp / G
-    dz_m = delp / G / airdens
-    lower_m = np.full(72, np.nan)
-    upper_m = np.full(72, np.nan)
-    cumulative = 0.0
-    # MERRA-2 native level 72 is the surface layer; level 1 is the top layer.
-    for level in range(72, 0, -1):
-        idx = level - 1
-        if not np.isfinite(dz_m[idx]):
-            continue
-        lower_m[idx] = cumulative
-        upper_m[idx] = cumulative + dz_m[idx]
-        cumulative = upper_m[idx]
-    center_km = (lower_m + upper_m) / 2000.0
-    total = float(np.nansum(dust_burden))
-    finite_mass = np.isfinite(dust_burden) & np.isfinite(center_km)
-    center_altitude = float(np.nansum(dust_burden[finite_mass] * center_km[finite_mass]) / total) if total > 0 else np.nan
-
-    bin_masses: dict[str, float] = {}
-    for label, bin_lower, bin_upper in ALTITUDE_BINS_KM:
-        mass = 0.0
-        for idx in np.where(finite_mass)[0]:
-            lower_km = lower_m[idx] / 1000.0
-            upper_km = upper_m[idx] / 1000.0
-            if not np.isfinite(lower_km) or not np.isfinite(upper_km):
-                continue
-            frac = overlap_fraction(lower_km, upper_km, bin_lower, bin_upper)
-            mass += float(dust_burden[idx] * frac)
-        bin_masses[label] = mass
-
-    burden_0_15 = sum(bin_masses[label] for label, *_ in ALTITUDE_BINS_KM[:4])
-    row = {
-        "month": month,
-        "scope": scope,
-        "source_collection": COLLECTION,
-        "image_count": image_count,
-        "scale_m": SCALE_M,
-        "dust_column_burden_kg_m2": total,
-        "dust_burden_0_15km_kg_m2": burden_0_15,
-        "dust_center_altitude_km": center_altitude,
-        "dust_fraction_0_15km": burden_0_15 / total if total > 0 else np.nan,
-    }
-    for label, *_ in ALTITUDE_BINS_KM:
-        mass = bin_masses[label]
-        row[f"dust_burden_{label}_kg_m2"] = mass
-        row[f"dust_fraction_{label}"] = mass / total if total > 0 else np.nan
-        row[f"dust_fraction_0_15norm_{label}"] = mass / burden_0_15 if burden_0_15 > 0 and label != "gt_15km" else np.nan
-
-    layer_rows = []
-    for level in levels:
-        idx = level - 1
-        layer_rows.append(
-            {
-                "month": month,
-                "scope": scope,
-                "level": int(level),
-                "dust_mmr_sum_kg_kg": float(dust_mmr[idx]) if np.isfinite(dust_mmr[idx]) else np.nan,
-                "delp_pa": float(delp[idx]) if np.isfinite(delp[idx]) else np.nan,
-                "air_density_kg_m3": float(airdens[idx]) if np.isfinite(airdens[idx]) else np.nan,
-                "dust_burden_kg_m2": float(dust_burden[idx]) if np.isfinite(dust_burden[idx]) else np.nan,
-                "layer_thickness_m": float(dz_m[idx]) if np.isfinite(dz_m[idx]) else np.nan,
-                "lower_altitude_km": float(lower_m[idx] / 1000.0) if np.isfinite(lower_m[idx]) else np.nan,
-                "upper_altitude_km": float(upper_m[idx] / 1000.0) if np.isfinite(upper_m[idx]) else np.nan,
-                "center_altitude_km": float(center_km[idx]) if np.isfinite(center_km[idx]) else np.nan,
-            }
-        )
-    return row, layer_rows
-
-
-def extract_month(period: pd.Period) -> tuple[list[dict], list[dict]]:
-    ee = initialize_ee()
     start = period.to_timestamp().strftime("%Y-%m-%d")
-    end = next_month(period).to_timestamp().strftime("%Y-%m-%d")
+    end = (period + 1).to_timestamp().strftime("%Y-%m-%d")
     collection = ee.ImageCollection(COLLECTION).filterDate(start, end)
-    image_count = int(collection.size().getInfo())
-    if image_count == 0:
-        raise FileNotFoundError(f"No MERRA-2 3D images for {period}")
-    mean_image = collection.mean()
-    dust_images = []
-    for level in range(1, 73):
-        dust_images.append(
-            mean_image.select([f"{dust_bin}_{level}" for dust_bin in DUST_BINS])
-            .reduce(ee.Reducer.sum())
-            .rename(f"DUST_{level}")
-        )
-    selected = ee.Image.cat(
-        dust_images
-        + [mean_image.select([f"DELP_{level}" for level in range(1, 73)])]
-        + [mean_image.select([f"AIRDENS_{level}" for level in range(1, 73)])]
-    ).float()
-
-    features = ee.FeatureCollection(
-        [
-            ee.Feature(
-                ee.Geometry.Rectangle(CENTRAL_ASIA_BOUNDS, proj="EPSG:4326", geodesic=False),
-                {"scope": "regional"},
-            ),
-            ee.Feature(
-                ee.Geometry.Point([DUSHANBE_LON, DUSHANBE_LAT]).buffer(25000),
-                {"scope": "dushanbe"},
-            ),
-        ]
-    )
-    reduced = selected.reduceRegions(
-        collection=features,
-        reducer=ee.Reducer.mean(),
-        scale=SCALE_M,
-        tileScale=4,
-    ).getInfo()
-    monthly_rows = []
-    layer_rows = []
-    for feature in reduced["features"]:
-        props = feature["properties"]
-        scope = props["scope"]
-        row, layers = profile_from_properties(str(period), scope, props, image_count)
-        monthly_rows.append(row)
-        layer_rows.extend(layers)
-    return monthly_rows, layer_rows
+    count = int(collection.size().getInfo())
+    if count < 8 * 28:
+        raise ValueError(f"Only {count} 3-hourly images for {period}")
+    grid = {"dimensions": {"width": len(LON_INDEX), "height": len(LAT_INDEX)},
+            "affineTransform": {"scaleX": 0.625, "shearX": 0, "translateX": -180.5 + 0.625 * LON_INDEX[0],
+                                "shearY": 0, "scaleY": -0.5, "translateY": -90.5 + 0.5 * (LAT_INDEX[0] + 1)},
+            "crsCode": "EPSG:4326"}
+    array = ee.data.computePixels({"expression": collection.map(per_image).mean(),
+                                   "fileFormat": "NUMPY_NDARRAY", "grid": grid})
+    burden = np.stack([array[f"B_{k}"] for k in LEVELS]).astype(np.float32)
+    thickness = np.stack([array[f"DZ_{k}"] for k in LEVELS]).astype(np.float32)
+    if not (np.isfinite(burden).all() and np.isfinite(thickness).all() and (thickness > 0).all() and (burden >= 0).all()):
+        raise ValueError(f"Invalid layer values for {period}")
+    CELL_DIR.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(target, burden_kg_m2=burden, thickness_m=thickness, lat=LAT, lon=LON,
+                        image_count=count, month=str(period), collection=COLLECTION)
+    return target
 
 
-def write_outputs(monthly_rows: list[dict], layer_rows: list[dict], status_rows: list[dict]) -> None:
-    if monthly_rows:
-        pd.DataFrame(monthly_rows).sort_values(["month", "scope"]).to_csv(MONTHLY_OUT, index=False)
-    if layer_rows:
-        pd.DataFrame(layer_rows).sort_values(["month", "scope", "level"]).to_csv(LAYERS_OUT, index=False)
-    if status_rows:
-        pd.DataFrame(status_rows).drop_duplicates("month", keep="last").sort_values("month").to_csv(STATUS_OUT, index=False)
+def layer_interval_mass(burden, lower, upper, low, high):
+    """Mass of each layer inside [low, high] and the centre of the overlapping part.
+
+    Mass is assumed uniform in height within a layer. Arrays are (level, lat, lon); low/high
+    broadcast against (lat, lon).
+    """
+    a = np.maximum(lower, low)
+    b = np.minimum(upper, high)
+    overlap = np.clip(b - a, 0.0, None)
+    return burden * overlap / (upper - lower), (a + b) / 2.0
+
+
+def column_integrals(burden, thickness_m, terrain_km, blh_km: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Per-cell masses (kg m-2) and first moments (kg m-2 km) of the monthly-mean profile.
+
+    Support is the model column from the cell's surface to TOP_KM above mean sea level.
+    """
+    burden = np.asarray(burden, dtype=float)
+    dz = np.asarray(thickness_m, dtype=float) / 1000.0
+    terrain = np.asarray(terrain_km, dtype=float)
+    if burden.shape != dz.shape or burden.shape[1:] != terrain.shape or burden.shape[0] != len(LEVELS):
+        raise ValueError("Burden, thickness and terrain shapes disagree")
+    if np.any(dz <= 0) or np.any(burden < 0) or not np.isfinite(terrain).all():
+        raise ValueError("Layer thickness must be positive, burden non-negative, terrain finite")
+    top_agl = np.cumsum(dz[::-1], axis=0)[::-1]  # level 72 (last index) starts at the surface
+    lower = top_agl - dz + terrain
+    upper = top_agl + terrain
+    mass, centre = layer_interval_mass(burden, lower, upper, -np.inf, TOP_KM)
+    out = {"column": burden.sum(axis=0), "support": mass.sum(axis=0),
+           "moment_amsl": (mass * centre).sum(axis=0), "moment_agl": (mass * (centre - terrain)).sum(axis=0)}
+    for label, low, high, _ in AMSL_BINS:
+        out[f"amsl_{label}"] = layer_interval_mass(burden, lower, upper, low, high)[0].sum(axis=0)
+    out["agl_0_2km"] = layer_interval_mass(burden, lower, upper, -np.inf, np.minimum(terrain + 2.0, TOP_KM))[0].sum(axis=0)
+    for label, height in blh_km.items():
+        height = np.broadcast_to(np.asarray(height, dtype=float), terrain.shape)
+        if not np.isfinite(height).all() or np.any(height < 0):
+            raise ValueError("Boundary-layer heights must be finite and non-negative")
+        out[f"above_{label}"] = layer_interval_mass(burden, lower, upper, terrain + height, TOP_KM)[0].sum(axis=0)
+    return out
+
+
+def cell_area_weights() -> np.ndarray:
+    """Spherical area of each native cell's intersection with the study domain (relative units)."""
+    south = np.clip(LAT - 0.25, *DOMAIN["lat"])
+    north = np.clip(LAT + 0.25, *DOMAIN["lat"])
+    west = np.clip(LON - 0.3125, *DOMAIN["lon"])
+    east = np.clip(LON + 0.3125, *DOMAIN["lon"])
+    return (np.sin(np.deg2rad(north)) - np.sin(np.deg2rad(south)))[:, None] * np.deg2rad(east - west)[None, :]
+
+
+def era5_blh_km(month: str) -> dict[str, np.ndarray]:
+    """Monthly-mean ERA5 BLH: collocated with each cell, regional grid mean, Dushanbe grid point.
+
+    Regional and Dushanbe definitions match era5_blh_m and era5_dushanbe_blh_m in the joined table.
+    """
+    import xarray as xr
+    with xr.open_dataset(ERA5_SINGLE) as ds:
+        blh = ds["blh"].sel(valid_time=month).squeeze().load()
+    collocated = blh.sel(latitude=xr.DataArray(LAT, dims="y"), longitude=xr.DataArray(LON, dims="x"), method="nearest")
+    return {"collocated_blh": collocated.transpose("y", "x").to_numpy() / 1000.0,
+            "regional_blh": float(blh.mean()) / 1000.0,
+            "dushanbe_blh": float(blh.sel(latitude=DUSHANBE_LAT, longitude=DUSHANBE_LON, method="nearest")) / 1000.0}
+
+
+def regional_row(path: Path, terrain_km: np.ndarray, weights: np.ndarray) -> dict:
+    data = np.load(path)
+    month = str(data["month"])
+    if not (np.allclose(data["lat"], LAT) and np.allclose(data["lon"], LON)):
+        raise ValueError(f"Unexpected grid in {path.name}")
+    parts = column_integrals(data["burden_kg_m2"], data["thickness_m"], terrain_km, era5_blh_km(month))
+    total = {key: float((weights * value).sum()) for key, value in parts.items()}
+    area = float(weights.sum())
+    support = total["support"]
+    bins = np.array([total[f"amsl_{label}"] for label, *_ in AMSL_BINS])
+    row = {"month": month, "scope": "regional", "image_count": int(data["image_count"]), "source_collection": COLLECTION,
+           "support": f"model surface to {TOP_KM:g} km AMSL", "aggregation": "per-cell layer integrals, then area-weighted ratio of sums",
+           "dust_column_burden_kg_m2": total["column"] / area,
+           "dust_burden_support_kg_m2": support / area,
+           "dust_center_altitude_amsl_km": total["moment_amsl"] / support,
+           "dust_center_altitude_agl_km": total["moment_agl"] / support,
+           "dust_fraction_agl_0_2km": total["agl_0_2km"] / support,
+           "domain_mean_terrain_km": float((weights * terrain_km).sum()) / area}
+    for (label, *_), value in zip(AMSL_BINS, bins):
+        row[f"dust_fraction_amsl_norm_{label}"] = value / bins.sum()
+    row["dust_bin_index_center_amsl_km"] = float(np.dot(bins / bins.sum(), [mid for *_, mid in AMSL_BINS]))
+    for label in ("collocated_blh", "regional_blh", "dushanbe_blh"):
+        row[f"dust_fraction_above_{label}"] = total[f"above_{label}"] / support
+    return row
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(BASE_DIR / "scripts" / "analysis"))
+    from reproducibility import write_run_record
     load_dotenv_keys()
-    initialize_ee()
-    monthly_rows = pd.read_csv(MONTHLY_OUT).to_dict("records") if MONTHLY_OUT.exists() else []
-    layer_rows = pd.read_csv(LAYERS_OUT).to_dict("records") if LAYERS_OUT.exists() else []
-    status_rows = pd.read_csv(STATUS_OUT).to_dict("records") if STATUS_OUT.exists() else []
-    done = {row["month"] for row in monthly_rows if row.get("scope") == "regional"}
-    periods = [period for period in month_periods(START_MONTH, END_MONTH) if str(period) not in done]
-    print(f"pending {len(periods)} months from {START_MONTH} to {END_MONTH} with {MAX_WORKERS} workers")
-    if not periods:
-        write_outputs(monthly_rows, layer_rows, status_rows)
-        return
-
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = {executor.submit(extract_month, period): period for period in periods}
-        for future in as_completed(futures):
-            period = futures[future]
-            month = str(period)
-            try:
-                month_rows, month_layers = future.result()
-                monthly_rows = [row for row in monthly_rows if row.get("month") != month]
-                layer_rows = [row for row in layer_rows if row.get("month") != month]
-                monthly_rows.extend(month_rows)
-                layer_rows.extend(month_layers)
-                status_rows.append(
-                    {
-                        "month": month,
-                        "status": "ok",
-                        "message": "",
-                        "completed_utc": datetime.now(UTC).isoformat(timespec="seconds"),
-                    }
-                )
-                print(f"ready {month}", flush=True)
-            except Exception as exc:
-                status_rows.append(
-                    {
-                        "month": month,
-                        "status": "failed",
-                        "message": str(exc)[:500],
-                        "completed_utc": datetime.now(UTC).isoformat(timespec="seconds"),
-                    }
-                )
-                print(f"failed {month}: {exc}", flush=True)
-            write_outputs(monthly_rows, layer_rows, status_rows)
-
-    assert MONTHLY_OUT.exists() and MONTHLY_OUT.stat().st_size > 0
-    assert LAYERS_OUT.exists() and LAYERS_OUT.stat().st_size > 0
-    assert STATUS_OUT.exists() and STATUS_OUT.stat().st_size > 0
-    print(pd.DataFrame(monthly_rows).groupby("scope")["month"].nunique().to_string())
+    periods = month_periods(START_MONTH, END_MONTH)
+    pending = [p for p in periods if not (CELL_DIR / f"merra2_dust_layers_{p}.npz").exists()]
+    status = pd.read_csv(STATUS_OUT).to_dict("records") if STATUS_OUT.exists() and pending else []
+    print(f"pending {len(pending)} of {len(periods)} months, {MAX_WORKERS} workers", flush=True)
+    if pending:
+        ee = initialize_ee()
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+            futures = {executor.submit(fetch_month, ee, p): p for p in pending}
+            for future in as_completed(futures):
+                month = str(futures[future])
+                try:
+                    future.result()
+                    status.append({"month": month, "status": "ok", "message": ""})
+                    print(f"ready {month}", flush=True)
+                except Exception as exc:
+                    status.append({"month": month, "status": "failed", "message": str(exc)[:500]})
+                    print(f"failed {month}: {exc}", flush=True)
+                status[-1]["completed_utc"] = datetime.now(UTC).isoformat(timespec="seconds")
+                pd.DataFrame(status).drop_duplicates("month", keep="last").sort_values("month").to_csv(STATUS_OUT, index=False)
+    paths = [CELL_DIR / f"merra2_dust_layers_{p}.npz" for p in periods]
+    missing = [p.name for p in paths if not p.exists()]
+    if missing:
+        raise FileNotFoundError(f"{len(missing)} months not retrieved, e.g. {missing[:3]}")
+    terrain = model_terrain_km()
+    weights = cell_area_weights()
+    rows = [regional_row(path, terrain, weights) for path in paths]
+    pd.DataFrame(rows).to_csv(MONTHLY_OUT, index=False)
+    write_run_record(MONTHLY_OUT.with_suffix(".run.json"), [CONSTANTS, ERA5_SINGLE, Path(__file__)], seed=None,
+                     specification=f"{COLLECTION} {START_MONTH}..{END_MONTH}; monthly means of per-layer dust burden and thickness per native cell; "
+                                   "heights from MERRA-2 PHIS; support surface-12 km AMSL; area-weighted ratios of sums over 35-50N 55-90E.")
+    print(f"wrote {MONTHLY_OUT.relative_to(BASE_DIR)} ({len(rows)} months)")
 
 
 if __name__ == "__main__":

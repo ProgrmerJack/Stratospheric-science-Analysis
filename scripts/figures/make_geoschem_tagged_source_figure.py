@@ -101,7 +101,7 @@ def main() -> None:
     emw = [gc_emw[l] for l in labels]
     ax2.bar(x - 0.26, gcv, 0.25, color="#009E73", edgecolor="k", lw=0.4, label="GEOS-Chem connectivity (uniform flux)")
     ax2.bar(x + 0.00, hyv, 0.25, color="#7c4dff", edgecolor="k", lw=0.4, label="HYSPLIT connectivity (residence)")
-    ax2.bar(x + 0.26, emw, 0.25, color="#D55E00", edgecolor="k", lw=0.4, hatch="//", label="GEOS-Chem native emission-tagged attribution")
+    ax2.bar(x + 0.26, emw, 0.25, color="#D55E00", edgecolor="k", lw=0.4, hatch="//", label="GEOS-Chem native-emission-weighted arrival")
     for xi, (g, h, e) in enumerate(zip(gcv, hyv, emw)):
         ax2.text(xi - 0.26, g + 1.2, f"{g:.0f}", ha="center", fontsize=6.5)
         ax2.text(xi + 0.00, h + 1.2, f"{h:.0f}", ha="center", fontsize=6.5)
@@ -109,11 +109,11 @@ def main() -> None:
     ax2.set_xticks(x); ax2.set_xticklabels(short, fontsize=8)
     ax2.set_ylabel("contribution to Dushanbe (%)")
     ax2.set_ylim(0, 88)
-    ax2.set_title("b  Transport connectivity (two methods) and dust attribution", fontsize=9.5, loc="left")
+    ax2.set_title("b  Transport connectivity (two methods) and native-emission-weighted arrival", fontsize=9.5, loc="left")
     ax2.legend(frameon=False, fontsize=8, loc="upper right")
     ax2.grid(axis="y", alpha=0.25)
 
-    fig.suptitle("Source-resolved dust attribution for Dushanbe (July 2019 coarse-dust regime)", fontsize=11, y=1.01)
+    fig.suptitle("Tagged-tracer dust arrival at Dushanbe (GEOS-Chem case, 1-5 July 2019)", fontsize=11, y=1.01)
     fig.tight_layout()
     fig.savefig(OUT, bbox_inches="tight")
     plt.close(fig)

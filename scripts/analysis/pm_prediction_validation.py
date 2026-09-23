@@ -62,6 +62,10 @@ MODEL_SPECS = {
         "numeric": MET_FEATURES,
         "categorical": ["city"],
     },
+    "aerosol_meteorology": {
+        "numeric": AEROSOL_FEATURES + MET_FEATURES,
+        "categorical": ["city"],
+    },
     "aerosol_meteorology_vertical_regime": {
         "numeric": AEROSOL_FEATURES + MET_FEATURES + VERTICAL_FEATURES,
         "categorical": ["city", "regime", "latent_regime_name"],
@@ -97,6 +101,8 @@ def available(items: list[str], df: pd.DataFrame) -> list[str]:
 def load_data() -> pd.DataFrame:
     pm = pd.read_csv(PM_PATH)
     regimes = pd.read_csv(REGIME_PATH)
+    if pm.duplicated(["city", "month"]).any() or regimes["month"].duplicated().any():
+        raise ValueError("Duplicate city-month or regime month would multiply observations")
     keep = ["month", "regime", *AEROSOL_FEATURES, *MET_FEATURES]
     keep = [column for column in keep if column in regimes.columns]
     df = pm.merge(regimes[keep], on="month", how="left", suffixes=("", "_regime_table"))
@@ -269,6 +275,51 @@ def add_improvement_columns(scores: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def paired_rmse_decomposition(predictions: pd.DataFrame, reps: int = 5000, seed: int = 20260922) -> pd.DataFrame:
+    """Paired cluster bootstrap of fixed held-out predictions (not a refit CI).
+
+    Each contrast uses identical city-months and the same aerosol-only denominator.
+    City resampling has only four independent cities and is descriptive.
+    """
+    names = ["aerosol_column", "aerosol_meteorology", "aerosol_meteorology_vertical_regime"]
+    rows = []
+    rng = np.random.default_rng(seed)
+    for cv, group in predictions.query("task == 'regression'").groupby("cv"):
+        group = group[group["model"].isin(names)]
+        keys = ["city", "month", "year", "fold"]
+        if group.duplicated(keys + ["model"]).any():
+            raise ValueError("Duplicate held-out prediction")
+        target_counts = group.groupby(keys)["target_local"].nunique()
+        if (target_counts != 1).any():
+            raise ValueError("Models must have identical held-out targets")
+        wide = group.pivot(index=keys, columns="model", values="prediction")
+        if any(name not in wide for name in names) or wide[names].isna().any().any():
+            raise ValueError("Nested models must predict exactly the same observations")
+        y = group.groupby(keys)["target_local"].first().reindex(wide.index).to_numpy()
+        err = (wide[names].to_numpy() - y[:, None]) ** 2
+        labels = wide.index.get_level_values("city" if cv == "city_held_out" else "year")
+        levels = sorted(set(labels))
+        if len(levels) < 2:
+            raise ValueError("At least two held-out groups required")
+        sums = np.array([err[labels == level].sum(axis=0) for level in levels])
+        counts = np.array([(labels == level).sum() for level in levels])
+        draws = rng.integers(len(levels), size=(reps, len(levels)))
+        boot = np.sqrt(sums[draws].sum(axis=1) / counts[draws].sum(axis=1)[:, None])
+        point = np.sqrt(err.mean(axis=0))
+        for label, left, right in [("meteorology_added", 0, 1), ("vertical_regime_added", 1, 2), ("total_added", 0, 2)]:
+            delta = boot[:, left] - boot[:, right]
+            share = 100 * delta / boot[:, 0]
+            rows.append({"cv": cv, "contrast": label, "n": len(wide), "groups": len(levels),
+                         "rmse_before": point[left], "rmse_after": point[right],
+                         "rmse_reduction": point[left] - point[right],
+                         "reduction_ci95_low": np.quantile(delta, .025), "reduction_ci95_high": np.quantile(delta, .975),
+                         "reduction_percent_aerosol_baseline": 100 * (point[left] - point[right]) / point[0],
+                         "percent_ci95_low": np.quantile(share, .025), "percent_ci95_high": np.quantile(share, .975),
+                         "uncertainty": "paired held-out-group bootstrap of fixed predictions",
+                         "feature_status": "legacy vertical metrics and full-record regime/GMM preprocessing"})
+    return pd.DataFrame(rows)
+
+
 def fit_coefficients(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for model_name, spec in MODEL_SPECS.items():
@@ -325,21 +376,21 @@ def plot(scores: pd.DataFrame, predictions: pd.DataFrame, calibration_df: pd.Dat
             "ps.fonttype": 42,
         }
     )
-    model_order = ["aerosol_column", "meteorology", "aerosol_meteorology_vertical_regime"]
-    model_labels = ["Aerosol", "Meteorology", "Aerosol + met + vertical/regime"]
-    colors = ["#4C78A8", "#F58518", "#72B7B2"]
+    model_order = ["aerosol_column", "meteorology", "aerosol_meteorology", "aerosol_meteorology_vertical_regime"]
+    model_labels = ["Aerosol", "Meteorology", "Aerosol + met", "Aerosol + met + vertical/regime"]
+    colors = ["#4C78A8", "#F58518", "#B279A2", "#72B7B2"]
     fig, axes = plt.subplots(2, 2, figsize=(7.4, 5.8), dpi=300, constrained_layout=True)
     axes = axes.ravel()
 
     for ax, cv_name, title in [
         (axes[0], "year_blocked", "PM2.5 anomaly prediction by held-out year"),
-        (axes[1], "city_held_out", "PM2.5 anomaly prediction by held-out city"),
+        (axes[1], "city_held_out", "Absolute PM2.5 prediction by held-out city"),
     ]:
         sub = scores[(scores["task"].eq("regression")) & (scores["cv"].eq(cv_name))].set_index("model").reindex(model_order)
         ax.bar(np.arange(len(model_order)), sub["rmse"], color=colors)
         ax.set_xticks(np.arange(len(model_order)))
         ax.set_xticklabels(model_labels, rotation=25, ha="right")
-        ax.set_ylabel("RMSE (ug m-3 anomaly)")
+        ax.set_ylabel("RMSE ($\\mu$g m$^{-3}$)")
         ax.set_title(title)
 
     sub = scores[(scores["task"].eq("classification")) & (scores["cv"].eq("year_blocked"))].set_index("model").reindex(model_order)
@@ -414,10 +465,14 @@ def main() -> None:
     coefficients.to_csv(COEFFICIENTS_OUT, index=False)
     calibration_df.to_csv(CALIBRATION_OUT, index=False)
     predictions.to_csv(PREDICTIONS_OUT, index=False)
+    paired_rmse_decomposition(predictions).to_csv(SCORES_OUT.parent / "pm_prediction_rmse_decomposition.csv", index=False)
     plot(scores, predictions, calibration_df)
     self_check(scores, predictions)
     print(scores.to_string(index=False))
 
 
 if __name__ == "__main__":
+    from reproducibility import write_run_record
     main()
+    write_run_record(VALIDATION_DIR / "pm_prediction_validation.run.json", [PM_PATH, REGIME_PATH, VERTICAL_PATH, LATENT_PATH, Path(__file__)],
+                     seed=20260922, specification="Nested aerosol / aerosol+meteorology / aerosol+meteorology+vertical-regime ridge models on identical rows and folds; 5000 paired held-out-group bootstrap draws for the RMSE decomposition.")

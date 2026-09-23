@@ -33,8 +33,8 @@ OUTCOMES = [
 def main() -> None:
     pool = pd.read_csv(POOL)
     ev = pd.read_csv(EVENTS)
-    elev = set(ev.loc[ev.event_type == "elevated_dust_transport", "month"])
-    stag = set(ev.loc[ev.event_type == "near_surface_stagnation", "month"])
+    elev = sorted(set(ev.loc[ev.event_type == "elevated_dust_transport", "month"]))  # sorted: order fixes the bootstrap draws
+    stag = sorted(set(ev.loc[ev.event_type == "near_surface_stagnation", "month"]))
 
     rng = np.random.default_rng(0)
     rows = []
@@ -55,19 +55,53 @@ def main() -> None:
         for i in range(20000):
             p = rng.permutation(allv)
             perm[i] = p[:ne].mean() - p[ne:ne + ns].mean()
-        pval = float((np.abs(perm) >= abs(obs)).mean())
+        pval = float((1 + np.sum(np.abs(perm) >= abs(obs))) / (len(perm) + 1))
         rows.append({"outcome": name, "n_pool": len(sub), "n_elevated": ne, "n_stagnation": ns,
                      "elevated_mean": round(float(e.mean()), 3), "stagnation_mean": round(float(s.mean()), 3),
                      "difference": round(obs, 3), "boot_ci_lo": round(float(lo), 3),
                      "boot_ci_hi": round(float(hi), 3), "permutation_p": round(pval, 4)})
+
+    for row in rows:
+        row["null"] = "shuffle across all candidate months"
+    # Seasonality-preserving null: the classes are calendar-segregated (elevated Apr-Jun, stagnation
+    # Nov-Feb), so shuffle outcomes only among months sharing a calendar month, and report the
+    # difference in calendar-month anomalies. Separate generator keeps the rows above reproducible.
+    rng_month = np.random.default_rng(20260922)
+    for col, name in OUTCOMES:
+        sub = pool.dropna(subset=[col])[["month", col]].copy()
+        sub["calendar_month"] = pd.to_datetime(sub.month).dt.month
+        sub["anom"] = sub[col] - sub.groupby("calendar_month")[col].transform("mean")
+        is_e = sub.month.isin(elev).to_numpy()
+        is_s = sub.month.isin(stag).to_numpy()
+        obs = float(sub.loc[is_e, "anom"].mean() - sub.loc[is_s, "anom"].mean())
+        groups = [np.flatnonzero(sub.calendar_month.to_numpy() == m) for m in range(1, 13)]
+        values = sub[col].to_numpy()
+        perm = np.empty(20000)
+        for i in range(20000):
+            shuffled = values.copy()
+            for g in groups:
+                shuffled[g] = values[rng_month.permutation(g)]
+            perm[i] = shuffled[is_e].mean() - shuffled[is_s].mean()
+        raw = float(values[is_e].mean() - values[is_s].mean())
+        e_anom, s_anom = sub.loc[is_e, "anom"].to_numpy(), sub.loc[is_s, "anom"].to_numpy()
+        boot = np.array([rng_month.choice(e_anom, len(e_anom), True).mean() - rng_month.choice(s_anom, len(s_anom), True).mean()
+                         for _ in range(20000)])
+        lo, hi = np.percentile(boot, [2.5, 97.5])
+        rows.append({"outcome": name, "n_pool": len(sub), "n_elevated": int(is_e.sum()), "n_stagnation": int(is_s.sum()),
+                     "elevated_mean": round(float(sub.loc[is_e, "anom"].mean()), 3),
+                     "stagnation_mean": round(float(sub.loc[is_s, "anom"].mean()), 3),
+                     "difference": round(obs, 3), "boot_ci_lo": round(float(lo), 3), "boot_ci_hi": round(float(hi), 3),
+                     "permutation_p": round(float((1 + np.sum(np.abs(perm - perm.mean()) >= abs(raw - perm.mean()))) / (len(perm) + 1)), 4),
+                     "null": "shuffle within calendar month; means are calendar-month anomalies"})
 
     out = pd.DataFrame(rows)
     out.to_csv(OUT, index=False)
     print(out.to_string(index=False))
     print(f"\nwrote {OUT}")
     # self-checks
-    assert (out.boot_ci_lo * out.boot_ci_hi > 0).all(), "difference CIs should exclude zero"
-    assert (out.permutation_p < 0.05).all(), "contrasts should beat the permutation null"
+    published = out[out.null.eq("shuffle across all candidate months")]
+    assert (published.boot_ci_lo * published.boot_ci_hi > 0).all(), "difference CIs should exclude zero"
+    assert (published.permutation_p < 0.05).all(), "contrasts should beat the permutation null"
     print("self-checks passed")
 
 

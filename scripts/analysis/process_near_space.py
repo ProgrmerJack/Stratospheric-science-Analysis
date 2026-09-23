@@ -11,6 +11,10 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "Data"
 STATION_LIST_FILE = DATA_DIR / "igra" / "metadata" / "igra2-station-list.txt"
 CENTRAL_ASIA_BOUNDS = {"lat_min": 35.0, "lat_max": 50.0, "lon_min": 55.0, "lon_max": 90.0}
+# NOAA list of 2026-09-22, used for the inventory and the extended network. It corrects
+# ALMATY AS to 43.3636 N and moves Urumqi to 43.7433 N, 87.7433 E, 1013 m. The archived
+# list above is kept only as the elevation fallback (see _fill_missing_elevations).
+CURRENT_STATION_LIST_FILE = DATA_DIR / "igra" / "metadata" / "igra2-station-list_2026-09-22.txt"
 IGRA_STATION_IDS = [
     "KZM00036872",  # Almaty AS
     "KZM00038341",  # Taraz
@@ -102,6 +106,21 @@ def read_igra_station_list(path: Path) -> pd.DataFrame:
         except ValueError:
             continue
     return pd.DataFrame(rows)
+
+
+def _fill_missing_elevations(stations: pd.DataFrame, fallback: pd.DataFrame) -> pd.DataFrame:
+    """Carry archived elevations where the current NOAA list reports the -999.9 fill value.
+
+    The 2026-09-22 list dropped the elevations of Kashi and Hotan, which the screening
+    uses to explain why they never report a 925 hPa level.
+    """
+    archived = fallback.set_index("station_id")["elevation_m"]
+    missing = stations["elevation_m"] <= -999.0
+    out = stations.copy()
+    out["elevation_source"] = "current_list"
+    out.loc[missing, "elevation_source"] = "archived_list"
+    out.loc[missing, "elevation_m"] = out.loc[missing, "station_id"].map(archived)
+    return out
 
 
 def _station_inventory(stations: pd.DataFrame) -> pd.DataFrame:
@@ -283,6 +302,27 @@ def compute_regional_monthly_metrics(station_monthly: pd.DataFrame) -> pd.DataFr
     return agg
 
 
+def extended_igra_network(first_year: int = 2010) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Every IGRA2 station inside the domain with records after first_year, same 700/925 hPa rule.
+
+    Sensitivity only: the published index uses the nine-station candidate list (IGRA_STATION_IDS).
+    """
+    stations = read_igra_station_list(CURRENT_STATION_LIST_FILE)
+    inside = stations.apply(lambda row: _in_central_asia(row["lat"], row["lon"]), axis=1)
+    candidates = stations[inside & stations["last_year"].ge(first_year)].copy()
+    candidates["data_file"] = candidates["station_id"].map(lambda sid: f"Data/igra/stations/{sid}-data.txt")
+    missing = [sid for sid, path in zip(candidates["station_id"], candidates["data_file"]) if not (BASE_DIR / path).exists()]
+    if missing:
+        raise FileNotFoundError(f"Run download_igra_regional_stations.py; missing {missing}")
+    frames = [parse_igra_soundings(BASE_DIR / meta["data_file"], meta) for meta in candidates.to_dict("records")]
+    station_monthly = compute_station_monthly_metrics(pd.concat([f for f in frames if not f.empty], ignore_index=True))
+    regional = compute_regional_monthly_metrics(station_monthly)
+    months = station_monthly.query("month >= '2010-07' and month <= '2025-10'").groupby("station_id")["month"].nunique()
+    candidates["stability_months_2010_07_2025_10"] = candidates["station_id"].map(months).fillna(0).astype(int)
+    candidates["in_published_index"] = candidates["station_id"].isin(IGRA_STATION_IDS) & candidates["stability_months_2010_07_2025_10"].gt(0)
+    return candidates, station_monthly, regional
+
+
 def compute_station_seasonal_metrics(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
 
@@ -385,6 +425,39 @@ def read_aeronet_site_monthly(site: str, aod_path: Path, sda_path: Path) -> pd.D
     return out
 
 
+def aeronet_network_survey(window=("2010-07", "2025-10"), box=((30.0, 55.0), (45.0, 100.0))) -> pd.DataFrame:
+    """Level 2.0 SDA monthly coverage of every AERONET site in the full network archive.
+
+    Reads each site file directly from SDA_Level20_Monthly_V3.tar.gz (all sites, version of
+    2025-11-01) and keeps sites inside a box wider than the study domain; a valid month has a
+    Level 2.0 fine-mode fraction, as in aeronet_site_coverage.
+    """
+    import io
+    import tarfile
+    rows = []
+    with tarfile.open(DATA_DIR / "aeronet" / "SDA_Level20_Monthly_V3.tar.gz") as archive:
+        for member in archive.getmembers():
+            if not member.name.endswith(".ONEILL_lev20"):
+                continue
+            # Some site headers are Latin-1 encoded.
+            frame = read_sda_monthly(io.StringIO(archive.extractfile(member).read().decode("latin-1")))
+            lat = frame["Latitude(degrees)"].median()
+            lon = frame["Longitude(degrees)"].median()
+            if not (box[0][0] <= lat <= box[0][1] and box[1][0] <= lon <= box[1][1]):
+                continue
+            month = frame["month"].astype(str)
+            valid = frame["FineModeFraction_500nm[eta]"].notna()
+            in_window = valid & month.between(*window)
+            rows.append({"site": member.name.rsplit("/", 1)[-1].replace("19930101_20251101_", "").replace(".ONEILL_lev20", ""),
+                         "latitude": lat, "longitude": lon, "elevation_m": frame["Elevation(meters)"].median(),
+                         "in_study_domain": bool(35.0 <= lat <= 50.0 and 55.0 <= lon <= 90.0),
+                         "valid_sda_months_all": int(valid.sum()),
+                         "valid_sda_months_study_window": int(in_window.sum()),
+                         "first_month_study_window": month[in_window].min() if in_window.any() else None,
+                         "last_month_study_window": month[in_window].max() if in_window.any() else None})
+    return pd.DataFrame(rows).sort_values(["in_study_domain", "valid_sda_months_study_window"], ascending=False)
+
+
 def aeronet_site_coverage(site_monthly: pd.DataFrame) -> pd.DataFrame:
     valid = site_monthly.dropna(subset=["FineModeFraction_500nm[eta]"]).copy()
     coverage = (
@@ -446,7 +519,10 @@ def aeronet_site_seasonal_metrics(site_monthly: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
-    stations = read_igra_station_list(STATION_LIST_FILE)
+    stations = _fill_missing_elevations(
+        read_igra_station_list(CURRENT_STATION_LIST_FILE),
+        read_igra_station_list(STATION_LIST_FILE),
+    )
     inventory = _station_inventory(stations)
     inventory.to_csv(TABLE_DIR / "ingest" / "igra_station_inventory.csv", index=False)
     available = inventory[inventory["file_available"] & inventory["in_central_asia"]]
@@ -475,6 +551,10 @@ def main():
     inventory.to_csv(TABLE_DIR / "ingest" / "igra_station_inventory.csv", index=False)
 
     station_monthly.to_csv(TABLE_DIR / "ingest" / "igra_station_monthly_metrics.csv", index=False)
+    extended_inventory, extended_station_monthly, extended_monthly = extended_igra_network()
+    extended_inventory.to_csv(TABLE_DIR / "ingest" / "igra_extended_station_inventory.csv", index=False)
+    extended_station_monthly.to_csv(TABLE_DIR / "ingest" / "igra_extended_station_monthly_metrics.csv", index=False)
+    extended_monthly.to_csv(TABLE_DIR / "ingest" / "igra_extended_monthly_metrics.csv", index=False)
     station_seasonal.to_csv(TABLE_DIR / "ingest" / "igra_station_seasonal_metrics.csv", index=False)
     igra_monthly.to_csv(TABLE_DIR / "ingest" / "igra_monthly_metrics.csv", index=False)
     igra_seasonal.to_csv(TABLE_DIR / "ingest" / "igra_seasonal_metrics.csv", index=False)
@@ -487,6 +567,7 @@ def main():
     coverage = aeronet_site_coverage(site_monthly[site_monthly["month"].ge("2010-01")])
     coverage.to_csv(TABLE_DIR / "ingest" / "aeronet_site_coverage.csv", index=False)
     aeronet_site_seasonal_metrics(site_monthly).to_csv(TABLE_DIR / "ingest" / "aeronet_site_seasonal_metrics.csv", index=False)
+    aeronet_network_survey().to_csv(TABLE_DIR / "ingest" / "aeronet_network_survey.csv", index=False)
     regional_aeronet = aeronet_regional_monthly(site_monthly)
     regional_aeronet.to_csv(TABLE_DIR / "ingest" / "aeronet_regional_monthly_metrics.csv", index=False)
 

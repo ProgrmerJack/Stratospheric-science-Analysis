@@ -168,6 +168,25 @@ def main() -> None:
     print(pd.read_csv(TABLE_DIR / "impacts" / "openaq_pm25_regime_summary.csv").to_string(index=False))
 
 
+def write_sensor_locations() -> Path:
+    """Latest reported coordinates of each PM2.5 sensor, for the study location map."""
+    rows = []
+    with requests.Session() as session:
+        session.headers.update({"X-API-Key": openaq_key()})
+        for sensor in SENSORS:
+            result = get_json(session, f"https://api.openaq.org/v3/sensors/{sensor['sensor_id']}", {})["results"][0]
+            coordinates = result["latest"]["coordinates"]
+            rows.append({**sensor, "latitude": coordinates["latitude"], "longitude": coordinates["longitude"],
+                         "retrieved_utc": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds")})
+    path = DATA_DIR / "openaq_sensor_locations.csv"
+    pd.DataFrame(rows).to_csv(path, index=False)
+    return path
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--locations" in sys.argv:
+        print(write_sensor_locations())
+    else:
+        main()
 

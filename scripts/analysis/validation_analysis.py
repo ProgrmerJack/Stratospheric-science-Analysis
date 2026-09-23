@@ -8,6 +8,8 @@ from scipy.stats import pearsonr, t as t_dist
 import statsmodels.api as sm
 import xarray as xr
 
+from reproducibility import write_run_record
+
 BASE_DIR = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = BASE_DIR / "outputs"
 TABLE_DIR = OUTPUT_DIR / "tables"
@@ -150,10 +152,16 @@ def add_anomalies(df: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
 
 
 def ar1(series: pd.Series) -> float:
-    clean = pd.Series(series).dropna()
-    if len(clean) < 4:
+    """Lag-one correlation; missing months must remain missing, not collapse."""
+    clean = pd.Series(series)
+    if isinstance(clean.index, pd.PeriodIndex):
+        if clean.index.has_duplicates:
+            raise ValueError("Duplicate months in autocorrelation input")
+        clean = clean.reindex(pd.period_range(clean.index.min(), clean.index.max(), freq="M"))
+    pairs = pd.concat([clean, clean.shift(1)], axis=1).dropna()
+    if len(pairs) < 4 or (pairs.nunique() < 2).any():
         return np.nan
-    return clean.autocorr(lag=1)
+    return float(pairs.iloc[:, 0].corr(pairs.iloc[:, 1]))
 
 
 def fisher_ci(r: float, n: float) -> tuple[float, float]:
@@ -165,17 +173,39 @@ def fisher_ci(r: float, n: float) -> tuple[float, float]:
 
 
 def corr_stats(df: pd.DataFrame, x: str, y: str) -> dict | None:
-    sub = df[["month", x, y]].dropna().copy()
+    sub = df[["month", x, y]].replace([np.inf, -np.inf], np.nan).dropna().sort_values("month").copy()
+    if sub["month"].duplicated().any():
+        raise ValueError("Correlation requires one observation per month")
     if len(sub) < 4 or sub[x].nunique() < 2 or sub[y].nunique() < 2:
         return None
     r, p = pearsonr(sub[x], sub[y])
-    prod = ar1(sub[x]) * ar1(sub[y])
+    index = pd.PeriodIndex(sub["month"], freq="M")
+    prod = ar1(pd.Series(sub[x].to_numpy(), index=index)) * ar1(pd.Series(sub[y].to_numpy(), index=index))
     n_eff = len(sub) * (1 - prod) / (1 + prod) if np.isfinite(prod) and prod > -0.99 else len(sub)
     n_eff = float(np.clip(n_eff, 4, len(sub)))
     t_value = abs(r) * np.sqrt((n_eff - 2) / max(1e-12, 1 - r**2))
     p_ar1 = 2 * t_dist.sf(t_value, df=n_eff - 2)
     ci_low, ci_high = fisher_ci(r, n_eff)
-    return {"n": len(sub), "n_eff_ar1": n_eff, "r": r, "p": p, "p_ar1": p_ar1, "ci95_low": ci_low, "ci95_high": ci_high}
+    block_low, block_high = year_block_bootstrap_ci(sub, x, y)
+    return {"n": len(sub), "n_eff_ar1": n_eff, "r": r, "p": p, "p_ar1": p_ar1, "ci95_low": ci_low, "ci95_high": ci_high,
+            "ci95_low_yearblock": block_low, "ci95_high_yearblock": block_high}
+
+
+def year_block_bootstrap_ci(sub: pd.DataFrame, x: str, y: str, reps: int = 2000, seed: int = 20260922) -> tuple[float, float]:
+    """Percentile interval for r from resampling whole calendar years (keeps within-year dependence)."""
+    years = pd.PeriodIndex(sub["month"], freq="M").year.to_numpy()
+    levels = np.unique(years)
+    if len(levels) < 4:
+        return np.nan, np.nan
+    groups = [np.flatnonzero(years == year) for year in levels]
+    xv, yv = sub[x].to_numpy(float), sub[y].to_numpy(float)
+    rng = np.random.default_rng(seed)
+    draws = []
+    for _ in range(reps):
+        idx = np.concatenate([groups[i] for i in rng.integers(len(levels), size=len(levels))])
+        if np.ptp(xv[idx]) > 0 and np.ptp(yv[idx]) > 0:
+            draws.append(np.corrcoef(xv[idx], yv[idx])[0, 1])
+    return float(np.quantile(draws, 0.025)), float(np.quantile(draws, 0.975))
 
 
 def correlation_rows(df: pd.DataFrame) -> pd.DataFrame:
@@ -269,19 +299,22 @@ def deseasonalized_correlations(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def within_season_correlations(df: pd.DataFrame) -> pd.DataFrame:
-    timed = add_time_columns(df)
+    """Keep raw seasonal associations distinct from calendar-month anomalies."""
     rows = []
     pairs = [
         ("fine_aod", "theta_gradient_med", "Fine_Mode_AOD_500nm[tau_f]"),
         ("coarse_aod", "theta_gradient_med", "Coarse_Mode_AOD_500nm[tau_c]"),
         ("fine_fraction", "theta_gradient_med", "FineModeFraction_500nm[eta]"),
     ]
+    timed = add_anomalies(df, list(dict.fromkeys(c for _, x, y in pairs for c in (x, y))))
     for season, group in timed.groupby("season"):
         for metric, x, y in pairs:
-            stats = corr_stats(group, x, y)
-            if stats:
-                rows.append({"season": season, "metric": metric, "x": x, "y": y, **stats})
-    return pd.DataFrame(rows).sort_values(["metric", "season"])
+            for mode, suffix in [("raw", ""), ("calendar_month_anomaly", "_anom")]:
+                stats = corr_stats(group, x + suffix, y + suffix)
+                if stats:
+                    rows.append({"season": season, "mode": mode, "metric": metric,
+                                 "x": x + suffix, "y": y + suffix, **stats})
+    return pd.DataFrame(rows).sort_values(["metric", "season", "mode"])
 
 
 def residualize(values: pd.Series, controls: pd.DataFrame) -> pd.Series:
@@ -337,7 +370,8 @@ def lag_tests(df: pd.DataFrame) -> pd.DataFrame:
         for outcome in ["Fine_Mode_AOD_500nm[tau_f]_anom", "FineModeFraction_500nm[eta]_anom"]:
             for lag in range(-3, 4):
                 shifted = anom[["month", predictor]].copy()
-                shifted[outcome] = anom[outcome].shift(-lag)
+                lookup = pd.Series(anom[outcome].to_numpy(), index=pd.PeriodIndex(anom["month"], freq="M"))
+                shifted[outcome] = lookup.reindex(pd.PeriodIndex(anom["month"], freq="M") + lag).to_numpy()
                 stats = corr_stats(shifted, predictor, outcome)
                 if stats:
                     rows.append({"predictor": predictor, "outcome": outcome, "stability_leads_months": lag, **stats})
@@ -369,14 +403,52 @@ def sensitivity_correlations(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def spatial_coherence(merged: pd.DataFrame) -> pd.DataFrame:
+    columns = ["theta_gradient_med", "era5_theta_gradient_700_925_K", "era5_dushanbe_theta_gradient_700_925_K"]
+    frame = add_anomalies(merged, columns)
+    rows = []
+    for x, y in [(columns[0], columns[1]), (columns[0], columns[2]), (columns[1], columns[2])]:
+        for mode, suffix in [("raw", ""), ("calendar_month_anomaly", "_anom")]:
+            result = corr_stats(frame, x + suffix, y + suffix)
+            if result:
+                rows.append({"mode": mode, "x": x + suffix, "y": y + suffix, **result})
+    return pd.DataFrame(rows)
+
+
+def network_sensitivity(merged: pd.DataFrame) -> pd.DataFrame:
+    """Published six-station index versus every in-domain IGRA station with valid 700/925 hPa pairs."""
+    extended = pd.read_csv(TABLE_DIR / "ingest" / "igra_extended_monthly_metrics.csv")[["month", "theta_gradient_med", "stations"]]
+    frame = merged.merge(extended.rename(columns={"theta_gradient_med": "theta_gradient_extended", "stations": "stations_extended"}),
+                         on="month", how="left")
+    columns = ["theta_gradient_med", "theta_gradient_extended", "FineModeFraction_500nm[eta]", "era5_dushanbe_theta_gradient_700_925_K"]
+    frame = add_anomalies(frame, columns)
+    rows = []
+    for x, y in [("theta_gradient_med", "theta_gradient_extended"), ("theta_gradient_extended", "FineModeFraction_500nm[eta]"),
+                 ("theta_gradient_med", "FineModeFraction_500nm[eta]"), ("theta_gradient_extended", "era5_dushanbe_theta_gradient_700_925_K")]:
+        for mode, suffix in [("raw", ""), ("calendar_month_anomaly", "_anom")]:
+            result = corr_stats(frame, x + suffix, y + suffix)
+            if result:
+                rows.append({"scope": "all months", "mode": mode, "x": x + suffix, "y": y + suffix, **result})
+            son = frame[frame["month"].str[5:7].isin(["09", "10", "11"])]
+            result = corr_stats(son, x + suffix, y + suffix)
+            if result and "Fine" in y:
+                rows.append({"scope": "SON", "mode": mode, "x": x + suffix, "y": y + suffix, **result})
+    out = pd.DataFrame(rows)
+    out["median_stations_extended"] = float(frame.loc[frame["month"].between("2010-07", "2025-10"), "stations_extended"].median())
+    return out
+
+
 def write_outputs(merged: pd.DataFrame) -> None:
+    output_dir = TABLE_DIR / "validation"
     correlations = correlation_rows(merged).sort_values(["category", "comparison"])
-    correlations.to_csv(TABLE_DIR / "validation" / "reanalysis_validation_correlations.csv", index=False)
-    deseasonalized_correlations(merged).to_csv(TABLE_DIR / "validation" / "deseasonalized_correlations.csv", index=False)
-    within_season_correlations(merged).to_csv(TABLE_DIR / "validation" / "within_season_correlations.csv", index=False)
-    partial_regressions(merged).to_csv(TABLE_DIR / "validation" / "partial_regression_results.csv", index=False)
-    lag_tests(merged).to_csv(TABLE_DIR / "validation" / "lag_correlation_tests.csv", index=False)
-    sensitivity_correlations(merged).to_csv(TABLE_DIR / "validation" / "stability_layer_sensitivity.csv", index=False)
+    correlations.to_csv(output_dir / "reanalysis_validation_correlations.csv", index=False)
+    deseasonalized_correlations(merged).to_csv(output_dir / "deseasonalized_correlations.csv", index=False)
+    within_season_correlations(merged).to_csv(output_dir / "within_season_correlations.csv", index=False)
+    partial_regressions(merged).to_csv(output_dir / "partial_regression_results.csv", index=False)
+    lag_tests(merged).to_csv(output_dir / "lag_correlation_tests.csv", index=False)
+    sensitivity_correlations(merged).to_csv(output_dir / "stability_layer_sensitivity.csv", index=False)
+    spatial_coherence(merged).to_csv(output_dir / "stability_spatial_coherence.csv", index=False)
+    network_sensitivity(merged).to_csv(output_dir / "stability_network_sensitivity.csv", index=False)
 
 
 def self_check() -> None:
@@ -407,9 +479,11 @@ def main() -> None:
     merged.to_csv(TABLE_DIR / "validation" / "reanalysis_validation_monthly.csv", index=False)
     write_outputs(merged)
     self_check()
+    write_run_record(TABLE_DIR / "validation" / "validation_analysis.run.json",
+                     [TABLE_DIR / "ingest" / "near_space_monthly_combo.csv", Path(__file__)], seed=None,
+                     specification="Raw and calendar-month-anomaly correlations; AR(1) effective sample size from adjacent calendar months only.")
     print(pd.read_csv(TABLE_DIR / "validation" / "reanalysis_validation_correlations.csv").to_string(index=False))
 
 
 if __name__ == "__main__":
     main()
-

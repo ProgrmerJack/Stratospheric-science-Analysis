@@ -1,0 +1,23 @@
+{
+  "utc": "2026-09-22T11:46:55.644947+00:00",
+  "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]",
+  "command": "/home/xola/GitHub/Stratospheric-science-Analysis/scripts/analysis/../../.venv/bin/python pm_prediction_validation.py",
+  "cwd": "/home/xola/GitHub/Stratospheric-science-Analysis/scripts/analysis",
+  "seed": 20260922,
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.9.0",
+    "netCDF4": "1.7.4"
+  },
+  "inputs_sha256": {
+    "/home/xola/GitHub/Stratospheric-science-Analysis/outputs/tables/impacts/openaq_pm25_exposure_city_monthly.csv": "ed9ff0995f413c09040a14bd5c209bf5f8698193dcdbf0c6d33c7e8b3bc009ca",
+    "/home/xola/GitHub/Stratospheric-science-Analysis/outputs/tables/regimes/aerosol_regime_monthly.csv": "c7c73c51b4aa9c62c193fdcf184e67ddc56de296da028702eb02f2d35885ab20",
+    "/home/xola/GitHub/Stratospheric-science-Analysis/outputs/tables/validation/caliop_vertical_regime_monthly.csv": "b943858cfde01b6df0b5a39a71fd961c2396313efd44b1128626b1b3efc08e99",
+    "/home/xola/GitHub/Stratospheric-science-Analysis/outputs/tables/validation/latent_regime_monthly.csv": "21141379322cee022c851e28b3f2ca2e62d42f2d86292067027d219267da53d6",
+    "/home/xola/GitHub/Stratospheric-science-Analysis/scripts/analysis/pm_prediction_validation.py": "7b6baeec08132b209f721c4e644e3c5878289fe07f59c16b5975172a076234a1"
+  },
+  "specification": "Nested aerosol / aerosol+meteorology / aerosol+meteorology+vertical-regime ridge models on identical rows and folds; 5000 paired held-out-group bootstrap draws for the RMSE decomposition."
+}

@@ -17,6 +17,7 @@ Observational references are the July 2019 values from the joined monthly table.
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
@@ -32,17 +33,22 @@ LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = 35.0, 50.0, 55.0, 90.0
 DUSHANBE_LAT, DUSHANBE_LON = 38.56, 68.86
 DUST_VARS = [f"SpeciesConcVV_DSTbin{i}" for i in range(1, 8)]   # 7 mineral-dust size bins
 
-# July 2019 observational references (outputs/tables/validation/reanalysis_validation_monthly.csv,
-# month 2019-07, a CALIOP-classified "Coarse dust transport" regime month).
+# July 2019 observational references, read from the authoritative monthly tables (a CALIOP-classified
+# "Coarse dust transport" month) so the comparison and SI Fig. S2 cannot drift from them.
+_JOINED = pd.read_csv(BASE_DIR / "outputs" / "tables" / "validation" / "reanalysis_validation_monthly.csv").set_index("month").loc["2019-07"]
+_VERTICAL = pd.read_csv(BASE_DIR / "outputs" / "tables" / "validation" / "caliop_vertical_regime_monthly.csv").set_index("month").loc["2019-07"]
+# MERRA-2 3-D dust on the same above-sea-level reference as GEOS-Chem and CALIOP: terrain-resolved
+# mass centroid and 0-2 km AMSL fraction (download_merra2_3d_dust_profiles.py).
+_MERRA3D = pd.read_csv(BASE_DIR / "Data" / "merra2" / "vertical" / "merra2_3d_dust_profiles_monthly.csv").set_index("month").loc["2019-07"]
 REF = {
-    "merra2_dust_ext_aod": 0.15609,
-    "merra2_regional_dust_aod_caliop_typed": 0.12300,      # regional_dust_aod (CALIOP-typed)
-    "aeronet_regional_coarse_aod_500": 0.11318,
-    "caliop_dust_pd_center_km": 2.34691,                   # dust+polluted-dust centre altitude
-    "caliop_dust_pd_near_surface_frac_0_2km": 0.54883,
-    "merra2_3d_dust_center_km": 1.92033,
-    "merra2_3d_dust_near_surface_frac_0_2km": 0.62627,
-    "era5_regional_surface_pressure_hpa": 878.40,
+    "merra2_dust_ext_aod": float(_JOINED["regional_DUEXTTAU"]),
+    "merra2_regional_dust_aod_caliop_typed": float(_JOINED["regional_dust_aod"]),   # CALIOP-typed regional dust AOD
+    "aeronet_regional_coarse_aod_500": float(_JOINED["aeronet_regional_coarse_aod_500"]),
+    "caliop_dust_pd_center_km": float(_VERTICAL["dust_plus_polluted_dust_center_altitude_km"]),
+    "caliop_dust_pd_near_surface_frac_0_2km": float(_VERTICAL["dust_plus_polluted_dust_near_surface_fraction_0_2km"]),
+    "era5_regional_surface_pressure_hpa": float(_JOINED["era5_surface_pressure_Pa"]) / 100.0,
+    "merra2_3d_dust_center_km": float(_MERRA3D["dust_center_altitude_amsl_km"]),
+    "merra2_3d_dust_near_surface_frac_0_2km": float(_MERRA3D["dust_fraction_amsl_norm_0_2km"]),
 }
 
 
@@ -132,6 +138,20 @@ def main() -> None:
     dom_metrics = profile_metrics(dust_dom)
     dush_metrics = profile_metrics(dust_dush)
 
+    # The GEOS-Chem centroid comes from one domain-mean column placed on standard-atmosphere
+    # heights, whereas the MERRA-2 reference is a per-cell terrain-resolved centroid. For a
+    # like-for-like check, pass MERRA-2 (same 72-level hybrid grid) through the identical
+    # recipe: area-mean dust burden per model level at the GEOS-Chem level altitudes.
+    sys.path.insert(0, str(BASE_DIR / "scripts" / "download"))
+    from download_merra2_3d_dust_profiles import CELL_DIR, cell_area_weights
+    cells = np.load(CELL_DIR / "merra2_dust_layers_2019-07.npz")
+    area = cell_area_weights()[None]
+    burden_top_first = (area * cells["burden_kg_m2"].astype(float)).sum(axis=(1, 2)) / area.sum()
+    burden_sfc_first = burden_top_first[::-1]                # GEOS-Chem lev 1 is the surface
+    if not np.all(np.diff(p_mid) < 0):
+        raise ValueError("Expected GEOS-Chem levels ordered from the surface upward")
+    merra2_same_recipe_km = float((z_km * burden_sfc_first).sum() / burden_sfc_first.sum())
+
     # dust AOD
     rows = []
     if aer is not None and "AODDust" in aer:
@@ -163,9 +183,10 @@ def main() -> None:
         ("dust_AOD_domain_mean", aod_dom, REF["merra2_regional_dust_aod_caliop_typed"], "CALIOP-typed regional dust AOD"),
         ("dust_AOD_Dushanbe", aod_dush, np.nan, "GEOS-Chem Dushanbe dust AOD"),
         ("dust_center_altitude_km_domain", dom_metrics["center_km"], REF["caliop_dust_pd_center_km"], "CALIOP dust+polluted-dust centre altitude"),
-        ("dust_center_altitude_km_domain", dom_metrics["center_km"], REF["merra2_3d_dust_center_km"], "MERRA-2 3D dust centre altitude"),
+        ("dust_center_altitude_km_domain", dom_metrics["center_km"], REF["merra2_3d_dust_center_km"], "MERRA-2 3D dust mass centroid (AMSL)"),
+        ("dust_center_altitude_km_domain", dom_metrics["center_km"], merra2_same_recipe_km, "Same-recipe MERRA-2 3D dust centroid (domain-mean column, standard-atmosphere heights)"),
         ("dust_near_surface_frac_0_2km_domain", dom_metrics["frac_0_2km"], REF["caliop_dust_pd_near_surface_frac_0_2km"], "CALIOP dust+polluted-dust 0-2 km fraction"),
-        ("dust_near_surface_frac_0_2km_domain", dom_metrics["frac_0_2km"], REF["merra2_3d_dust_near_surface_frac_0_2km"], "MERRA-2 3D dust 0-2 km fraction"),
+        ("dust_near_surface_frac_0_2km_domain", dom_metrics["frac_0_2km"], REF["merra2_3d_dust_near_surface_frac_0_2km"], "MERRA-2 3D dust 0-2 km AMSL fraction"),
         ("dust_center_altitude_km_Dushanbe", dush_metrics["center_km"], np.nan, "GEOS-Chem Dushanbe dust centre altitude"),
         ("surface_PM25_Dushanbe_ugm3", pm25, np.nan, "GEOS-Chem Dushanbe surface PM2.5"),
         ("surface_PM10_Dushanbe_ugm3", pm10, np.nan, "GEOS-Chem Dushanbe surface PM10"),
@@ -187,6 +208,7 @@ def main() -> None:
     print(f"n daily files: SpeciesConc={len(list(GC_OUT.glob('GEOSChem.SpeciesConc.*.nc4')))}")
     print(f"dust AOD (domain mean)      : GEOS-Chem {aod_dom:.3f}  vs MERRA-2 {REF['merra2_dust_ext_aod']:.3f} / CALIOP-typed {REF['merra2_regional_dust_aod_caliop_typed']:.3f}")
     print(f"dust centre altitude (dom)  : GEOS-Chem {dom_metrics['center_km']:.2f} km vs CALIOP {REF['caliop_dust_pd_center_km']:.2f} / MERRA-2 3D {REF['merra2_3d_dust_center_km']:.2f} km")
+    print(f"same-recipe MERRA-2 centroid: {merra2_same_recipe_km:.2f} km (GEOS-Chem minus MERRA-2 {dom_metrics['center_km'] - merra2_same_recipe_km:+.2f} km)")
     print(f"dust 0-2 km fraction (dom)  : GEOS-Chem {dom_metrics['frac_0_2km']:.2f}   vs CALIOP {REF['caliop_dust_pd_near_surface_frac_0_2km']:.2f} / MERRA-2 3D {REF['merra2_3d_dust_near_surface_frac_0_2km']:.2f}")
     print(f"Dushanbe surface PM2.5/PM10 : {pm25:.1f} / {pm10:.1f} ug/m3")
 

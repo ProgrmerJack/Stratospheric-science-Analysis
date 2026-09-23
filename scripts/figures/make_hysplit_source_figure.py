@@ -4,7 +4,7 @@ Panels a-c: near-surface (<1500 m AGL) Lagrangian residence-time density over
 Central Asia for each aerosol event type, computed from the 2430-member GDAS1
 back-trajectory ensemble, with the dust-source regions and the Dushanbe receptor
 overlaid. Panel d: near-surface dust-source residence fraction stratified by
-release height, showing the monotonic regime gradient with 95% block-bootstrap CIs.
+release height with 95% intervals from resampling whole event months.
 """
 from __future__ import annotations
 
@@ -37,8 +37,8 @@ REGION_BOXES = [
     (75, 90, 35, 45, "Tarim/Taklamakan"),
 ]
 EVENT_TITLES = {
-    "elevated_dust_transport": "a  Coarse dust transport",
-    "mixed_dust_pollution": "b  Mixed stagnation-dust",
+    "elevated_dust_transport": "a  Elevated dust transport",
+    "mixed_dust_pollution": "b  Mixed dust-pollution",
     "near_surface_stagnation": "c  Near-surface stagnation",
 }
 EVENT_ORDER = ["elevated_dust_transport", "mixed_dust_pollution", "near_surface_stagnation"]
@@ -121,9 +121,9 @@ def main():
         axd.bar(x + (j - 1) * width, vals, width, yerr=[los, his], capsize=3,
                 color=colors.get(hgt, "#999999"), label=f"{hgt} m release", edgecolor="k", linewidth=0.4)
     axd.set_xticks(x)
-    axd.set_xticklabels(["Coarse dust\ntransport", "Mixed\nstagnation-dust", "Near-surface\nstagnation"], fontsize=9)
+    axd.set_xticklabels(["Elevated dust\ntransport", "Mixed\ndust-pollution", "Near-surface\nstagnation"], fontsize=9)
     axd.set_ylabel("near-surface dust-source\nresidence (%)", fontsize=9)
-    axd.set_title("d  Lagrangian dust-source residence gradient by event regime and release height", fontsize=10, loc="left")
+    axd.set_title("d  Near-surface dust-source residence by event class and release height", fontsize=10, loc="left")
     axd.legend(frameon=False, fontsize=8, ncol=3, loc="upper right")
     axd.grid(axis="y", alpha=0.25)
 

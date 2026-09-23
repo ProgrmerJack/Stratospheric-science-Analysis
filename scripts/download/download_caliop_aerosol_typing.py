@@ -16,7 +16,8 @@ RAW_DIR = CALIOP_DIR / "raw"
 RUNTIME_DIR = DATA_DIR / "runtime" / "hdf4"
 CALIOP_DIR.mkdir(parents=True, exist_ok=True)
 RAW_DIR.mkdir(parents=True, exist_ok=True)
-os.add_dll_directory(str(RUNTIME_DIR.resolve()))
+if os.name == "nt":
+    os.add_dll_directory(str(RUNTIME_DIR.resolve()))
 from pyhdf.SD import SD, SDC
 
 CMR_GRANULES = "https://cmr.earthdata.nasa.gov/search/granules.json"

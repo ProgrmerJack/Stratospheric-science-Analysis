@@ -24,6 +24,8 @@ CENTROIDS_OUT = VALIDATION_DIR / "latent_regime_centroids.csv"
 TRANSITION_OUT = VALIDATION_DIR / "latent_regime_transition_matrix.csv"
 CROSSTAB_OUT = VALIDATION_DIR / "latent_regime_hand_classifier_crosstab.csv"
 TRENDS_OUT = VALIDATION_DIR / "latent_regime_occupancy_trends.csv"
+LEVELS_COMPARISON_OUT = VALIDATION_DIR / "latent_regime_levels_comparison.csv"
+LEVELS_CROSSTAB_OUT = VALIDATION_DIR / "latent_regime_levels_crosstab.csv"
 FIGURE_OUT = CHART_DIR / "latent_regime_model.png"
 FIGURE_PDF_OUT = CHART_DIR / "latent_regime_model.pdf"
 
@@ -92,6 +94,56 @@ def fit_models(x: np.ndarray) -> tuple[pd.DataFrame, GaussianMixture]:
             best_model = model
     assert best_model is not None
     return pd.DataFrame(rows), best_model
+
+
+def cramers_v(a: pd.Series, b: pd.Series) -> float:
+    from scipy.stats import chi2_contingency
+    table = pd.crosstab(a, b).to_numpy()
+    chi2 = chi2_contingency(table, correction=False)[0]
+    return float(np.sqrt(chi2 / (table.sum() * (min(table.shape) - 1))))
+
+
+def bootstrap_stability(x: np.ndarray, reference: np.ndarray, components: int, reps: int = 100,
+                        seed: int = 20260922) -> tuple[float, float, float]:
+    """ARI between the reported full-data partition and partitions from models refit on bootstrap samples."""
+    rng = np.random.default_rng(seed)
+    scores = []
+    for _ in range(reps):
+        sample = x[rng.integers(len(x), size=len(x))]
+        model = GaussianMixture(components, covariance_type="full", reg_covar=1e-5, n_init=10,
+                                random_state=int(rng.integers(1 << 31))).fit(sample)
+        scores.append(adjusted_rand_score(reference, model.predict(x)))
+    return float(np.median(scores)), float(np.quantile(scores, 0.05)), float(np.quantile(scores, 0.95))
+
+
+def levels_comparison(df: pd.DataFrame, anomaly_features: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Would a GMM on the same variables in levels make a better primary classifier?
+
+    The rule-based classifier works on levels; the published GMM on calendar-month anomalies.
+    Both GMM variants are compared with the rules and with the calendar, and their bootstrap
+    stability is reported.
+    """
+    season = df["calendar_month"].map(lambda m: {12: "DJF", 1: "DJF", 2: "DJF", 3: "MAM", 4: "MAM", 5: "MAM",
+                                                 6: "JJA", 7: "JJA", 8: "JJA"}.get(m, "SON"))
+    rows, crosstab_levels = [], None
+    level_features = [f.removesuffix("_anom") for f in anomaly_features]
+    for name, features in [("levels", level_features), ("calendar_month_anomalies", anomaly_features)]:
+        transformer = Pipeline([("imputer", SimpleImputer(strategy="median")), ("scaler", StandardScaler())])
+        x = transformer.fit_transform(df[features])
+        selection, model = fit_models(x)
+        labels = pd.Series(model.predict(x), index=df.index)
+        median, low, high = bootstrap_stability(x, labels.to_numpy(), model.n_components)
+        rows.append({"input": name, "components_bic": int(model.n_components),
+                     "ari_vs_rule_regimes": adjusted_rand_score(df["regime"], labels),
+                     "cramers_v_vs_rule_regimes": cramers_v(df["regime"], labels),
+                     "ari_vs_season": adjusted_rand_score(season, labels),
+                     "cramers_v_vs_calendar_month": cramers_v(df["calendar_month"], labels),
+                     "cramers_v_rules_vs_calendar_month": cramers_v(df["calendar_month"], df["regime"]),
+                     "bootstrap_ari_median": median, "bootstrap_ari_p05": low, "bootstrap_ari_p95": high,
+                     "smallest_component_months": int(labels.value_counts().min())})
+        if name == "levels":
+            crosstab_levels = pd.crosstab(df["regime"], labels.rename("levels_gmm_component"))
+    return pd.DataFrame(rows), crosstab_levels.reset_index()
 
 
 def descriptive_label(row: pd.Series, used_features: list[str], component: int) -> str:
@@ -345,6 +397,10 @@ def main() -> None:
     transition.to_csv(TRANSITION_OUT, index=False)
     cross.to_csv(CROSSTAB_OUT, index=False)
     trends.to_csv(TRENDS_OUT, index=False)
+    comparison, levels_cross = levels_comparison(df, used_features)
+    comparison.to_csv(LEVELS_COMPARISON_OUT, index=False)
+    levels_cross.to_csv(LEVELS_CROSSTAB_OUT, index=False)
+    print(comparison.to_string(index=False))
     plot(selection, monthly, transition, cross)
     self_check(monthly, selection, transition)
 

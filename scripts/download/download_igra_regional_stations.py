@@ -22,6 +22,23 @@ STATIONS = [
     "CHM00051463",
     "IRM00040745",
 ]
+# Remaining IGRA2 stations inside 35-50 N, 55-90 E with records after 2010 (NOAA station list of
+# 2026-09-22); used only for the extended-network sensitivity of the stability index.
+EXTENDED_STATIONS = [
+    "AFM00040911",  # Mazar-i-Sharif
+    "AFM00040913",  # Kunduz
+    "CHM00051076",  # Altay
+    "CHM00051156",  # Hoboksar
+    "CHM00051243",  # Karamay
+    "CHM00051431",  # Yining
+    "CHM00051644",  # Kuqa
+    "CHM00051656",  # Korla
+    "CHM00051777",  # Ruoqiang
+    "CHM00051839",  # Minfeng
+    "KZM00036870",  # Almaty OGMS (ended 2011)
+    "PKM00041506",  # Chitral
+    "PKM00041515",  # Drosh
+]
 BASE_URL = "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-por"
 MAX_WORKERS = int(os.environ.get("IGRA_WORKERS", "2"))
 
@@ -54,7 +71,7 @@ def download_station(station: str) -> str:
 
 def main() -> None:
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = {executor.submit(download_station, station): station for station in STATIONS}
+        futures = {executor.submit(download_station, station): station for station in STATIONS + EXTENDED_STATIONS}
         for future in as_completed(futures):
             station = futures[future]
             try:
