@@ -4,38 +4,42 @@
 
 This repository builds a station-screened Central Asian aerosol--meteorology analysis from public archives. The current manuscript pairs NOAA IGRA radiosondes, NASA AERONET Dushanbe retrievals with an Issyk-Kul site sensitivity, ERA5 meteorology, MERRA-2 aerosol/deposition/3D dust-profile diagnostics, CALIOP lidar aerosol typing, OpenAQ PM2.5, GHSL population, World Bank mortality baselines, MODIS snow/albedo, CERES fluxes, bounded attribution screens and trajectory checks.
 
-Full-model entry points are also present for CAMS EAC4 3D dust, CALIOP Level 2 daily curtains, age/cause epidemiology, libRadtran/SNICAR radiative transfer and HYSPLIT/FLEXPART/CTM source attribution. CAMS, libRadtran, BioSNICAR and official SNICAR-ADv4 run locally. The NOAA HYSPLIT source-attribution ensemble is complete: HYSPLIT v5.4.2 is installed under `Data/runtime/hysplit/`, the 2430-member back-trajectory ensemble was run from the public 48.5 GB GDAS1 archive (not retained in the repository -- download separately, see the exclusion note above) and aggregated into a quantitative regime source-residence gradient (`scripts/trajectories/hysplit_ensemble_source_attribution.py`, `outputs/charts/hysplit_source_attribution.png`). The FLEXPART preprocessing chain is fully built locally (FFTW, a minimal `libemosR64`, and the `calc_etadot` binary) with validated backward-dispersion run directories; the remaining step for full dispersion is the flex_extract ERA5 model-level retrieval and conversion. The official IHME GBD 2023 age/cause mortality baseline is built (`Data/health/gbd/cause_specific_mortality_age.csv`). A GEOS-Chem Classic 14.7.1 fullchem 4x5 MERRA-2 simulation runs locally as an independent chemical-transport dust comparator.
+Full-model entry points are also present for CAMS EAC4 3D dust, CALIOP Level 2 daily curtains, age/cause epidemiology, libRadtran/SNICAR radiative transfer and HYSPLIT/FLEXPART/CTM source attribution. CAMS, libRadtran, BioSNICAR and official SNICAR-ADv4 run locally. The NOAA HYSPLIT source-attribution ensemble is complete: HYSPLIT v5.4.2 is installed under `Data/runtime/hysplit/`, the 2430-member back-trajectory ensemble was run from the public 48.5 GB GDAS1 archive (not retained in the repository -- download separately, see the exclusion note above) and aggregated into regime source-residence footprints (`scripts/trajectories/hysplit_ensemble_source_attribution.py`, `outputs/charts/hysplit_source_attribution.png`). The FLEXPART preprocessing chain is fully built locally (FFTW, a minimal `libemosR64`, and the `calc_etadot` binary) with validated backward-dispersion run directories; the remaining step for full dispersion is the flex_extract ERA5 model-level retrieval and conversion. The official IHME GBD 2023 age/cause mortality baseline is built (`Data/health/gbd/cause_specific_mortality_age.csv`). A GEOS-Chem Classic 14.7.1 fullchem 4x5 MERRA-2 simulation runs locally as an independent chemical-transport dust comparator.
 
 ## Repository map
 
 - `scripts/` - download, analysis and figure-generation scripts.
 - `Data/` - raw and cached source datasets, grouped by provider/product.
 - `outputs/` - regenerated `tables/`, publication `charts/` and HYSPLIT run artifacts.
-- `Research_paper/` - LaTeX manuscript, supplementary information, cover letter and compiled PDFs.
+- `manuscript_bundle/` - revised manuscript, Supplementary Information, response to reviewers, marked-up versions and figures (`Research_paper/` is an untracked local working copy).
 - `archive/` - superseded planning notes, assessments and drafts (not part of the current manuscript).
 
 ## Large files excluded from the Zenodo archive
 
-The Zenodo deposit (DOI [10.5281/zenodo.17792122](https://doi.org/10.5281/zenodo.17792122)) contains all processed research data (`Data/` except `Data/runtime/`), the `outputs/`, the `scripts/` and the manuscript PDFs. Two categories are **deliberately excluded because they are large, re-downloadable third-party resources rather than research data, and must be obtained separately to reproduce the model steps**:
+The Zenodo deposit (DOI [10.5281/zenodo.17792122](https://doi.org/10.5281/zenodo.17792122)) contains all processed research data (`Data/` except `Data/runtime/`), the `outputs/` and the `scripts/`. Two categories are **deliberately excluded because they are large, re-downloadable third-party resources rather than research data, and must be obtained separately to reproduce the model steps**:
 
 - **`Data/runtime/`** - reproducible software environments (libRadtran, SNICAR/BioSNICAR, HYSPLIT binaries, Node modules, compiled toolchains). Rebuild these locally following the install steps in the repository; they are not needed to inspect the data or outputs.
 - **NOAA GDAS1 meteorology (~48.5 GB)** - the public 1-degree GDAS1 archive that drives the HYSPLIT back-trajectory ensemble. Download it from NOAA ARL (READY/ARL FTP) into `Data/hysplit/met/gdas1/`; the small manifest/status files that describe the required 81 weekly files are retained in the repository and the Zenodo archive.
 
 ## Core result
 
-The corrected analysis excludes the earlier non-regional Sterling, Virginia radiosonde file and uses nine downloaded regional IGRA files, with six stations passing the strict 700--925 hPa stability requirement. The raw monthly record shows a strong seasonal aerosol-regime contrast: regional stability correlates with Dushanbe AERONET fine-mode fraction (`r = 0.810`, `n = 121`) and with a strict two-site Dushanbe/Issyk-Kul fine-fraction sensitivity (`r = 0.789`, `n = 94`). Robustness tests show this is mainly seasonal: the deseasonalized Dushanbe fine-fraction anomaly relation is weak and not significant (`r = -0.146`, AR(1)-adjusted `p = 0.133`), and the two-site anomaly relation is essentially zero (`r = -0.033`, AR(1)-adjusted `p = 0.753`).
+The stability index uses the six of nine pre-selected IGRA candidates that report both the 925 and 700 hPa levels; an exhaustive index from all 14 valid in-domain stations is a sensitivity, and rerunning every stability-dependent statistical analysis with it reclassifies none of the 184 months (`outputs/tables/validation/extended_network_full_rerun.csv`). Raw regional stability correlates with the Dushanbe AERONET fine-mode fraction (`r = 0.810`, `n = 121`), but no robust, statistically significant month-to-month relationship is detected after calendar-month deseasonalization (`r = -0.146`, AR(1)-adjusted `p = 0.143`; year-block 95% CI -0.336 to 0.045). The raw SON association (`r = 0.796`) is the September-to-November progression and vanishes after removing calendar-month means (`r = -0.003`).
 
-Validation and spatial-coherence checks are included. ERA5 provides a gridded counterpart to the IGRA stability metric (`r = 0.976`, `n = 184`), ERA5 Dushanbe-grid stability tracks the regional ERA5 series (`r = 0.873`), and ERA5 boundary-layer height anticorrelates with stability (`r = -0.942`). MERRA-2 dust extinction agrees with CALIOP V5.00 regional dust AOD (`r = 0.788`, `n = 154`). CALIOP dust-plus-polluted-dust occurrence is higher in coarse dust-transport months than mixed stagnation-dust months (mean center altitude 2.26 versus 1.80 km); monthly-anomaly vertical placement is only weakly constrained by AOD or meteorology, and the apparently predictable above-boundary-layer fraction is a circular specification (it collapses once boundary-layer height is dropped from the predictors) and is not interpreted. MERRA-2 reproduces the seasonal climatological dust-layer shape but shows no month-specific skill beyond a leave-one-year-out climatology (0.915 vs 0.962). A same-AOD profile diagnostic shifts shortwave absorption placement 0.13-0.34 km lower than MERRA-2 across regimes. A Gaussian-mixture anomaly model selects three latent regimes by BIC. A leakage-free PM prediction layer shows that adding meteorology, CALIOP vertical metrics and regime variables improves out-of-city absolute-PM2.5 RMSE by 6.8% relative to aerosol columns alone, while severity-screen AUC gains are not robust to city holdout. A HYSPLIT 2430-member ensemble and GEOS-Chem tagged-tracer runs give similar transport-connectivity partitions, and a native-emission-weighted run makes the Aral-Caspian and Karakum-Kyzylkum sectors dominant (together >99% of tagged arrival; the internal split is resolution-dependent). The change analysis shows a secondary observational decrease in screened IGRA stability (`-0.78 K decade^-1`, station fixed-effects panel), reported as an un-homogenised observational decline rather than a homogenised climate trend; ERA5 boundary-layer height and MERRA-2 dust-extinction trends have consistent HAC signs but weaker AR(1) support, and regime-frequency shifts remain classifier-sensitive.
+CALIOP dust occurrence and terrain-resolved MERRA-2 dust mass both lie higher in coarse dust-transport than in fine-mode stagnation months (CALIOP vertical-centroid altitude 2.26 versus 1.69 km; MERRA-2 3.25 versus 2.43 km above sea level), but calendar month alone explains 72-92% of the monthly centroid variance and the regime label adds at most a small in-sample increment and no demonstrated out-of-sample information. Above-boundary-layer fractions depend on the boundary-layer reference and are circular, and are not interpreted. Out-of-city PM2.5 prediction improves by 6.8% over aerosol columns alone, of which 6.1 points come from meteorology; vertical and regime predictors add no demonstrated skill. HYSPLIT and GEOS-Chem passive tracers connect Dushanbe mainly to the two north-western arid basins (97.3% of GEOS-Chem uniform-flux connectivity, 99.9% of native-emission-weighted arrival over the four source boxes), but single-basin shares depend on emission weighting and grid assignment. The radiosonde stability decline (`-0.78 K decade^-1`) has no ERA5 counterpart at the same station-months and is reported only descriptively.
 
 ## Data inventory
 
-- `Data/igra/metadata/igra2-station-list.txt` - official IGRA v2.2 station metadata.
+- `Data/igra/metadata/igra2-station-list_2026-09-22.txt` - current IGRA v2.2 station list used for the inventory and extended network (`igra2-station-list.txt` is the archived list, used only for elevations the current list omits).
+- `Data/igra/derived/*-drvd.txt` - IGRA2 sounding-derived parameters for the index candidates (parcel-method mixed-layer height).
 - `Data/igra/stations/*-data.txt` - downloaded regional IGRA period-of-record station files.
 - `Data/aeronet/AOD/...Dushanbe.lev20`, `...Issyk-Kul.lev20`, `...Kashi.lev20` - locally extracted AERONET Level 2.0 monthly aerosol optical depth.
 - `Data/aeronet/SDA/...Dushanbe.ONEILL_lev20`, `...Issyk-Kul.ONEILL_lev20`, `...Kashi.ONEILL_lev20` - AERONET fine/coarse spectral deconvolution; Kashi is catalogued but has only one valid 2010+ SDA month.
 - `Data/era5/` - ERA5 monthly pressure/single-level products and November 2019 event winds.
 - `Data/merra2/aerosol/merra2_aerosol_monthly_2010_2025.csv` - 190 monthly MERRA-2 aerosol records from 2010-01 to 2025-10.
-- `Data/merra2/vertical/` - Earth Engine MERRA-2 `M2I3NVAER` 72-layer dust-profile reductions from `DU001`--`DU005`, `DELP` and `AIRDENS`; the CALIOP-overlap extraction contains 162 monthly regional and Dushanbe profiles from 2010-01 through 2023-06.
+- `Data/merra2/vertical/` - terrain-resolved MERRA-2 `M2I3NVAER` dust metrics for 2010-01 to 2023-06: per-cell monthly layer burden and thickness (`native_cells/*.npz`) and regional metrics above sea level and above ground (`merra2_3d_dust_profiles_monthly.csv`).
+- `Data/merra2/constants/` - MERRA-2 surface geopotential (model terrain).
+- `Data/openaq/openaq_sensor_locations.csv` - OpenAQ sensor coordinates for the location map.
+- `Data/naturalearth/` - Natural Earth 1:50m country borders and lakes for the location map.
 - `Data/merra2/deposition/` - MERRA-2 ADG deposition diagnostics extracted to monthly domain means.
 - `Data/modis/` - MODIS snow/albedo monthly domain means from 2000-03 to 2025-10.
 - `Data/ceres/` - CERES EBAF source NetCDF and extracted monthly domain means.
@@ -56,49 +60,65 @@ The full reproducible package is archived on Zenodo (concept DOI [10.5281/zenodo
 1. **Download and unpack the archive.** From the Zenodo record, download `Data_*.zip`, `outputs.zip` and `scripts.zip` and extract them **into a single directory**; they reconstruct the `Data/`, `outputs/` and `scripts/` tree used here. `outputs/` holds the expected results for comparison — delete or ignore it to regenerate from scratch. (Equivalently, clone the GitHub repository.)
 2. **Install Python and dependencies.** Python 3.10+ with `pip install -r requirements.txt`. The CALIOP Level 2 HDF4 extractor needs `pyhdf` (built against the HDF4 C library) and is run with Python 3.12 here.
 3. **External inputs (only if re-downloading or running the heavy model steps).** The `Data/` archive already contains every downloaded source product, so the `download_*` scripts are **not** required to reproduce the manuscript. Two large inputs are deliberately excluded from the archive and are only needed to re-run the trajectory and radiative-transfer steps: the ~48.5 GB NOAA GDAS1 meteorology (download from NOAA ARL/READY into `Data/hysplit/met/gdas1/`) and the software environments under `Data/runtime/` (libRadtran, SNICAR/BioSNICAR, HYSPLIT; rebuild locally). Re-downloading ERA5/CAMS or MERRA-2 3-D/MODIS additionally needs free CDS (`~/.cdsapirc`) and Google Earth Engine accounts.
-4. **Run the analysis.** Execute the commands below from the repository root; each reads from `Data/` and writes regenerated tables and figures to `outputs/tables/` and `outputs/charts/`. This same ordered command list is in `scripts/README.md` and the Supplementary Information, and `scripts/README.md` documents each script's inputs and outputs.
+4. **Run the analysis.** Execute the commands below from the repository root; each reads from `Data/` and writes regenerated tables and figures to `outputs/tables/` and `outputs/charts/`. This is the ordered command list of the Supplementary Information; `scripts/README.md` documents each script's inputs and outputs.
 
-```powershell
-py -3 -X utf8 scripts/analysis/process_near_space.py
-py -3 -X utf8 scripts/analysis/atmospheric_analysis.py
-py -3 -X utf8 scripts/analysis/validation_analysis.py
-py -3 -X utf8 scripts/analysis/aerosol_regime_analysis.py
-py -3 -X utf8 scripts/analysis/regime_change_analysis.py
-py -3 -X utf8 scripts/analysis/vertical_regime_diagnostics.py
-py -3 -X utf8 scripts/analysis/latent_regime_model.py
-py -3 -X utf8 scripts/analysis/pm_prediction_validation.py
-py -3 -X utf8 scripts/impacts/vertical_profile_radiative_sensitivity.py
-py -3 -X utf8 scripts/analysis/event_ensemble_diagnostics.py
-py -3 -X utf8 scripts/download/download_openaq_pm.py
-py -3 -X utf8 scripts/impacts/openaq_exposure_screening.py
-py -3 -X utf8 scripts/impacts/population_health_screening.py
-py -3 -X utf8 scripts/impacts/epidemiological_attribution.py
-py -3 -X utf8 scripts/impacts/deposition_regime_analysis.py
-py -3 -X utf8 scripts/impacts/modis_snow_albedo_analysis.py
-py -3 -X utf8 scripts/impacts/pixel_snow_darkening_screening.py
-py -3 -X utf8 scripts/impacts/ceres_regime_analysis.py
-py -3 -X utf8 scripts/impacts/radiative_closure_screening.py
-py -3 -X utf8 scripts/impacts/snow_impurity_radiative_transfer.py
-py -3 -X utf8 scripts/trajectories/trajectory_validation.py
-py -3 -X utf8 scripts/trajectories/hysplit_ready_validation.py
-py -3 -X utf8 scripts/trajectories/select_source_attribution_targets.py
-py -3 -X utf8 scripts/trajectories/era5_target_month_footprints.py
-py -3 -X utf8 scripts/trajectories/era5_ensemble_source_attribution.py
-py -3 -X utf8 scripts/trajectories/era5_full_period_residence_climatology.py
-py -3 -X utf8 scripts/download/download_cams_eac4_dust_profiles.py
-py -3 -X utf8 scripts/analysis/cams_vertical_bias_analysis.py
-py -3.12 -X utf8 scripts/download/download_caliop_l2_daily_curtains.py
-py -3 -X utf8 scripts/analysis/caliop_l2_daily_curtain_analysis.py
-py -3 -X utf8 scripts/download/download_who_mortality_epidemiology_inputs.py
-py -3 -X utf8 scripts/download/prepare_ihme_gbd_epidemiology_inputs.py
-py -3 -X utf8 scripts/impacts/full_epidemiological_attribution.py
-py -3 -X utf8 scripts/impacts/full_snow_radiative_transfer.py
-py -3 -X utf8 scripts/download/download_hysplit_gdas1_met.py
-py -3 -X utf8 scripts/trajectories/build_flexpart_run_dir.py
-py -3 -X utf8 scripts/trajectories/full_source_attribution_pipeline.py
-py -3 -X utf8 scripts/trajectories/hysplit_ensemble_source_attribution.py
-py -3 -X utf8 scripts/figures/make_validation_figures.py
-py -3 -X utf8 scripts/figures/make_hysplit_source_figure.py
+```bash
+python scripts/download/download_igra_regional_stations.py
+python scripts/analysis/process_near_space.py
+python scripts/analysis/atmospheric_analysis.py
+python scripts/analysis/validation_analysis.py
+python scripts/analysis/aerosol_regime_analysis.py
+python scripts/analysis/regime_change_analysis.py
+python scripts/download/download_merra2_3d_dust_profiles.py          # needs NASA Earthdata or Google Earth Engine credentials
+python scripts/analysis/vertical_regime_diagnostics.py
+python scripts/analysis/latent_regime_model.py
+python scripts/analysis/pm_prediction_validation.py
+python scripts/impacts/vertical_profile_radiative_sensitivity.py
+python scripts/analysis/event_ensemble_diagnostics.py
+python scripts/download/download_openaq_pm.py
+python scripts/download/download_openaq_pm.py --locations
+python scripts/impacts/openaq_exposure_screening.py
+python scripts/impacts/population_health_screening.py
+python scripts/impacts/epidemiological_attribution.py
+python scripts/download/download_merra2_deposition.py
+python scripts/impacts/deposition_regime_analysis.py
+python scripts/impacts/modis_snow_albedo_analysis.py
+python scripts/impacts/pixel_snow_darkening_screening.py
+python scripts/impacts/ceres_regime_analysis.py
+python scripts/impacts/radiative_closure_screening.py
+python scripts/impacts/snow_impurity_radiative_transfer.py
+python scripts/trajectories/trajectory_validation.py
+python scripts/trajectories/hysplit_ready_validation.py
+python scripts/trajectories/select_source_attribution_targets.py
+python scripts/trajectories/era5_target_month_footprints.py
+python scripts/trajectories/era5_ensemble_source_attribution.py
+python scripts/trajectories/era5_full_period_residence_climatology.py
+python scripts/download/download_cams_eac4_dust_profiles.py
+python scripts/analysis/cams_vertical_bias_analysis.py
+python scripts/download/download_caliop_l2_daily_curtains.py         # needs NASA Earthdata or Google Earth Engine credentials
+python scripts/analysis/caliop_l2_daily_curtain_analysis.py
+python scripts/download/download_who_mortality_epidemiology_inputs.py
+python scripts/impacts/full_epidemiological_attribution.py
+python scripts/impacts/full_snow_radiative_transfer.py
+python scripts/trajectories/hysplit_ensemble_source_attribution.py
+python scripts/impacts/geoschem_dust_comparison.py
+python scripts/impacts/make_geoschem_tagged_dust_emissions.py
+python scripts/impacts/geoschem_tagged_dust_attribution.py
+python scripts/impacts/make_geoschem_native_dust_emissions.py
+python scripts/impacts/geoschem_native_dust_attribution.py
+python scripts/impacts/geoschem_tagged_closure.py
+python scripts/analysis/radiosonde_trend_homogeneity.py
+python scripts/analysis/caliop_merra2_overlap_null_benchmark.py
+python scripts/analysis/event_withheld_outcome_significance.py
+python scripts/analysis/event_no_caliop_sensitivity.py
+python scripts/trajectories/full_source_attribution_pipeline.py
+python scripts/analysis/extended_network_full_rerun.py
+python scripts/figures/make_validation_figures.py
+python scripts/figures/make_location_map.py
+python scripts/figures/make_hysplit_source_figure.py
+python scripts/figures/make_geoschem_dust_figure.py
+python scripts/figures/make_geoschem_tagged_source_figure.py
+python -m pytest tests
 ```
 
 The CALIOP HDF4 extractor uses Python 3.12 on this workstation because `pyhdf` is installed there:
@@ -121,11 +141,11 @@ py -3 -X utf8 scripts/download/download_merra2_3d_dust_profiles.py
 py -3 -X utf8 scripts/analysis/vertical_regime_diagnostics.py
 ```
 
-The manuscript is in `Research_paper/paper.tex` and compiles with:
+The manuscript is in `manuscript_bundle/paper.tex` and compiles with:
 
 ```powershell
-cd Research_paper
-latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
+cd manuscript_bundle
+pdflatex paper.tex && pdflatex paper.tex
 ```
 
 ## Main outputs
@@ -164,10 +184,10 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 The source-attribution and impact models now run locally rather than as blocked status entries.
 
-- **HYSPLIT source attribution (complete).** NOAA HYSPLIT v5.4.2 (`Data/runtime/hysplit/HYSPLIT/exec/`) is installed. `full_source_attribution_pipeline.py` runs the 2430-member back-trajectory ensemble from the public 48.5 GB GDAS1 archive (download separately into `Data/hysplit/met/gdas1/`; not retained in the repository) (30 event months x 3 release heights x 9 receptor offsets x 3 back-durations), and `hysplit_ensemble_source_attribution.py` aggregates it into per-regime near-surface source-residence footprints with block-bootstrap confidence intervals. The near-surface (500 m release) dust-source residence rises monotonically from near-surface stagnation (15.6%) through mixed dust-pollution (21.9%) to coarse dust-transport (33.8%) months, dominated by the Karakum-Kyzylkum basin.
+- **HYSPLIT source attribution (complete).** NOAA HYSPLIT v5.4.2 (`Data/runtime/hysplit/HYSPLIT/exec/`) is installed. `full_source_attribution_pipeline.py` runs the 2430-member back-trajectory ensemble from the public 48.5 GB GDAS1 archive (download separately into `Data/hysplit/met/gdas1/`; not retained in the repository) (30 event months x 3 release heights x 9 receptor offsets x 3 back-durations), and `hysplit_ensemble_source_attribution.py` aggregates it into per-regime near-surface source-residence footprints with block-bootstrap confidence intervals. For the near-surface (500 m) release, the dust-source residence contrast between elevated dust-transport (33.8%) and near-surface stagnation (15.6%) months is robust; the mixed class (21.9%) overlaps both, so no monotonic gradient is claimed. The Karakum-Kyzylkum basin dominates in every class.
 - **FLEXPART chain (built; dispersion pending retrieval).** The full preprocessing chain is compiled locally: FFTW 3.3.10, a minimal `libemosR64` built from the pure-Fortran spectral/FFT routines flex_extract requires (`set99`, `fft99`, `jsppole`, `qpassm`, `rpassm`; emoslib 4.5.9 does not build against modern eccodes), and the `calc_etadot` binary. `build_flexpart_run_dir.py` builds validated backward-dispersion run directories for the three anchor event months, and the compiled FLEXPART v11 binary parses their COMMAND/RELEASES/OUTGRID/SPECIES/AVAILABLE and stops only at the meteorology stage. The remaining step for full turbulence-resolved dispersion is the flex_extract ERA5 model-level retrieval and conversion (CDS access verified locally).
-- **GEOS-Chem CTM comparator (complete).** GEOS-Chem Classic 14.7.1 is compiled against a stable HDF5 1.14 / netCDF 4.9 toolchain (every HEMCO input content-verified after byte-size checks missed a few silently corrupted downloads), and a fullchem 4x5 MERRA-2 simulation ran locally for July 2019. `geoschem_dust_comparison.py` shows this independent model places the dust mass centre at 2.43 km - within 0.08 km of CALIOP (2.35 km) and 0.51 km above MERRA-2 3D (1.92 km) - with a lower 0-2 km near-surface fraction (0.45) than MERRA-2 (0.63), corroborating the CALIOP-vs-MERRA-2 vertical-placement result with independent model physics (`outputs/charts/geoschem_dust_comparison.png`). It underestimates the dust column in this snapshot (dust AOD 0.095 vs MERRA-2 0.156), so it is used as a shape/placement check, not a burden validation.
-- **Source-resolved (tagged-tracer) CTM attribution (complete).** Two GEOS-Chem tagged-tracer runs release four inert passive tracers, one from each of the same arid dust-source boxes used by the HYSPLIT analysis (Aral-Caspian, Karakum-Kyzylkum, Iran-Afghanistan, Tarim/Taklamakan), in transport-only mode. (1) A **uniform-flux** run (`make_geoschem_tagged_dust_emissions.py` + `geoschem_tagged_dust_attribution.py`) measures transport connectivity: 64.7% Karakum-Kyzylkum / 32.6% Aral-Caspian, matching the Lagrangian HYSPLIT residence partition (66.5% / 33.4%) within 2 percentage points - two independent transport formulations agree on the geometry. (2) A **native emission-tagged** run (`make_geoschem_native_dust_emissions.py` emits each tracer with GEOS-Chem's actual dust-emission flux field; `geoschem_native_dust_attribution.py`) gives the genuine emission-weighted attribution, which flips to 77.1% Aral-Caspian / 22.8% Karakum-Kyzylkum because the intense Aralkum emission cells are better connected than the region average. Robust conclusion: the two NW arid basins supply >99% of the dust; which leads depends on transport-geometry vs actual-emission weighting and is not tightly resolved at 4x5 (`outputs/charts/geoschem_tagged_source_attribution.png`).
+- **GEOS-Chem CTM comparator (complete).** GEOS-Chem Classic 14.7.1 is compiled against a stable HDF5 1.14 / netCDF 4.9 toolchain (every HEMCO input content-verified after byte-size checks missed a few silently corrupted downloads), and a fullchem 4x5 MERRA-2 simulation ran locally for July 2019. `geoschem_dust_comparison.py` compares its 1-2 July 2019 daily output with July monthly means on a common above-sea-level reference: GEOS-Chem places the dust mass centroid at 2.43 km, 0.51 km below the terrain-resolved MERRA-2 centroid (2.94 km; 0.54 km when MERRA-2 is passed through the same domain-column recipe). It underestimates the dust column (dust AOD 0.095 vs MERRA-2 0.156), so it is used as a shape check, not a burden validation.
+- **Source-resolved (tagged-tracer) CTM attribution (complete).** Two GEOS-Chem tagged-tracer runs release four inert passive tracers, one from each of the same arid dust-source boxes used by the HYSPLIT analysis (Aral-Caspian, Karakum-Kyzylkum, Iran-Afghanistan, Tarim/Taklamakan), in transport-only mode. (1) A **uniform-flux** run (`make_geoschem_tagged_dust_emissions.py` + `geoschem_tagged_dust_attribution.py`) measures transport connectivity: 64.7% Karakum-Kyzylkum / 32.6% Aral-Caspian, matching the Lagrangian HYSPLIT residence partition (66.5% / 33.4%) within 2 percentage points - two independent transport formulations agree on the geometry. (2) A **native emission-tagged** run (`make_geoschem_native_dust_emissions.py` emits each tracer with GEOS-Chem's actual dust-emission flux field; `geoschem_native_dust_attribution.py`) gives the genuine emission-weighted attribution, which flips to 77.1% Aral-Caspian / 22.8% Karakum-Kyzylkum because the intense Aralkum emission cells are better connected than the region average. Over the four source boxes the two NW arid basins supply 97.3% (uniform flux) and 99.9% (native emission) of the arrival; which leads depends on transport-geometry vs actual-emission weighting and on the 4x5 grid assignment, so single-basin shares are not a definitive source apportionment (`outputs/charts/geoschem_tagged_source_attribution.png`).
 - **Epidemiology.** The official IHME GBD 2023 age/cause/country mortality baseline (`Data/health/gbd/cause_specific_mortality_age.csv`) replaces the earlier bounded WHO/GEMM proxy.
 
 The remaining extension is the full turbulence-resolved FLEXPART dispersion: the flex_extract ERA5 model-level retrieval (public CDS access verified; `reanalysis-era5-complete` retrieval working) feeds the validated FLEXPART v11 run directories. The HYSPLIT ensemble and the two GEOS-Chem runs (dust-placement comparator and source-tagged tracer attribution) already provide the Lagrangian and Eulerian source-attribution science.
