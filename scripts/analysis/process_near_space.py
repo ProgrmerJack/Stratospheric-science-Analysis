@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Dict, List, Optional
+import os
 
 import math
 import numpy as np
@@ -15,6 +16,7 @@ CENTRAL_ASIA_BOUNDS = {"lat_min": 35.0, "lat_max": 50.0, "lon_min": 55.0, "lon_m
 # ALMATY AS to 43.3636 N and moves Urumqi to 43.7433 N, 87.7433 E, 1013 m. The archived
 # list above is kept only as the elevation fallback (see _fill_missing_elevations).
 CURRENT_STATION_LIST_FILE = DATA_DIR / "igra" / "metadata" / "igra2-station-list_2026-09-22.txt"
+DERIVED_DIR = DATA_DIR / "igra" / "derived"
 IGRA_STATION_IDS = [
     "KZM00036872",  # Almaty AS
     "KZM00038341",  # Taraz
@@ -123,8 +125,22 @@ def _fill_missing_elevations(stations: pd.DataFrame, fallback: pd.DataFrame) -> 
     return out
 
 
+def index_station_ids() -> list[str]:
+    """Stations entering the stability index.
+
+    Default: the nine-station candidate list. With IGRA_INDEX_NETWORK=extended, every station in
+    the current NOAA list inside the domain with records after 2010 (full-pipeline sensitivity run
+    by extended_network_full_rerun.py).
+    """
+    if os.environ.get("IGRA_INDEX_NETWORK", "primary") == "extended":
+        stations = read_igra_station_list(CURRENT_STATION_LIST_FILE)
+        inside = stations.apply(lambda row: _in_central_asia(row["lat"], row["lon"]), axis=1)
+        return stations.loc[inside & stations["last_year"].ge(2010), "station_id"].tolist()
+    return IGRA_STATION_IDS
+
+
 def _station_inventory(stations: pd.DataFrame) -> pd.DataFrame:
-    inventory = stations[stations["station_id"].isin(IGRA_STATION_IDS)].copy()
+    inventory = stations[stations["station_id"].isin(index_station_ids())].copy()
     inventory["data_file"] = inventory["station_id"].map(
         lambda station_id: f"Data/igra/stations/{station_id}-data.txt"
     )
@@ -285,6 +301,102 @@ def compute_station_monthly_metrics(df: pd.DataFrame) -> pd.DataFrame:
     return agg
 
 
+def read_mixed_layer_heights(path: Path, first: str = "2010-07", last: str = "2025-10") -> pd.DataFrame:
+    """Parcel-method mixed-layer height (m above the surface) per sounding from an IGRA2 derived file.
+
+    Columns follow igra2-derived-format.txt (header: YEAR 14-17, MONTH 19-20, HOUR 25-26, NUMLEV 32-36,
+    MIXHGT 68-73; data: PTEMP 41-47, surface level first; missing -99999). IGRA leaves MIXHGT
+    missing when no surface parcel rises; where potential temperature increases from the surface
+    to the next level (a surface-based stable layer) the mixed-layer depth is set to 0 m, otherwise
+    it stays missing.
+    """
+    rows = []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    i = 0
+    while i < len(lines):
+        header = lines[i]
+        numlev = int(header[31:36])
+        levels = lines[i + 1:i + 1 + numlev]
+        i += 1 + numlev
+        month = f"{int(header[13:17]):04d}-{int(header[18:20]):02d}"
+        hour = int(header[24:26])
+        if not (first <= month <= last) or hour not in (0, 12):
+            continue
+        mix = int(header[67:73])
+        if mix == -99999:
+            theta = [int(level[40:47]) for level in levels if int(level[40:47]) != -99999]
+            mix = 0 if len(theta) >= 2 and theta[1] > theta[0] else None
+        rows.append({"month": month, "hour": hour, "mixed_layer_agl_m": np.nan if mix is None else float(mix)})
+    return pd.DataFrame(rows, columns=["month", "hour", "mixed_layer_agl_m"])
+
+
+def radiosonde_mixed_layer_monthly(inventory: pd.DataFrame) -> pd.DataFrame:
+    """Regional monthly radiosonde boundary-layer top above sea level from the index stations.
+
+    Station-month medians at 00 and 12 UTC; the main value is their mean (both hours required),
+    the 12 UTC (local late afternoon) median is a sensitivity. Tops above sea level add the station
+    elevation, and the regional value is the median across stations, as for the stability index.
+    """
+    used = inventory[inventory["used_in_stability_analysis"]]
+    frames = []
+    for meta in used.to_dict("records"):
+        path = DERIVED_DIR / f"{meta['station_id']}-drvd.txt"
+        if not path.exists():
+            raise FileNotFoundError(f"Run download_igra_regional_stations.py; missing {path.name}")
+        by_hour = read_mixed_layer_heights(path).groupby(["month", "hour"])["mixed_layer_agl_m"].median().unstack("hour")
+        station = pd.DataFrame(index=by_hour.index)
+        station["mixed_layer_agl_m"] = by_hour.reindex(columns=[0, 12]).mean(axis=1, skipna=False)
+        station["mixed_layer_agl_m_12utc"] = by_hour.get(12)
+        elevation_km = float(meta["elevation_m"]) / 1000.0
+        station["bl_top_amsl_km"] = elevation_km + station["mixed_layer_agl_m"] / 1000.0
+        station["bl_top_amsl_km_12utc"] = elevation_km + station["mixed_layer_agl_m_12utc"] / 1000.0
+        frames.append(station.reset_index())
+    stations = pd.concat(frames, ignore_index=True)
+    return stations.groupby("month").agg(
+        radiosonde_mixed_layer_agl_m=("mixed_layer_agl_m", "median"),
+        radiosonde_mixed_layer_agl_m_12utc=("mixed_layer_agl_m_12utc", "median"),
+        radiosonde_bl_top_amsl_km=("bl_top_amsl_km", "median"),
+        radiosonde_bl_top_amsl_km_12utc=("bl_top_amsl_km_12utc", "median"),
+        radiosonde_bl_stations=("bl_top_amsl_km", "count"),
+    ).reset_index()
+
+
+def radiosonde_mixed_layer_screening(inventory: pd.DataFrame, era5_blh: pd.Series) -> pd.DataFrame:
+    """Screen IGRA2 parcel-method mixed-layer heights at the index stations as a boundary-layer reference.
+
+    Per station: share of 00/12 UTC soundings with a zero-depth (surface-based stable) mixed layer,
+    months with both 00 and 12 UTC medians, the July 12 UTC (late-afternoon local) median, and the
+    correlation of the 12 UTC calendar-month climatology with the domain-mean ERA5 BLH climatology.
+    era5_blh is indexed by calendar month (1-12).
+    """
+    rows = []
+    used = inventory[inventory["used_in_stability_analysis"]]
+    for meta in used.to_dict("records"):
+        path = DERIVED_DIR / f"{meta['station_id']}-drvd.txt"
+        if not path.exists():
+            raise FileNotFoundError(f"Run download_igra_regional_stations.py; missing {path.name}")
+        soundings = read_mixed_layer_heights(path)
+        by_hour = soundings.groupby(["month", "hour"])["mixed_layer_agl_m"].median().unstack("hour")
+        both = by_hour.reindex(columns=[0, 12]).notna().all(axis=1).sum()
+        noon = by_hour.get(12, pd.Series(dtype=float)).rename("value").reset_index()
+        noon["calendar_month"] = noon["month"].str[5:7].astype(int)
+        climatology = noon.groupby("calendar_month")["value"].median()
+        rows.append({
+            "station_id": meta["station_id"], "name": meta["name"], "soundings_00_12utc": int(len(soundings)),
+            "zero_depth_share": float((soundings["mixed_layer_agl_m"] == 0).mean()),
+            "missing_share": float(soundings["mixed_layer_agl_m"].isna().mean()),
+            # Of the soundings without an IGRA MIXHGT, the share with potential temperature rising from
+            # the surface (set to zero depth) rather than left missing.
+            "undefined_resolved_as_zero_share": float((soundings["mixed_layer_agl_m"] == 0).sum()
+                                                      / max(1, (soundings["mixed_layer_agl_m"] == 0).sum()
+                                                            + soundings["mixed_layer_agl_m"].isna().sum())),
+            "months_with_00_and_12utc": int(both),
+            "july_12utc_median_m": float(climatology.get(7, np.nan)),
+            "seasonal_r_12utc_vs_era5_domain_blh": float(climatology.corr(era5_blh.reindex(climatology.index))),
+        })
+    return pd.DataFrame(rows)
+
+
 def compute_regional_monthly_metrics(station_monthly: pd.DataFrame) -> pd.DataFrame:
     agg = (
         station_monthly.groupby("month")
@@ -305,7 +417,7 @@ def compute_regional_monthly_metrics(station_monthly: pd.DataFrame) -> pd.DataFr
 def extended_igra_network(first_year: int = 2010) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Every IGRA2 station inside the domain with records after first_year, same 700/925 hPa rule.
 
-    Sensitivity only: the published index uses the nine-station candidate list (IGRA_STATION_IDS).
+    Sensitivity only: the primary index uses the nine-station candidate list (IGRA_STATION_IDS).
     """
     stations = read_igra_station_list(CURRENT_STATION_LIST_FILE)
     inside = stations.apply(lambda row: _in_central_asia(row["lat"], row["lon"]), axis=1)
@@ -527,7 +639,7 @@ def main():
     inventory.to_csv(TABLE_DIR / "ingest" / "igra_station_inventory.csv", index=False)
     available = inventory[inventory["file_available"] & inventory["in_central_asia"]]
     if available.empty:
-        missing = ", ".join(IGRA_STATION_IDS)
+        missing = ", ".join(index_station_ids())
         raise FileNotFoundError(f"No regional IGRA files found. Download one or more station files: {missing}")
 
     station_frames = []
@@ -551,6 +663,26 @@ def main():
     inventory.to_csv(TABLE_DIR / "ingest" / "igra_station_inventory.csv", index=False)
 
     station_monthly.to_csv(TABLE_DIR / "ingest" / "igra_station_monthly_metrics.csv", index=False)
+    if os.environ.get("IGRA_INDEX_NETWORK", "primary") != "extended":
+        # Screening of radiosonde mixed-layer heights as a boundary-layer reference (index stations only).
+        era5 = pd.read_csv(TABLE_DIR / "validation" / "reanalysis_validation_monthly.csv", usecols=["month", "era5_blh_m"])
+        era5_blh = era5.groupby(era5["month"].str[5:7].astype(int))["era5_blh_m"].mean()
+        screening = radiosonde_mixed_layer_screening(inventory, era5_blh)
+        regional = radiosonde_mixed_layer_monthly(inventory)
+        regional.to_csv(TABLE_DIR / "ingest" / "igra_mixed_layer_monthly.csv", index=False)
+        # Regional series against ERA5: calendar-month climatology and calendar-month anomalies.
+        joined = regional.merge(era5, on="month")
+        joined = joined[(joined["month"] >= "2010-07") & (joined["month"] <= "2025-10")].copy()
+        joined["calendar_month"] = joined["month"].str[5:7].astype(int)
+        row = {"station_id": "regional", "name": "median of index stations",
+               "months_with_00_and_12utc": int(joined["radiosonde_mixed_layer_agl_m"].notna().sum())}
+        for column, tag in (("radiosonde_mixed_layer_agl_m", ""), ("radiosonde_mixed_layer_agl_m_12utc", "_12utc")):
+            climatology = joined.groupby("calendar_month")[[column, "era5_blh_m"]].mean()
+            anomalies = joined[[column, "era5_blh_m"]] - joined.groupby("calendar_month")[[column, "era5_blh_m"]].transform("mean")
+            row[f"regional_seasonal_r{tag}_vs_era5_domain_blh"] = float(climatology[column].corr(climatology["era5_blh_m"]))
+            row[f"regional_anomaly_r{tag}_vs_era5_domain_blh"] = float(anomalies[column].corr(anomalies["era5_blh_m"]))
+        pd.concat([screening, pd.DataFrame([row])], ignore_index=True).to_csv(
+            TABLE_DIR / "ingest" / "igra_mixed_layer_screening.csv", index=False)
     extended_inventory, extended_station_monthly, extended_monthly = extended_igra_network()
     extended_inventory.to_csv(TABLE_DIR / "ingest" / "igra_extended_station_inventory.csv", index=False)
     extended_station_monthly.to_csv(TABLE_DIR / "ingest" / "igra_extended_station_monthly_metrics.csv", index=False)

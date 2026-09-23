@@ -142,3 +142,50 @@ def test_station_list_parser_uses_corrected_almaty_coordinates():
     coords = station_coordinates().set_index("station")
     assert coords.loc["KZM00036872", "station_lat"] == pytest.approx(43.3636)
     assert coords.loc["KZM00038341", "station_lon"] == pytest.approx(71.3)
+
+
+def test_index_network_switch(monkeypatch):
+    from process_near_space import IGRA_STATION_IDS, index_station_ids
+    monkeypatch.delenv("IGRA_INDEX_NETWORK", raising=False)
+    assert index_station_ids() == IGRA_STATION_IDS
+    monkeypatch.setenv("IGRA_INDEX_NETWORK", "extended")
+    extended = index_station_ids()
+    assert len(extended) == 22
+    assert set(IGRA_STATION_IDS) <= set(extended)
+    assert {"CHM00051431", "CHM00051076"} <= set(extended)  # Yining and Altay
+
+
+def _derived_header(year, month, hour, mixhgt, numlev):
+    line = [" "] * 157
+    def put(start, end, text):
+        text = str(text).rjust(end - start + 1)
+        line[start - 1:end] = list(text)
+    line[0] = "#"
+    put(2, 12, "KZM00000000"); put(14, 17, year); put(19, 20, f"{month:02d}"); put(22, 23, "15")
+    put(25, 26, f"{hour:02d}"); put(32, 36, numlev); put(68, 73, mixhgt)
+    return "".join(line)
+
+
+def _derived_level(ptemp):
+    line = [" "] * 151
+    text = str(ptemp).rjust(7)
+    line[40:47] = list(text)
+    return "".join(line)
+
+
+def test_mixed_layer_parser_rules(tmp_path):
+    from process_near_space import read_mixed_layer_heights
+    lines = [
+        _derived_header(2015, 7, 12, 850, 2), _derived_level(3000), _derived_level(2995),       # reported value
+        _derived_header(2015, 1, 0, -99999, 2), _derived_level(2700), _derived_level(2720),     # stable surface layer -> 0
+        _derived_header(2015, 1, 12, -99999, 2), _derived_level(2700), _derived_level(2690),    # no stable layer -> missing
+        _derived_header(2009, 7, 12, 900, 1), _derived_level(3000),                              # outside window
+        _derived_header(2015, 7, 6, 900, 1), _derived_level(3000),                               # non-synoptic hour
+    ]
+    path = tmp_path / "X-drvd.txt"
+    path.write_text("\n".join(lines) + "\n")
+    out = read_mixed_layer_heights(path)
+    assert len(out) == 3
+    assert out.iloc[0].mixed_layer_agl_m == 850
+    assert out.iloc[1].mixed_layer_agl_m == 0
+    assert np.isnan(out.iloc[2].mixed_layer_agl_m)

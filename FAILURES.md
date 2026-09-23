@@ -38,3 +38,7 @@ Rule: pass both models through the same recipe (same grid levels, heights and av
 Tried: write the reviewer response from memory of the edits.
 Failed: it claimed words were removed that remained, gave rounded numbers that differed from the tables, and dropped qualifiers.
 Rule: check every letter sentence that describes a change or a number against the compiled text and the output CSVs.
+## 2026-09-23 — Verdict on a station product from the first files downloaded
+Tried: judge IGRA2 parcel mixed-layer heights as unusable from the first three stations (Almaty AS, Kyzylorda, Taraz).
+Failed: those were the three weakest; the six-station regional series passes (184 months, seasonal r=0.97 with ERA5).
+Rule: evaluate the pre-specified quantity (here the regional series) on the complete input before any verdict.

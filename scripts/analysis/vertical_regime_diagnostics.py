@@ -13,6 +13,8 @@ REGIME_PATH = TABLE_DIR / "regimes" / "aerosol_regime_monthly.csv"
 VALIDATION_DIR = TABLE_DIR / "validation"
 CHART_DIR = BASE_DIR / "outputs" / "charts"
 MERRA3D_PATH = BASE_DIR / "Data" / "merra2" / "vertical" / "merra2_3d_dust_profiles_monthly.csv"
+# Radiosonde parcel-method mixed-layer tops (process_near_space.radiosonde_mixed_layer_monthly).
+RADIOSONDE_BL_PATH = TABLE_DIR / "ingest" / "igra_mixed_layer_monthly.csv"
 
 MONTHLY_OUT = VALIDATION_DIR / "caliop_vertical_regime_monthly.csv"
 SUMMARY_OUT = VALIDATION_DIR / "caliop_vertical_regime_summary.csv"
@@ -219,6 +221,11 @@ def add_blh_reference_variants(monthly: pd.DataFrame) -> pd.DataFrame:
         "dust_plus_polluted_dust_above_regional_blh_amsl_fraction":
             out.get("merra2_3d_domain_mean_terrain_km", np.nan) + out["era5_blh_m"] / 1000.0,
     }
+    # Radiosonde reference: station elevation plus parcel-method mixed-layer height, median over
+    # the index stations (00/12 UTC mean, and 12 UTC alone as a sensitivity).
+    if "radiosonde_bl_top_amsl_km" in out:
+        variants["dust_plus_polluted_dust_above_radiosonde_bl_amsl_fraction"] = out["radiosonde_bl_top_amsl_km"]
+        variants["dust_plus_polluted_dust_above_radiosonde_bl_12utc_amsl_fraction"] = out["radiosonde_bl_top_amsl_km_12utc"]
     for name, threshold in variants.items():
         values = []
         for idx, row in out.iterrows():
@@ -323,6 +330,19 @@ def bias_summary(monthly: pd.DataFrame) -> pd.DataFrame:
                     "ci95_high": high,
                 }
             )
+    # Radiosonde-referenced fractions use their own generator so the intervals above stay bit-identical.
+    radiosonde_rng = np.random.default_rng(20260923)
+    for regime, group in sample.groupby("regime", dropna=False):
+        for metric in ["dust_plus_polluted_dust_above_radiosonde_bl_amsl_fraction",
+                       "dust_plus_polluted_dust_above_radiosonde_bl_12utc_amsl_fraction"]:
+            if metric not in group:
+                continue
+            values = group[metric].dropna().astype(float)
+            low, high = bootstrap_ci(values, radiosonde_rng)
+            rows.append({"regime": regime, "metric": metric, "n": int(values.size),
+                         "mean": float(values.mean()) if values.size else np.nan,
+                         "median": float(values.median()) if values.size else np.nan,
+                         "ci95_low": low, "ci95_high": high})
     order = {name: idx for idx, name in enumerate(REGIME_ORDER)}
     return (
         pd.DataFrame(rows)
@@ -374,6 +394,8 @@ OUTCOMES = {
     "dust_plus_polluted_dust_above_blh_fraction": ("CALIOP above Dushanbe BLH (published)", "blh_anom"),
     "dust_plus_polluted_dust_above_dushanbe_blh_amsl_fraction": ("CALIOP above Dushanbe BLH + site elevation", "blh_anom"),
     "dust_plus_polluted_dust_above_regional_blh_amsl_fraction": ("CALIOP above domain-mean BLH + mean terrain", "regional_blh_anom"),
+    "dust_plus_polluted_dust_above_radiosonde_bl_amsl_fraction": ("CALIOP above radiosonde mixed layer (00/12 UTC)", "radiosonde_blh_anom"),
+    "dust_plus_polluted_dust_above_radiosonde_bl_12utc_amsl_fraction": ("CALIOP above radiosonde mixed layer (12 UTC)", "radiosonde_blh_12utc_anom"),
     "merra2_3d_dust_center_altitude_amsl_km": ("MERRA-2 mass centroid (AMSL)", None),
     "merra2_3d_dust_center_altitude_agl_km": ("MERRA-2 mass centroid (AGL)", None),
     "merra2_3d_dust_fraction_agl_0_2km": ("MERRA-2 0-2 km AGL mass fraction", None),
@@ -396,11 +418,14 @@ def stability_tests(monthly: pd.DataFrame) -> pd.DataFrame:
         "regional_blh_anom": "era5_blh_m",
         "regional_wind10_anom": "era5_wind10_ms",
         "regional_precip_anom": "era5_total_precipitation_m",
+        "radiosonde_blh_anom": "radiosonde_mixed_layer_agl_m",
+        "radiosonde_blh_12utc_anom": "radiosonde_mixed_layer_agl_m_12utc",
         "dust_aod_anom": "regional_dust_aod",
         "polluted_dust_aod_anom": "regional_polluted_dust_aod",
     }
     for out_col, source_col in sources.items():
-        df[out_col] = month_anomaly(df, source_col)
+        if source_col in df:
+            df[out_col] = month_anomaly(df, source_col)
     met = {"dushanbe": ["blh_anom", "wind10_anom", "precip_anom"],
            "regional": ["regional_blh_anom", "regional_wind10_anom", "regional_precip_anom"]}
     rows = []
@@ -414,7 +439,11 @@ def stability_tests(monthly: pd.DataFrame) -> pd.DataFrame:
         # so every outcome is evaluated on identical rows.
         df.loc[~caliop_months, y_col] = np.nan
         aod = ["dust_aod_anom", "polluted_dust_aod_anom"]
-        for scope, (blh, wind, precip) in met.items():
+        scopes = dict(met)
+        if "radiosonde" in metric:
+            # Circularity test on the radiosonde reference: its own mixed-layer height as the BLH predictor.
+            scopes["radiosonde"] = [OUTCOMES[metric][1], "regional_wind10_anom", "regional_precip_anom"]
+        for scope, (blh, wind, precip) in scopes.items():
             specs = [("aerosol_aod_only", aod),
                      ("meteorology_only", ["theta_gradient_anom", blh, wind, precip]),
                      ("meteorology_no_blh", ["theta_gradient_anom", wind, precip]),
@@ -696,7 +725,10 @@ def main() -> None:
     VALIDATION_DIR.mkdir(parents=True, exist_ok=True)
     CHART_DIR.mkdir(parents=True, exist_ok=True)
     regimes = pd.read_csv(REGIME_PATH)
-    monthly = add_process_variables(add_blh_reference_variants(add_merra2_vertical_comparison(add_vertical_metrics(regimes))))
+    merged = add_merra2_vertical_comparison(add_vertical_metrics(regimes))
+    if RADIOSONDE_BL_PATH.exists():
+        merged = merged.merge(pd.read_csv(RADIOSONDE_BL_PATH), on="month", how="left")
+    monthly = add_process_variables(add_blh_reference_variants(merged))
     monthly.to_csv(MONTHLY_OUT, index=False)
     summary = summarize(monthly)
     summary.to_csv(SUMMARY_OUT, index=False)

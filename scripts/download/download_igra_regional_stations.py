@@ -11,6 +11,10 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "Data"
 STATION_DIR = DATA_DIR / "igra" / "stations"
 STATION_DIR.mkdir(parents=True, exist_ok=True)
+# Sounding-derived parameters (parcel-method mixed-layer height, used for the radiosonde
+# boundary-layer reference); igra2-derived-format.txt, NOAA NCEI.
+DERIVED_DIR = DATA_DIR / "igra" / "derived"
+DERIVED_DIR.mkdir(parents=True, exist_ok=True)
 STATIONS = [
     "KZM00036872",
     "KZM00038341",
@@ -40,38 +44,68 @@ EXTENDED_STATIONS = [
     "PKM00041515",  # Drosh
 ]
 BASE_URL = "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-por"
+DERIVED_URL = "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por"
 MAX_WORKERS = int(os.environ.get("IGRA_WORKERS", "2"))
+SEGMENT_WORKERS = int(os.environ.get("IGRA_SEGMENT_WORKERS", "24"))
 
 
-def download_station(station: str) -> str:
-    txt = STATION_DIR / f"{station}-data.txt"
-    if txt.exists() and txt.stat().st_size > 1_000_000:
-        return f"exists {station}"
-    zip_path = STATION_DIR / f"{station}-data.txt.zip"
-    url = f"{BASE_URL}/{station}-data.txt.zip"
-    tmp = zip_path.with_suffix(zip_path.suffix + ".part")
-    for attempt in range(1, 5):
-        try:
-            with requests.get(url, stream=True, timeout=(60, 900)) as response:
+def fetch_segmented(url: str, target: Path, segment_bytes: int = 2 * 1024 * 1024) -> None:
+    """Download url to target as parallel byte-range requests.
+
+    NCEI serves each connection at roughly 30 KB/s regardless of client bandwidth, and the limit
+    is per connection, so the file is split into ranges fetched concurrently and reassembled.
+    The assembled size is checked against Content-Length before the file is accepted.
+    """
+    head = requests.head(url, timeout=60, allow_redirects=True)
+    head.raise_for_status()
+    size = int(head.headers["Content-Length"])
+    ranges = [(start, min(start + segment_bytes, size) - 1) for start in range(0, size, segment_bytes)]
+
+    def fetch(bounds: tuple[int, int]) -> tuple[int, bytes]:
+        start, end = bounds
+        for attempt in range(1, 6):
+            try:
+                response = requests.get(url, headers={"Range": f"bytes={start}-{end}"}, timeout=(60, 600))
                 response.raise_for_status()
-                with tmp.open("wb") as handle:
-                    for chunk in response.iter_content(4 * 1024 * 1024):
-                        if chunk:
-                            handle.write(chunk)
-            tmp.replace(zip_path)
-            break
-        except Exception:
-            tmp.unlink(missing_ok=True)
-            if attempt == 4:
-                raise
+                if response.status_code != 206 or len(response.content) != end - start + 1:
+                    raise OSError(f"bad range response for {start}-{end}")
+                return start, response.content
+            except Exception:
+                if attempt == 5:
+                    raise
+        raise AssertionError("unreachable")
+
+    with target.open("wb") as handle:
+        handle.truncate(size)
+        with ThreadPoolExecutor(max_workers=SEGMENT_WORKERS) as pool:
+            for start, content in pool.map(fetch, ranges):
+                handle.seek(start)
+                handle.write(content)
+    if target.stat().st_size != size:
+        target.unlink(missing_ok=True)
+        raise OSError(f"size mismatch for {url}")
+
+
+def download_station(station: str, kind: str = "data") -> str:
+    """kind="data" for soundings (data-por), "drvd" for derived parameters (derived-por)."""
+    target_dir, base_url = (STATION_DIR, BASE_URL) if kind == "data" else (DERIVED_DIR, DERIVED_URL)
+    txt = target_dir / f"{station}-{kind}.txt"
+    if txt.exists() and txt.stat().st_size > 100_000:
+        return f"exists {station} {kind}"
+    zip_path = target_dir / f"{station}-{kind}.txt.zip"
+    url = f"{base_url}/{station}-{kind}.txt.zip"
+    tmp = zip_path.with_suffix(zip_path.suffix + ".part")
+    fetch_segmented(url, tmp)
+    tmp.replace(zip_path)
     with zipfile.ZipFile(zip_path) as archive:
-        archive.extractall(STATION_DIR)
-    return f"ready {station} {txt.stat().st_size}"
+        archive.extractall(target_dir)
+    return f"ready {station} {kind} {txt.stat().st_size}"
 
 
 def main() -> None:
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = {executor.submit(download_station, station): station for station in STATIONS + EXTENDED_STATIONS}
+        jobs = [(station, "data") for station in STATIONS + EXTENDED_STATIONS] + [(station, "drvd") for station in STATIONS]
+        futures = {executor.submit(download_station, station, kind): f"{station} {kind}" for station, kind in jobs}
         for future in as_completed(futures):
             station = futures[future]
             try:
