@@ -1,5 +1,5 @@
 {
-  "utc": "2026-09-23T11:43:36.373343+00:00",
+  "utc": "2026-09-23T16:23:28.093733+00:00",
   "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]",
   "command": "/home/xola/GitHub/Stratospheric-science-Analysis/.venv/bin/python scripts/analysis/radiosonde_trend_homogeneity.py",
   "cwd": "/home/xola/GitHub/Stratospheric-science-Analysis",
@@ -13,10 +13,10 @@
     "netCDF4": "1.7.4"
   },
   "inputs_sha256": {
-    "/home/xola/GitHub/Stratospheric-science-Analysis/outputs/tables/ingest/igra_station_monthly_metrics.csv": "49bf6e35b3d1fa971d2c97248a820e8adc715c6710b4df9a08300cfddabca848",
+    "/home/xola/GitHub/Stratospheric-science-Analysis/outputs/tables/ingest/igra_station_monthly_metrics.csv": "c30b4b13af5859b6ad4816b50af00a2e65c956df5c55f0df5d6875a10d7972c1",
     "/home/xola/GitHub/Stratospheric-science-Analysis/Data/igra/metadata/igra2-station-list_2026-09-22.txt": "072ca6c2cec4544aa046cedb8eb9bd3315224a3da093326d254a075ba3033e67",
     "/home/xola/GitHub/Stratospheric-science-Analysis/Data/era5/era5_central_asia_monthly_pressure_2010_2025.nc": "bafde75487f1e99888b7e867b1a335433dd158b8338679a4018776169db270fe",
-    "/home/xola/GitHub/Stratospheric-science-Analysis/scripts/analysis/radiosonde_trend_homogeneity.py": "d986b6a7974714ffc727a501805bdae0188d56a2866a1f8cc979c124fdc65f4f"
+    "/home/xola/GitHub/Stratospheric-science-Analysis/scripts/analysis/radiosonde_trend_homogeneity.py": "196becce11d0040e992147e9c24a888a5842615ce76df016afd95772216e8ddd"
   },
   "specification": "2010-07..2025-10; station and calendar-month fixed effects; calendar-month score-sum HAC(12); station-cluster sensitivity; exact null-imposed Rademacher wild bootstrap (64 sign vectors) with identically studentized statistics. Composition sensitivity, not homogenization."
 }

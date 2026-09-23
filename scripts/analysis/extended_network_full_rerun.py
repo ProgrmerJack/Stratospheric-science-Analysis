@@ -112,15 +112,18 @@ def main() -> None:
         run_chain(root)
         primary, extended = quantities(BASE), quantities(root)
         rows = [{"quantity": k, "primary_index": primary[k], "extended_index": extended[k]} for k in primary]
-        reclassified = (table(BASE, "regimes/aerosol_regime_monthly.csv").set_index("month").regime
-                        != table(root, "regimes/aerosol_regime_monthly.csv").set_index("month").regime).sum()
-        rows.append({"quantity": "months reclassified", "primary_index": 0.0, "extended_index": float(reclassified)})
+        reg_p = table(BASE, "regimes/aerosol_regime_monthly.csv").set_index("month").regime
+        reg_x = table(root, "regimes/aerosol_regime_monthly.csv").set_index("month").regime
+        moved = reg_p.index[reg_p != reg_x.reindex(reg_p.index)]
+        rows.append({"quantity": "months reclassified", "primary_index": 0.0, "extended_index": float(len(moved)),
+                     "detail": "; ".join(f"{m}: {reg_p[m]} -> {reg_x.get(m)}" for m in moved)})
         ev_p, ev_x = event_months(BASE), event_months(root)
         key = "event_type"
         for event in sorted(ev_p[key].unique()):
-            changed = len(set(ev_p[ev_p[key] == event].month) ^ set(ev_x[ev_x[key] == event].month)) // 2
+            before, after = set(ev_p[ev_p[key] == event].month), set(ev_x[ev_x[key] == event].month)
             rows.append({"quantity": f"event months replaced ({event})", "primary_index": 0.0,
-                         "extended_index": float(changed)})
+                         "extended_index": float(len(before ^ after) // 2),
+                         "detail": f"removed {sorted(before - after)}; added {sorted(after - before)}" if before != after else ""})
     out = pd.DataFrame(rows)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(OUT, index=False)

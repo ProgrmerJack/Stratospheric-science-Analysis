@@ -41,9 +41,13 @@ def station_coordinates() -> pd.DataFrame:
 Y0, Y1 = "2010-07-01", "2025-10-31"
 
 
-def wild_cluster_bootstrap_p(df, formula, term, B=2000, seed=0):
+def wild_cluster_bootstrap_p(df, formula, term, B=2000, seed=0, max_exact_clusters=14):
     """Rademacher wild-cluster (by station) bootstrap p-value for H0: coef(term)=0.
-    Appropriate when the number of clusters (stations) is small."""
+
+    Appropriate when the number of clusters (stations) is small. Up to max_exact_clusters
+    stations every sign vector is enumerated (2^14 = 16,384 refits); beyond that B random
+    draws are used. Returns (p, number of sign vectors evaluated).
+    """
     rng = np.random.default_rng(seed)
     full = smf.ols(formula, data=df).fit(cov_type="cluster", cov_kwds={"groups": df["station"].values})
     t_obs = abs(full.params[term] / full.bse[term])
@@ -57,7 +61,7 @@ def wild_cluster_bootstrap_p(df, formula, term, B=2000, seed=0):
     count = 0
     # With six stations there are only 64 distinct sign vectors. Enumerate them
     # instead of reporting Monte Carlo precision finer than the resampling support.
-    exact = len(uniq) <= 10
+    exact = len(uniq) <= max_exact_clusters
     vectors = list(product((-1., 1.), repeat=len(uniq))) if exact else rng.choice([-1., 1.], size=(B, len(uniq)))
     for vector in vectors:
         signs = dict(zip(uniq, vector))
@@ -69,7 +73,7 @@ def wild_cluster_bootstrap_p(df, formula, term, B=2000, seed=0):
         t_star = abs(fit.params[term] / fit.bse[term])
         if t_star >= t_obs - 1e-10:
             count += 1
-    return float(count / len(vectors) if exact else (count + 1) / (B + 1))
+    return float(count / len(vectors) if exact else (count + 1) / (B + 1)), len(vectors)
 
 
 def calendar_panel_fit(formula, data):
@@ -188,7 +192,7 @@ def main() -> None:
                                       cov_kwds={"groups": w["station"].values})
     ci = m.conf_int().loc["t_decade"]; cicl = mcl.conf_int().loc["t_decade"]
     b_hat = float(m.params["t_decade"])
-    p_wild = wild_cluster_bootstrap_p(w, design, "t_decade")
+    p_wild, n_vectors = wild_cluster_bootstrap_p(w, design, "t_decade")
     rows.append({"model": "station_fixed_effects_panel", "n": int(m.nobs),
                  "n_stations": w.station.nunique(), "slope_K_per_decade": round(b_hat, 3),
                  "ci95_low": round(float(ci[0]), 3), "ci95_high": round(float(ci[1]), 3),
@@ -197,7 +201,7 @@ def main() -> None:
                  "ci95_high_stationcluster": round(float(cicl[1]), 3),
                  "p_wildcluster_station": p_wild,
                  "primary_covariance": "calendar-month score-sum HAC(12)",
-                 "wild_sign_vectors": 2 ** w.station.nunique(),
+                 "wild_sign_vectors": n_vectors,
                  "homogenized": False})
 
     # (2) common-station panel: stations covering >=95% of the 184 study months
@@ -224,7 +228,7 @@ def main() -> None:
                      "slope_K_per_decade": round(float(fit.params["t_decade"]), 3),
                      "ci95_low": round(float(cif[0]), 3), "ci95_high": round(float(cif[1]), 3),
                      "p_hac12": float(fit.pvalues["t_decade"]),
-                     "p_wildcluster_station": wild_cluster_bootstrap_p(frame, design, "t_decade"),
+                     "p_wildcluster_station": wild_cluster_bootstrap_p(frame, design, "t_decade")[0],
                      "primary_covariance": "calendar-month score-sum HAC(12)",
                      "homogenized": label.startswith("igra_era5")})
 

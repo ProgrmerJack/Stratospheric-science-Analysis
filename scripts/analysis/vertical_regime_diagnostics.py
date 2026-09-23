@@ -370,6 +370,7 @@ def fit_hac(df: pd.DataFrame, y_col: str, predictors: list[str], label: str) -> 
             "theta_gradient_anom_p_hac12": np.nan,
             "blh_anom_coef": np.nan,
             "blh_anom_p_hac12": np.nan,
+            "joint_wald_p_hac12": np.nan,
         }
     x = sm.add_constant(sub[predictors].astype(float), has_constant="add")
     y = sub[y_col].astype(float)
@@ -384,6 +385,8 @@ def fit_hac(df: pd.DataFrame, y_col: str, predictors: list[str], label: str) -> 
         "theta_gradient_anom_p_hac12": float(fit.pvalues.get("theta_gradient_anom", np.nan)),
         "blh_anom_coef": float(fit.params.get("blh_anom", np.nan)),
         "blh_anom_p_hac12": float(fit.pvalues.get("blh_anom", np.nan)),
+        # Joint HAC(12) Wald test that all predictor coefficients are zero.
+        "joint_wald_p_hac12": float(fit.wald_test(np.eye(len(fit.params))[1:], scalar=True).pvalue),
     }
 
 

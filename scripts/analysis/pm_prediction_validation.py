@@ -320,6 +320,39 @@ def paired_rmse_decomposition(predictions: pd.DataFrame, reps: int = 5000, seed:
     return pd.DataFrame(rows)
 
 
+def total_improvement_bootstrap(predictions: pd.DataFrame, reps: int = 10000, seed: int = 20260923) -> pd.DataFrame:
+    """Full-model RMSE improvement over aerosol columns, with two paired bootstraps of fixed predictions.
+
+    Observation bootstrap resamples city-months; city-block bootstrap resamples the four cities
+    (only 35 distinct resamples, so descriptive). A separate RNG keeps the decomposition draws unchanged.
+    """
+    rng = np.random.default_rng(seed)
+    rows = []
+    keys = ["city", "month", "year", "fold"]
+    for cv, group in predictions.query("task == 'regression'").groupby("cv"):
+        wide = group.pivot(index=keys, columns="model", values="prediction")
+        y = group.groupby(keys)["target_local"].first().reindex(wide.index).to_numpy()
+        e0 = (wide["aerosol_column"].to_numpy() - y) ** 2
+        e1 = (wide["aerosol_meteorology_vertical_regime"].to_numpy() - y) ** 2
+        rmse0, rmse1 = np.sqrt(e0.mean()), np.sqrt(e1.mean())
+        idx = rng.integers(len(y), size=(reps, len(y)))
+        b0, b1 = np.sqrt(e0[idx].mean(axis=1)), np.sqrt(e1[idx].mean(axis=1))
+        obs = 100 * (b0 - b1) / b0
+        cities = wide.index.get_level_values("city")
+        levels = sorted(set(cities))
+        sums = np.array([[e0[cities == c].sum(), e1[cities == c].sum()] for c in levels])
+        counts = np.array([(cities == c).sum() for c in levels])
+        draws = rng.integers(len(levels), size=(reps, len(levels)))
+        c = np.sqrt(sums[draws].sum(axis=1) / counts[draws].sum(axis=1)[:, None])
+        block = 100 * (c[:, 0] - c[:, 1]) / c[:, 0]
+        rows.append({"cv": cv, "target": group["target_name"].iloc[0], "n": len(y),
+                     "rmse_aerosol": rmse0, "rmse_full": rmse1, "pct_improvement": 100 * (rmse0 - rmse1) / rmse0,
+                     "obs_ci95_low": np.quantile(obs, .025), "obs_ci95_high": np.quantile(obs, .975),
+                     "cityblock_ci95_low": np.quantile(block, .025), "cityblock_ci95_high": np.quantile(block, .975),
+                     "P_gt0_obs": (obs > 0).mean(), "P_gt0_cb": (block > 0).mean()})
+    return pd.DataFrame(rows)
+
+
 def fit_coefficients(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for model_name, spec in MODEL_SPECS.items():
@@ -466,6 +499,7 @@ def main() -> None:
     calibration_df.to_csv(CALIBRATION_OUT, index=False)
     predictions.to_csv(PREDICTIONS_OUT, index=False)
     paired_rmse_decomposition(predictions).to_csv(SCORES_OUT.parent / "pm_prediction_rmse_decomposition.csv", index=False)
+    total_improvement_bootstrap(predictions).to_csv(SCORES_OUT.parent / "pm_prediction_improvement_bootstrap_ci.csv", index=False)
     plot(scores, predictions, calibration_df)
     self_check(scores, predictions)
     print(scores.to_string(index=False))

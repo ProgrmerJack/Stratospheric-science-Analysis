@@ -16,6 +16,8 @@ CENTRAL_ASIA_BOUNDS = {"lat_min": 35.0, "lat_max": 50.0, "lon_min": 55.0, "lon_m
 # ALMATY AS to 43.3636 N and moves Urumqi to 43.7433 N, 87.7433 E, 1013 m. The archived
 # list above is kept only as the elevation fallback (see _fill_missing_elevations).
 CURRENT_STATION_LIST_FILE = DATA_DIR / "igra" / "metadata" / "igra2-station-list_2026-09-22.txt"
+# Standard pressure levels read from each sounding (Pa -> hPa key).
+STANDARD_LEVELS_PA = {92500: 925, 85000: 850, 70000: 700, 50000: 500, 30000: 300, 10000: 100}
 DERIVED_DIR = DATA_DIR / "igra" / "derived"
 IGRA_STATION_IDS = [
     "KZM00036872",  # Almaty AS
@@ -218,8 +220,14 @@ def parse_igra_soundings(path: Path, station_meta: dict) -> pd.DataFrame:
 
                 if pressure is None or lvl_type_major is None:
                     continue
+                # Only exact standard pressure levels; nearby significant levels (e.g. 925.2
+                # or 699.7 hPa) are neither accepted in place of nor allowed to replace them.
+                pressure_key = STANDARD_LEVELS_PA.get(pressure)
+                if pressure_key is None:
+                    continue
+                if pressure_key in level_store and not math.isnan(level_store[pressure_key]["temp_c"]):
+                    continue
                 pressure_hpa = pressure / 100.0
-                pressure_key = int(round(pressure_hpa))
 
                 level_store[pressure_key] = {
                     "pressure_hpa": pressure_hpa,

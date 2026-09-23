@@ -189,3 +189,39 @@ def test_mixed_layer_parser_rules(tmp_path):
     assert out.iloc[0].mixed_layer_agl_m == 850
     assert out.iloc[1].mixed_layer_agl_m == 0
     assert np.isnan(out.iloc[2].mixed_layer_agl_m)
+
+
+def _igra_header(day, numlev):
+    line = [" "] * 71
+    def put(start, end, text):
+        text = str(text).rjust(end - start + 1)
+        line[start - 1:end] = list(text)
+    line[0] = "#"
+    put(2, 12, "KZM00035394"); put(14, 17, 2015); put(19, 20, "01"); put(22, 23, f"{day:02d}")
+    put(25, 26, "00"); put(33, 36, numlev); put(56, 62, 498000); put(64, 71, 731500)
+    return "".join(line)
+
+
+def _igra_level(pressure_pa, temp_c):
+    line = [" "] * 51
+    line[0:2] = list("10")
+    line[9:15] = list(str(pressure_pa).rjust(6))
+    line[16:21] = list("  100")
+    line[22:27] = list(str(int(round(temp_c * 10))).rjust(5))
+    line[28:33] = list("  500")
+    return "".join(line)
+
+
+def test_parser_uses_exact_standard_levels_only(tmp_path):
+    from process_near_space import parse_igra_soundings, _potential_temperature
+    lines = [
+        _igra_header(1, 2), _igra_level(92520, 0.0), _igra_level(70000, -5.0),                            # no exact 925 hPa
+        _igra_header(2, 3), _igra_level(92500, 0.0), _igra_level(70000, -5.0), _igra_level(69970, -20.0),  # 699.7 after 700
+    ]
+    path = tmp_path / "KZM00035394-data.txt"
+    path.write_text("\n".join(lines) + "\n")
+    meta = {"station_id": "KZM00035394", "name": "KARAGANDA", "lat": 49.8, "lon": 73.15}
+    out = parse_igra_soundings(path, meta)
+    assert len(out) == 1
+    expected = _potential_temperature(-5.0, 700.0) - _potential_temperature(0.0, 925.0)
+    assert out.iloc[0]["theta_gradient_700_925_K"] == pytest.approx(expected)

@@ -42,3 +42,7 @@ Rule: check every letter sentence that describes a change or a number against th
 Tried: judge IGRA2 parcel mixed-layer heights as unusable from the first three stations (Almaty AS, Kyzylorda, Taraz).
 Failed: those were the three weakest; the six-station regional series passes (184 months, seasonal r=0.97 with ERA5).
 Rule: evaluate the pre-specified quantity (here the regional series) on the complete input before any verdict.
+## 2026-09-23 — Radiosonde levels matched by rounded pressure
+Tried: select 925/700 hPa IGRA levels with int(round(pressure_hPa)).
+Failed: non-standard levels (925.2, 699.7 hPa) were accepted and could overwrite the standard level; two primary-index months changed and one month was reclassified once fixed.
+Rule: match mandatory levels on the exact Pa value and never let a later record overwrite a valid standard level.
