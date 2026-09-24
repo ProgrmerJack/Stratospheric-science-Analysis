@@ -49,6 +49,7 @@ CALIOP dust occurrence and terrain-resolved MERRA-2 dust mass both lie higher in
 - `Data/hysplit/met/gdas1/` - required-file manifest/status for NOAA public GDAS1 HYSPLIT meteorology; the current event-ensemble manifest needs 84 weekly files (50.3 GB); the committed manifest/status CSVs list the 81 files of the earlier event set, and `download_hysplit_gdas1_met.py` rewrites them from the current manifest.
 - `Data/caliop/caliop_aerosol_typing_monthly_201001_202306_v500.csv` - 161 monthly CALIOP V5.00 aerosol-typing records from 322 processed day/night granules.
 - `Data/caliop/l2/` - CALIOP Level 2 5 km aerosol profile daily-curtain smoke-test extraction and status tables.
+- `Data/misr/misr_mil3maen_domain_2010_2022.nc` and `misr_mil3maen_granules.csv` - study-domain subset (30-55 N, 45-100 E) of the 147 MISR MIL3MAEN V004 monthly aerosol files, July 2010 to September 2022, with the granule manifest.
 - `Data/cats/cats_l2o_05kmlay_granules.csv` - manifest (granule, URL, size, status) of the 7665 CATS-ISS L2O 5 km layer granules (Mode 7.2, V3-01, day and night, 25 March 2015 to 29 October 2017) crossing the domain.
 - `Data/cams/eac4/` - CAMS EAC4 3D dust-profile NetCDF subsets, monthly extracted profiles and ADS status table for 2003-2025.
 - `Data/health/who_mortality/`, `Data/health/cause_specific_mortality_age.csv` and `Data/health/gemm_parameters.csv` - WHO Mortality Database raw files and generated adult registered-mortality/GEMM inputs for the bounded full-pipeline epidemiology diagnostic.
@@ -112,6 +113,8 @@ python scripts/analysis/radiosonde_trend_homogeneity.py
 python scripts/analysis/caliop_merra2_overlap_null_benchmark.py
 python scripts/download/download_cats_l2o_layers.py                   # needs a NASA Earthdata token
 python scripts/analysis/cats_vertical_replication.py
+python scripts/download/download_misr_monthly_aerosol.py                # needs a NASA Earthdata token
+python scripts/analysis/misr_western_basin_replication.py
 python scripts/analysis/event_withheld_outcome_significance.py
 python scripts/analysis/event_no_caliop_sensitivity.py
 python scripts/trajectories/full_source_attribution_pipeline.py
@@ -162,6 +165,7 @@ pdflatex paper.tex && pdflatex paper.tex
 - `outputs/tables/validation/regime_change_trends.csv`, `regime_change_changepoints.csv`, `regime_change_annual_summary.csv`, `regime_change_trend_robustness.csv`, `regime_classifier_sensitivity_summary.csv`, `regime_classifier_sensitivity_confusion.csv` and `regime_classifier_sensitivity_trends.csv` - trend, changepoint, endpoint, Theil-Sen/Kendall, station-composition and classifier-sensitivity tests for the screened 2010-2025 record.
 - `outputs/tables/validation/regime_change_product_period_sensitivity.csv` - joined, CALIOP-overlap, AERONET-overlap, post-2015 and MODIS full-period trend sensitivity checks.
 - `outputs/tables/validation/caliop_vertical_regime_monthly.csv`, `caliop_vertical_regime_summary.csv`, `caliop_vertical_stability_tests.csv` and `caliop_merra2_vertical_bias_summary.csv` - CALIOP vertical occurrence diagnostics and MERRA-2 3D overlap/bias summaries.
+- `outputs/tables/validation/misr_western_basin_monthly.csv` and `misr_western_basin_replication.csv` - MISR test of the central result over the western dust basins (SI Table S30); the analysis plan is fixed in the script docstring.
 - `outputs/tables/validation/cats_vertical_monthly.csv`, `cats_vertical_replication.csv` and `cats_vertical_granule_log.csv` (granules used, duplicate reprocessings removed) - CATS independent-lidar check of the CALIOP vertical contrast (SI Table S29); the analysis plan is fixed in the script docstring.
 - `outputs/tables/validation/caliop_l2_daily_curtain_summary.csv`, `caliop_l2_monthly_curtain_summary.csv`, `caliop_l2_regime_curtain_summary.csv` and `caliop_l2_daily_curtain_analysis_status.csv` - CALIOP Level 2 daily-curtain smoke-test diagnostics.
 - `outputs/tables/validation/caliop_cams_vertical_bias_monthly.csv`, `caliop_cams_vertical_bias_summary.csv` and `caliop_cams_vertical_bias_status.csv` - CAMS/CALIOP vertical-bias diagnostics and status.
