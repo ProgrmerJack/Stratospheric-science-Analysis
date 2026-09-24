@@ -61,12 +61,12 @@ def collect_near_surface_density():
         if et not in grids:
             continue
         ep = parse_tdump(tdump)
+        counts[et] += len(ep)  # every trajectory's endpoint-hours enter the denominator
         ns = ep[ep["height_m"] <= NEAR_SURFACE_M]
         if ns.empty:
             continue
         h, _, _ = np.histogram2d(ns["lat"], ns["lon"], bins=[LAT_EDGES, LON_EDGES])
         grids[et] += h
-        counts[et] += len(ep)  # normalise by all endpoint-hours for the event
     for e in grids:
         if counts[e] > 0:
             grids[e] /= counts[e]

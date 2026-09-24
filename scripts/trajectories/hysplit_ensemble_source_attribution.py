@@ -286,6 +286,24 @@ def main() -> None:
                 "share_draws_le_zero": float((diffs <= 0).mean()),
                 "n_months_a": ga["month"].nunique(), "n_months_b": gb["month"].nunique(), "draws": n_contrast,
             })
+    for row in contrast_rows:
+        row["trajectory_subset"] = "all"
+    # Sensitivity: 25 elevated-class trajectories leave the top of the data domain before their requested
+    # duration (HYSPLIT "trajectory above data domain"); their fractions use the endpoints they have.
+    # Repeat the contrasts with full-duration trajectories only (appended, so the rows above are unchanged).
+    full = traj[traj["n_endpoints"] >= traj["duration_hours"].abs() + 1]
+    for height, hgrp in [("all", full)] + [(int(h), g) for h, g in full.groupby("start_height_m_agl")]:
+        for a, b in pairs:
+            ga, gb = hgrp[hgrp.event_type == a], hgrp[hgrp.event_type == b]
+            diffs = month_resampled_means(ga) - month_resampled_means(gb)
+            contrast_rows.append({
+                "release_height_m_agl": height, "class_a": a, "class_b": b,
+                "difference": ga["resid_frac_ns__dust_source"].mean() - gb["resid_frac_ns__dust_source"].mean(),
+                "ci95_low": float(np.percentile(diffs, 2.5)), "ci95_high": float(np.percentile(diffs, 97.5)),
+                "share_draws_le_zero": float((diffs <= 0).mean()),
+                "n_months_a": ga["month"].nunique(), "n_months_b": gb["month"].nunique(), "draws": n_contrast,
+                "trajectory_subset": f"full_duration_only (excludes {len(traj) - len(full)} shortened)",
+            })
     pd.DataFrame(contrast_rows).to_csv(OUT_DIR / "hysplit_ensemble_class_contrasts.csv", index=False)
 
     # ---- Cross-check against ERA5 kinematic residence climatology if available ----
