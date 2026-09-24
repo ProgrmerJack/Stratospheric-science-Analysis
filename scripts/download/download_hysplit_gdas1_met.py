@@ -92,6 +92,37 @@ def object_size(key: str) -> int | None:
     return None
 
 
+SEGMENT_BYTES = 4 * 1024 * 1024
+SEGMENT_WORKERS = int(os.environ.get("HYSPLIT_GDAS1_SEGMENT_WORKERS", "24"))
+
+
+def fetch_ranges(url: str, target: Path, size: int) -> None:
+    """Download url as parallel byte ranges; a single connection to the bucket is throttled
+    to tens of KB/s, so each ~600 MB weekly file is split and reassembled."""
+    ranges = [(start, min(start + SEGMENT_BYTES, size) - 1) for start in range(0, size, SEGMENT_BYTES)]
+
+    def fetch(bounds: tuple[int, int]) -> tuple[int, bytes]:
+        start, end = bounds
+        for attempt in range(1, 6):
+            try:
+                response = requests.get(url, headers={"Range": f"bytes={start}-{end}"}, timeout=(60, 900))
+                response.raise_for_status()
+                if response.status_code != 206 or len(response.content) != end - start + 1:
+                    raise OSError(f"bad range response for {start}-{end}")
+                return start, response.content
+            except Exception:
+                if attempt == 5:
+                    raise
+        raise AssertionError("unreachable")
+
+    with target.open("wb") as handle:
+        handle.truncate(size)
+        with ThreadPoolExecutor(max_workers=SEGMENT_WORKERS) as pool:
+            for start, content in pool.map(fetch, ranges):
+                handle.seek(start)
+                handle.write(content)
+
+
 def download_one(item: RequiredFile, dry_run: bool) -> dict:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     path = OUT_DIR / item.filename
@@ -126,12 +157,7 @@ def download_one(item: RequiredFile, dry_run: bool) -> dict:
                 "path": str(path.resolve()),
             }
         tmp = path.with_suffix(path.suffix + ".part")
-        with requests.get(url, stream=True, timeout=120) as response:
-            response.raise_for_status()
-            with tmp.open("wb") as handle:
-                for chunk in response.iter_content(chunk_size=1024 * 1024):
-                    if chunk:
-                        handle.write(chunk)
+        fetch_ranges(url, tmp, size)
         if tmp.stat().st_size != size:
             raise IOError(f"Downloaded {tmp.stat().st_size} bytes but remote object is {size} bytes")
         tmp.replace(path)

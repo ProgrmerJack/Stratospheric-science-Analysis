@@ -153,13 +153,21 @@ def main() -> None:
     manifest = pd.read_csv(MANIFEST).set_index("simulation_id")
     # event_type -> dominant aerosol regime (mode across the 10 months)
     ev = pd.read_csv(EVENTS)
+    slots = set(zip(ev["event_type"], ev["month"]))
+    run_slots = set(zip(manifest["event_type"], manifest["month"]))
+    if slots != run_slots:
+        raise ValueError(f"HYSPLIT manifest does not match the current event ranking: {sorted(slots ^ run_slots)}")
     regime_by_event = (
         ev.groupby("event_type")["regime"].agg(lambda s: s.value_counts().index[0]).to_dict()
     )
 
     summaries = []
     missing = 0
+    skipped = 0
     for case_dir in sorted(HYSPLIT_DIR.iterdir()):
+        if case_dir.name not in manifest.index:  # runs from superseded event selections
+            skipped += 1
+            continue
         tdump = case_dir / "tdump"
         if not tdump.exists() or tdump.stat().st_size == 0:
             missing += 1
@@ -179,7 +187,7 @@ def main() -> None:
     traj = pd.DataFrame(summaries)
     traj["regime"] = traj["event_type"].map(regime_by_event)
     traj.to_csv(OUT_DIR / "hysplit_ensemble_trajectory_summary.csv", index=False)
-    print(f"Parsed {len(traj)} trajectories ({missing} missing/empty).")
+    print(f"Parsed {len(traj)} trajectories ({missing} missing/empty; {skipped} run directories not in the manifest ignored).")
 
     # ---- Source attribution by event type (with block-bootstrap CIs) ----
     metric_cols = (
@@ -252,6 +260,33 @@ def main() -> None:
         })
     by_height = pd.DataFrame(height_rows)
     by_height.to_csv(OUT_DIR / "hysplit_ensemble_source_attribution_by_height.csv", index=False)
+
+    # ---- Class contrasts: difference in near-surface dust-source residence, resampling whole
+    #      event months independently within each class (separate RNG keeps the draws above fixed).
+    contrast_rng = np.random.default_rng(20260924)
+    n_contrast = 100_000  # enough draws that the printed interval bounds do not depend on the seed
+    contrast_rows = []
+    pairs = [("elevated_dust_transport", "near_surface_stagnation"),
+             ("elevated_dust_transport", "mixed_dust_pollution"),
+             ("mixed_dust_pollution", "near_surface_stagnation")]
+
+    def month_resampled_means(grp: pd.DataFrame) -> np.ndarray:
+        by_month = grp.groupby("month")["resid_frac_ns__dust_source"].agg(["sum", "count"])
+        pick = contrast_rng.integers(len(by_month), size=(n_contrast, len(by_month)))
+        return by_month["sum"].to_numpy()[pick].sum(axis=1) / by_month["count"].to_numpy()[pick].sum(axis=1)
+
+    for height, hgrp in [("all", traj)] + [(int(h), g) for h, g in traj.groupby("start_height_m_agl")]:
+        for a, b in pairs:
+            ga, gb = hgrp[hgrp.event_type == a], hgrp[hgrp.event_type == b]
+            diffs = month_resampled_means(ga) - month_resampled_means(gb)
+            contrast_rows.append({
+                "release_height_m_agl": height, "class_a": a, "class_b": b,
+                "difference": ga["resid_frac_ns__dust_source"].mean() - gb["resid_frac_ns__dust_source"].mean(),
+                "ci95_low": float(np.percentile(diffs, 2.5)), "ci95_high": float(np.percentile(diffs, 97.5)),
+                "share_draws_le_zero": float((diffs <= 0).mean()),
+                "n_months_a": ga["month"].nunique(), "n_months_b": gb["month"].nunique(), "draws": n_contrast,
+            })
+    pd.DataFrame(contrast_rows).to_csv(OUT_DIR / "hysplit_ensemble_class_contrasts.csv", index=False)
 
     # ---- Cross-check against ERA5 kinematic residence climatology if available ----
     crosscheck_note = "ERA5 residence climatology not found."

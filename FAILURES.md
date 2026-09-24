@@ -46,3 +46,7 @@ Rule: evaluate the pre-specified quantity (here the regional series) on the comp
 Tried: select 925/700 hPa IGRA levels with int(round(pressure_hPa)).
 Failed: non-standard levels (925.2, 699.7 hPa) were accepted and could overwrite the standard level; two primary-index months changed and one month was reclassified once fixed.
 Rule: match mandatory levels on the exact Pa value and never let a later record overwrite a valid standard level.
+## 2026-09-24 — Trajectory ensemble run on a superseded event ranking
+Tried: run the 2430-member HYSPLIT ensemble, then make the event ranking non-circular (drop CALIOP vertical and PM scores).
+Failed: the ranking changed after the run, so 10 of 30 month-class slots differed from the reported events; the elevated-vs-stagnation contrast weakened from "robust" to marginal once rerun.
+Rule: when a selection step changes, rerun every downstream consumer and assert that the model manifest matches the current selection.
