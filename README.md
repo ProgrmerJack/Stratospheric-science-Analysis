@@ -55,7 +55,7 @@ CALIOP dust occurrence and terrain-resolved MERRA-2 dust mass both lie higher in
 
 ## Reproducing the results
 
-The full reproducible package is archived on Zenodo (concept DOI [10.5281/zenodo.17792122](https://doi.org/10.5281/zenodo.17792122), which always resolves to the latest version; version v7, [10.5281/zenodo.22926967](https://doi.org/10.5281/zenodo.22926967), accompanies the revised manuscript). To recreate the manuscript tables and figures:
+The full reproducible package is archived on Zenodo (concept DOI [10.5281/zenodo.17792122](https://doi.org/10.5281/zenodo.17792122), which always resolves to the latest version; version v8, [10.5281/zenodo.22933241](https://doi.org/10.5281/zenodo.22933241), accompanies the revised manuscript). To recreate the manuscript tables and figures:
 
 1. **Download and unpack the archive.** From the Zenodo record, download `Data_*.zip`, `outputs.zip` and `scripts.zip` and extract them **into a single directory**; they reconstruct the `Data/`, `outputs/` and `scripts/` tree used here. `outputs/` holds the expected results for comparison — delete or ignore it to regenerate from scratch. (Equivalently, clone the GitHub repository.)
 2. **Install Python and dependencies.** Python 3.10+ with `pip install -r requirements.txt`. The CALIOP Level 2 HDF4 extractor needs `pyhdf` (built against the HDF4 C library) and is run with Python 3.12 here.
