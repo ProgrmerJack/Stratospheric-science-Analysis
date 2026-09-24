@@ -115,6 +115,8 @@ python scripts/download/download_cats_l2o_layers.py                   # needs a 
 python scripts/analysis/cats_vertical_replication.py
 python scripts/download/download_misr_monthly_aerosol.py                # needs a NASA Earthdata token
 python scripts/analysis/misr_western_basin_replication.py
+python scripts/download/download_aeronet_daily_sda.py
+python scripts/analysis/daily_and_extreme_stability_tests.py
 python scripts/analysis/event_withheld_outcome_significance.py
 python scripts/analysis/event_no_caliop_sensitivity.py
 python scripts/trajectories/full_source_attribution_pipeline.py
@@ -165,6 +167,8 @@ pdflatex paper.tex && pdflatex paper.tex
 - `outputs/tables/validation/regime_change_trends.csv`, `regime_change_changepoints.csv`, `regime_change_annual_summary.csv`, `regime_change_trend_robustness.csv`, `regime_classifier_sensitivity_summary.csv`, `regime_classifier_sensitivity_confusion.csv` and `regime_classifier_sensitivity_trends.csv` - trend, changepoint, endpoint, Theil-Sen/Kendall, station-composition and classifier-sensitivity tests for the screened 2010-2025 record.
 - `outputs/tables/validation/regime_change_product_period_sensitivity.csv` - joined, CALIOP-overlap, AERONET-overlap, post-2015 and MODIS full-period trend sensitivity checks.
 - `outputs/tables/validation/caliop_vertical_regime_monthly.csv`, `caliop_vertical_regime_summary.csv`, `caliop_vertical_stability_tests.csv` and `caliop_merra2_vertical_bias_summary.csv` - CALIOP vertical occurrence diagnostics and MERRA-2 3D overlap/bias summaries.
+- `outputs/tables/validation/daily_stability_fine_fraction.csv` and `daily_and_extreme_stability_tests.csv` - daily (synoptic) and extreme-month tests of the stability-fine-fraction null (SI Table S31); plan fixed in the script docstring.
+- `Data/aeronet/SDA/daily/` - Dushanbe AERONET V3 SDA Level 2.0 daily averages, July 2010 to December 2022 (raw web-service response and parsed CSV).
 - `outputs/tables/validation/misr_western_basin_monthly.csv` and `misr_western_basin_replication.csv` - MISR test of the central result over the western dust basins (SI Table S30); the analysis plan is fixed in the script docstring.
 - `outputs/tables/validation/cats_vertical_monthly.csv`, `cats_vertical_replication.csv` and `cats_vertical_granule_log.csv` (granules used, duplicate reprocessings removed) - CATS independent-lidar check of the CALIOP vertical contrast (SI Table S29); the analysis plan is fixed in the script docstring.
 - `outputs/tables/validation/caliop_l2_daily_curtain_summary.csv`, `caliop_l2_monthly_curtain_summary.csv`, `caliop_l2_regime_curtain_summary.csv` and `caliop_l2_daily_curtain_analysis_status.csv` - CALIOP Level 2 daily-curtain smoke-test diagnostics.

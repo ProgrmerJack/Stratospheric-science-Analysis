@@ -54,6 +54,7 @@ def daily_stability() -> pd.DataFrame:
     use = inventory[inventory["file_available"] & inventory["in_central_asia"] & inventory["station_id"].isin(pns.IGRA_STATION_IDS)]
     frames = [pns.parse_igra_soundings(BASE / m["data_file"], m) for m in use.to_dict("records")]
     snd = pd.concat([f for f in frames if not f.empty], ignore_index=True)
+    snd = snd[pd.to_datetime(snd["datetime"]).dt.hour.isin([0, 12])]  # 00 and 12 UTC soundings, as planned
     snd["date"] = pd.to_datetime(snd["datetime"]).dt.normalize()
     station_day = snd.groupby(["station_id", "date"])["theta_gradient_700_925_K"].median().reset_index()
     regional = station_day.groupby("date").agg(stability=("theta_gradient_700_925_K", "median"),
