@@ -48,8 +48,8 @@ LAT_EDGES = np.arange(25, 50.5, 1.0)
 
 
 def collect_near_surface_density():
-    """Per-event-type gridded near-surface residence density (fraction of the
-    event's near-surface trajectory-hours falling in each grid cell)."""
+    """Per-event-type gridded near-surface residence density: near-surface trajectory-hours in each
+    grid cell divided by all trajectory-hours of the event class."""
     manifest = pd.read_csv(MANIFEST).set_index("simulation_id")
     grids = {e: np.zeros((len(LAT_EDGES) - 1, len(LON_EDGES) - 1)) for e in EVENT_ORDER}
     counts = {e: 0 for e in EVENT_ORDER}

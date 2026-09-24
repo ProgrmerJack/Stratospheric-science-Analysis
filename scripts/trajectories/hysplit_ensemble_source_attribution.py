@@ -305,6 +305,18 @@ def main() -> None:
                 "trajectory_subset": f"full_duration_only (excludes {len(traj) - len(full)} shortened)",
             })
     pd.DataFrame(contrast_rows).to_csv(OUT_DIR / "hysplit_ensemble_class_contrasts.csv", index=False)
+    short = traj.assign(shortened=traj["n_endpoints"] < traj["duration_hours"].abs() + 1, hours=traj["n_endpoints"] - 1)
+    short_rows = []
+    for (event_type, height), grp in short.groupby(["event_type", "start_height_m_agl"]):
+        cut = grp[grp.shortened]
+        short_rows.append({
+            "event_type": event_type, "release_height_m_agl": int(height), "n_trajectories": len(grp),
+            "n_shortened": len(cut), "shortened_min_hours": cut["hours"].min() if len(cut) else np.nan,
+            "shortened_max_hours": cut["hours"].max() if len(cut) else np.nan,
+            "ns_dust_source_resid_frac_all": grp["resid_frac_ns__dust_source"].mean(),
+            "ns_dust_source_resid_frac_full_duration": grp.loc[~grp.shortened, "resid_frac_ns__dust_source"].mean(),
+        })
+    pd.DataFrame(short_rows).to_csv(OUT_DIR / "hysplit_shortened_trajectories.csv", index=False)
 
     # ---- Cross-check against ERA5 kinematic residence climatology if available ----
     crosscheck_note = "ERA5 residence climatology not found."
