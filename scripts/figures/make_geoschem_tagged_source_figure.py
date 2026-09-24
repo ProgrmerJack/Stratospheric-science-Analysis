@@ -62,6 +62,16 @@ def main() -> None:
     nat = pd.read_csv(TAB / "geoschem_native_dust_attribution.csv")
     gc_emw = {r["region"]: r["native_emission_attribution_pct"] for _, r in nat.iterrows()}
     hy_frac = hysplit_fractions()
+    # Region-level comparison table (elevated dust-transport months, 500 m release, for HYSPLIT).
+    comparison = pd.DataFrame({
+        "region": gc["region"],
+        "geoschem_connectivity_pct": gc["frac_near_surface_pct"].round(1),
+        "hysplit_connectivity_pct": gc["region"].map(hy_frac).round(1),
+    })
+    comparison["abs_difference_pct"] = (comparison.geoschem_connectivity_pct - comparison.hysplit_connectivity_pct).abs().round(1)
+    comparison["gc_dust_source_strength_share_pct"] = gc["gc_dust_source_strength_share_pct"]
+    comparison["native_emission_attribution_pct"] = gc["region"].map(gc_emw)
+    comparison.to_csv(TAB / "geoschem_hysplit_source_attribution_comparison.csv", index=False)
 
     fig = plt.figure(figsize=(11.6, 4.8), dpi=200)
 

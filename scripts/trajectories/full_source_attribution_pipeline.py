@@ -377,7 +377,8 @@ def run_or_block(manifest: pd.DataFrame) -> pd.DataFrame:
             "message": (
                 "GEOS-Chem Classic source-resolved (tagged-tracer) dust attribution is complete: four passive"
                 " tracers emitted from the Aral-Caspian, Karakum-Kyzylkum, Iran-Afghanistan and Tarim/Taklamakan"
-                " source boxes reproduce the HYSPLIT regional partition to within 2 percentage points"
+                " source boxes give the same two leading regions as the HYSPLIT residence partition of"
+                " elevated dust-transport months at the 500 m release (geoschem_hysplit_source_attribution_comparison.csv)"
                 " (scripts/impacts/geoschem_tagged_dust_attribution.py)."
                 if gc_tagged.exists() else
                 ("No configured source-resolved (tagged-tracer) CTM run directory found; the GEOS-Chem fullchem"
