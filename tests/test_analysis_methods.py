@@ -225,3 +225,29 @@ def test_parser_uses_exact_standard_levels_only(tmp_path):
     assert len(out) == 1
     expected = _potential_temperature(-5.0, 700.0) - _potential_temperature(0.0, 925.0)
     assert out.iloc[0]["theta_gradient_700_925_K"] == pytest.approx(expected)
+
+
+def test_cats_bin_depths_boundaries():
+    from cats_vertical_replication import bin_depths
+    L = 3
+    top = np.full((4, L), -999.0); base = np.full((4, L), -999.0)
+    feature = np.zeros((4, L), int); aerosol = np.zeros((4, L), int)
+    score = np.full((4, L), -10); opacity = np.zeros((4, L), int)
+    # 0: dust 1-3 km over a 0.5 km surface
+    top[0, 0], base[0, 0], feature[0, 0], aerosol[0, 0] = 3.0, 1.0, 3, 3
+    # 1: opaque smoke 4-6 km hides a dust-mixture layer at 1-2 km
+    top[1, 0], base[1, 0], feature[1, 0], aerosol[1, 0], opacity[1, 0] = 6.0, 4.0, 3, 7, 1
+    top[1, 1], base[1, 1], feature[1, 1], aerosol[1, 1] = 2.0, 1.0, 3, 4
+    # 2: dust 11-14 km truncated at 12.05 km; low-confidence dust at 2-3 km; a cloud at 6-7 km
+    top[2, 0], base[2, 0], feature[2, 0], aerosol[2, 0] = 14.0, 11.0, 3, 3
+    top[2, 1], base[2, 1], feature[2, 1], aerosol[2, 1], score[2, 1] = 3.0, 2.0, 3, 3, -3
+    top[2, 2], base[2, 2], feature[2, 2] = 7.0, 6.0, 1
+    surface = np.array([0.5, 0.0, 0.0, 13.0])  # 3: surface above the grid top (no searchable depth)
+    searched, dust = bin_depths(top, base, feature, aerosol, score, opacity, surface)
+    assert np.allclose(searched[0], [1.5, 3.0, 5.0, 2.05])
+    assert np.allclose(dust[0], [1.0, 1.0, 0.0, 0.0])
+    assert np.allclose(searched[1], [0.0, 1.0, 5.0, 2.05]) and np.allclose(dust[1], 0.0)
+    assert np.allclose(dust[2], [0.0, 1.0, 0.0, 1.05])
+    assert np.allclose(searched[3], 0.0) and np.allclose(dust[3], 0.0)
+    _, strict = bin_depths(top, base, feature, aerosol, score, opacity, surface, min_score=5)
+    assert np.allclose(strict[2], [0.0, 0.0, 0.0, 1.05])
