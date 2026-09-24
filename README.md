@@ -57,7 +57,7 @@ CALIOP dust occurrence and terrain-resolved MERRA-2 dust mass both lie higher in
 
 ## Reproducing the results
 
-The full reproducible package is archived on Zenodo (concept DOI [10.5281/zenodo.17792122](https://doi.org/10.5281/zenodo.17792122), which always resolves to the latest version; version v8, [10.5281/zenodo.22933241](https://doi.org/10.5281/zenodo.22933241), accompanies the revised manuscript). To recreate the manuscript tables and figures:
+The full reproducible package is archived on Zenodo (concept DOI [10.5281/zenodo.17792122](https://doi.org/10.5281/zenodo.17792122), which always resolves to the latest version; version v9, [10.5281/zenodo.22936007](https://doi.org/10.5281/zenodo.22936007), accompanies the revised manuscript). To recreate the manuscript tables and figures:
 
 1. **Download and unpack the archive.** From the Zenodo record, download `Data_*.zip`, `outputs.zip` and `scripts.zip` and extract them **into a single directory**; they reconstruct the `Data/`, `outputs/` and `scripts/` tree used here. `outputs/` holds the expected results for comparison — delete or ignore it to regenerate from scratch. (Equivalently, clone the GitHub repository.)
 2. **Install Python and dependencies.** Python 3.10+ with `pip install -r requirements.txt`. The CALIOP Level 2 HDF4 extractor needs `pyhdf` (built against the HDF4 C library) and is run with Python 3.12 here.
@@ -162,7 +162,7 @@ pdflatex paper.tex && pdflatex paper.tex
 - `outputs/tables/validation/regime_change_trends.csv`, `regime_change_changepoints.csv`, `regime_change_annual_summary.csv`, `regime_change_trend_robustness.csv`, `regime_classifier_sensitivity_summary.csv`, `regime_classifier_sensitivity_confusion.csv` and `regime_classifier_sensitivity_trends.csv` - trend, changepoint, endpoint, Theil-Sen/Kendall, station-composition and classifier-sensitivity tests for the screened 2010-2025 record.
 - `outputs/tables/validation/regime_change_product_period_sensitivity.csv` - joined, CALIOP-overlap, AERONET-overlap, post-2015 and MODIS full-period trend sensitivity checks.
 - `outputs/tables/validation/caliop_vertical_regime_monthly.csv`, `caliop_vertical_regime_summary.csv`, `caliop_vertical_stability_tests.csv` and `caliop_merra2_vertical_bias_summary.csv` - CALIOP vertical occurrence diagnostics and MERRA-2 3D overlap/bias summaries.
-- `outputs/tables/validation/cats_vertical_monthly.csv` and `cats_vertical_replication.csv` - CATS independent-lidar check of the CALIOP vertical contrast (SI Table S29); the analysis plan is fixed in the script docstring.
+- `outputs/tables/validation/cats_vertical_monthly.csv`, `cats_vertical_replication.csv` and `cats_vertical_granule_log.csv` (granules used, duplicate reprocessings removed) - CATS independent-lidar check of the CALIOP vertical contrast (SI Table S29); the analysis plan is fixed in the script docstring.
 - `outputs/tables/validation/caliop_l2_daily_curtain_summary.csv`, `caliop_l2_monthly_curtain_summary.csv`, `caliop_l2_regime_curtain_summary.csv` and `caliop_l2_daily_curtain_analysis_status.csv` - CALIOP Level 2 daily-curtain smoke-test diagnostics.
 - `outputs/tables/validation/caliop_cams_vertical_bias_monthly.csv`, `caliop_cams_vertical_bias_summary.csv` and `caliop_cams_vertical_bias_status.csv` - CAMS/CALIOP vertical-bias diagnostics and status.
 - `outputs/tables/validation/event_ensemble_top10_months.csv`, `event_ensemble_source_residence_summary.csv` and `event_ensemble_regime_summary.csv` - compact event ensembles for elevated dust, near-surface stagnation and mixed dust-pollution.

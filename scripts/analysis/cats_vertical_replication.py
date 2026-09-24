@@ -50,8 +50,9 @@ CATS record, an April-June minus November-February contrast was added after the 
 Also post hoc, after an independent code review: an equal day-night weighting of the monthly index
 (CALIOP's monthly product averages its day and night fractions, whereas the plan pooled all profiles).
 
-Corrections after the independent code review (not changes of method): nine granules were processed
-twice by NASA (start times 1-2 s apart), so only the latest processing of each is used; and the
+Corrections after the independent code reviews (not changes of method): ten granules were processed
+twice by NASA (same stop time; starts 1-2 s apart, one 864 s apart), so only the latest processing of
+each is used; and the
 calendar-month-anomaly correlation now takes its P value and interval from the partial-correlation
 degrees of freedom (n - 2 - 11 month dummies) instead of treating the anomalies as independent.
 """
@@ -86,7 +87,7 @@ DUST_TYPES = (3, 4)
 MIN_PROFILES = 100
 # variant: (profiles selected by Day_Night_Flag, minimum |Feature_Type_Score|); 0 = night, 1 = twilight, 2 = day
 VARIANTS = {"all_profiles": ("all", 0), "night_only": ("night", 0), "score_ge5": ("all", 5), "day_only": ("day", 0)}
-DUPLICATE_SECONDS = 10
+
 COARSE, FINE = "Coarse dust transport", "Fine-mode stagnation"
 
 
@@ -146,8 +147,8 @@ def granule_sums(path: Path) -> pd.DataFrame:
 
 
 def select_granules(files: list[Path]) -> tuple[list[Path], pd.DataFrame]:
-    """Drop NASA reprocessings of the same orbit segment (same mode and stop time, start within a few
-    seconds), keeping the latest production."""
+    """Drop NASA reprocessings of the same orbit segment (same mode, date and stop time), keeping the
+    latest production."""
     pattern = re.compile(r"L2O_([ND])-.*\.(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})T(\d{2}-\d{2}-\d{2})UTC")
     rows = []
     for path in files:
@@ -164,7 +165,7 @@ def select_granules(files: list[Path]) -> tuple[list[Path], pd.DataFrame]:
         group = group.sort_values("start")
         for i in range(1, len(group)):
             a, b = group.iloc[i - 1], group.iloc[i]
-            if (b.start - a.start).total_seconds() <= DUPLICATE_SECONDS and b.start.date() == a.start.date():
+            if b.start.date() == a.start.date():  # same mode and stop time: overlapping reprocessings
                 older, newer = (a, b) if a.produced < b.produced else (b, a)
                 log.loc[log.granule == older.granule, "duplicate_of"] = newer.granule
     kept = [p for p in files if p.name in set(log.loc[log.duplicate_of == "", "granule"])]
