@@ -16,9 +16,10 @@ Full-model entry points are also present for CAMS EAC4 3D dust, CALIOP Level 2 d
 
 ## Large files excluded from the Zenodo archive
 
-The Zenodo deposit (DOI [10.5281/zenodo.17792122](https://doi.org/10.5281/zenodo.17792122)) contains all processed research data (`Data/` except `Data/runtime/`), the `outputs/` and the `scripts/`. Two categories are **deliberately excluded because they are large, re-downloadable third-party resources rather than research data, and must be obtained separately to reproduce the model steps**:
+The Zenodo deposit (DOI [10.5281/zenodo.17792122](https://doi.org/10.5281/zenodo.17792122)) contains all processed research data (`Data/` except `Data/runtime/`), the `outputs/` and the `scripts/`. Three categories are **deliberately excluded because they are large, re-downloadable third-party resources rather than research data, and must be obtained separately to reproduce the model steps**:
 
 - **`Data/runtime/`** - reproducible software environments (libRadtran, SNICAR/BioSNICAR, HYSPLIT binaries, Node modules, compiled toolchains). Rebuild these locally following the install steps in the repository; they are not needed to inspect the data or outputs.
+- **CATS-ISS Level 2 layer granules (~66 GB)** - the 7665 public NASA ASDC HDF5 files behind the CATS independent-lidar check. `scripts/download/download_cats_l2o_layers.py` fetches them into the git-ignored `Data/cats/raw/` with a NASA Earthdata token; their manifest (`Data/cats/cats_l2o_05kmlay_granules.csv`) is retained.
 - **NOAA GDAS1 meteorology (~50 GB)** - the public 1-degree GDAS1 archive that drives the HYSPLIT back-trajectory ensemble. Download it from NOAA ARL (READY/ARL FTP) into `Data/hysplit/met/gdas1/`; the small manifest/status files are retained in the repository and the Zenodo archive (they list the 81 weekly files of the earlier event set; `download_hysplit_gdas1_met.py` rewrites them for the 84 files the current manifest needs).
 
 ## Core result
@@ -48,6 +49,7 @@ CALIOP dust occurrence and terrain-resolved MERRA-2 dust mass both lie higher in
 - `Data/hysplit/met/gdas1/` - required-file manifest/status for NOAA public GDAS1 HYSPLIT meteorology; the current event-ensemble manifest needs 84 weekly files (50.3 GB); the committed manifest/status CSVs list the 81 files of the earlier event set, and `download_hysplit_gdas1_met.py` rewrites them from the current manifest.
 - `Data/caliop/caliop_aerosol_typing_monthly_201001_202306_v500.csv` - 161 monthly CALIOP V5.00 aerosol-typing records from 322 processed day/night granules.
 - `Data/caliop/l2/` - CALIOP Level 2 5 km aerosol profile daily-curtain smoke-test extraction and status tables.
+- `Data/cats/cats_l2o_05kmlay_granules.csv` - manifest (granule, URL, size, status) of the 7665 CATS-ISS L2O 5 km layer granules (Mode 7.2, V3-01, day and night, 25 March 2015 to 29 October 2017) crossing the domain.
 - `Data/cams/eac4/` - CAMS EAC4 3D dust-profile NetCDF subsets, monthly extracted profiles and ADS status table for 2003-2025.
 - `Data/health/who_mortality/`, `Data/health/cause_specific_mortality_age.csv` and `Data/health/gemm_parameters.csv` - WHO Mortality Database raw files and generated adult registered-mortality/GEMM inputs for the bounded full-pipeline epidemiology diagnostic.
 - `Data/health/gbd/exports/` - place official IHME GBD Results Tool CSV exports here to replace the bounded WHO proxy.
@@ -108,6 +110,8 @@ python scripts/impacts/geoschem_native_dust_attribution.py
 python scripts/impacts/geoschem_tagged_closure.py
 python scripts/analysis/radiosonde_trend_homogeneity.py
 python scripts/analysis/caliop_merra2_overlap_null_benchmark.py
+python scripts/download/download_cats_l2o_layers.py                   # needs a NASA Earthdata token
+python scripts/analysis/cats_vertical_replication.py
 python scripts/analysis/event_withheld_outcome_significance.py
 python scripts/analysis/event_no_caliop_sensitivity.py
 python scripts/trajectories/full_source_attribution_pipeline.py
@@ -158,6 +162,7 @@ pdflatex paper.tex && pdflatex paper.tex
 - `outputs/tables/validation/regime_change_trends.csv`, `regime_change_changepoints.csv`, `regime_change_annual_summary.csv`, `regime_change_trend_robustness.csv`, `regime_classifier_sensitivity_summary.csv`, `regime_classifier_sensitivity_confusion.csv` and `regime_classifier_sensitivity_trends.csv` - trend, changepoint, endpoint, Theil-Sen/Kendall, station-composition and classifier-sensitivity tests for the screened 2010-2025 record.
 - `outputs/tables/validation/regime_change_product_period_sensitivity.csv` - joined, CALIOP-overlap, AERONET-overlap, post-2015 and MODIS full-period trend sensitivity checks.
 - `outputs/tables/validation/caliop_vertical_regime_monthly.csv`, `caliop_vertical_regime_summary.csv`, `caliop_vertical_stability_tests.csv` and `caliop_merra2_vertical_bias_summary.csv` - CALIOP vertical occurrence diagnostics and MERRA-2 3D overlap/bias summaries.
+- `outputs/tables/validation/cats_vertical_monthly.csv` and `cats_vertical_replication.csv` - CATS independent-lidar check of the CALIOP vertical contrast (SI Table S29); the analysis plan is fixed in the script docstring.
 - `outputs/tables/validation/caliop_l2_daily_curtain_summary.csv`, `caliop_l2_monthly_curtain_summary.csv`, `caliop_l2_regime_curtain_summary.csv` and `caliop_l2_daily_curtain_analysis_status.csv` - CALIOP Level 2 daily-curtain smoke-test diagnostics.
 - `outputs/tables/validation/caliop_cams_vertical_bias_monthly.csv`, `caliop_cams_vertical_bias_summary.csv` and `caliop_cams_vertical_bias_status.csv` - CAMS/CALIOP vertical-bias diagnostics and status.
 - `outputs/tables/validation/event_ensemble_top10_months.csv`, `event_ensemble_source_residence_summary.csv` and `event_ensemble_regime_summary.csv` - compact event ensembles for elevated dust, near-surface stagnation and mixed dust-pollution.

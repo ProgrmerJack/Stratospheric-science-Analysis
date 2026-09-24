@@ -251,3 +251,19 @@ def test_cats_bin_depths_boundaries():
     assert np.allclose(searched[3], 0.0) and np.allclose(dust[3], 0.0)
     _, strict = bin_depths(top, base, feature, aerosol, score, opacity, surface, min_score=5)
     assert np.allclose(strict[2], [0.0, 0.0, 0.0, 1.05])
+
+
+def test_cats_anomaly_correlation_uses_partial_dof():
+    import statsmodels.formula.api as smf
+    from cats_vertical_replication import anomaly_correlation
+    rng = np.random.default_rng(3)
+    months = pd.period_range("2015-03", "2017-09", freq="M").astype(str)
+    df = pd.DataFrame({"month": months, "x": rng.normal(size=len(months))})
+    df["y"] = 0.5 * df.x + rng.normal(size=len(months))
+    cal = df.month.str.slice(5, 7)
+    for c in ("x", "y"):
+        df[c + "_a"] = df[c] - df.groupby(cal)[c].transform("mean")
+    out = anomaly_correlation(df, "x_a", "y_a")
+    ols = smf.ols("y ~ x + C(cal)", data=df.assign(cal=cal)).fit()
+    assert out["dof"] == int(ols.df_resid)
+    assert abs(out["p"] - ols.pvalues["x"]) < 1e-10
