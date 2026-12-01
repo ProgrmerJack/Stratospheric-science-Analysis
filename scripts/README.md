@@ -81,3 +81,9 @@ Run scripts from the repository root with the project environment (`.venv/bin/py
 | `figures/make_validation_figures.py` | `outputs/tables/validation/reanalysis_validation_monthly.csv`, correlation table | Stability (`stability_line.*`), AERONET, validation-correlation and CALIOP PNG panels in `outputs/charts/` |
 | `figures/make_location_map.py` | IGRA station list of 2026-09-22, AERONET coverage table, `Data/openaq/openaq_sensor_locations.csv`, MERRA-2 `PHIS`, Natural Earth 1:50m countries and lakes (`Data/naturalearth/`) | `outputs/charts/study_location_map.*` |
 | `figures/make_source_data.py` | The tables and figure-script helpers behind every main and supplementary figure (HYSPLIT `tdump` files for Fig. 5a--c) | `outputs/source_data/Source_Data.xlsx`, one sheet per figure panel, with self-checks of the sample sizes stated in the legends |
+
+## Archiving
+
+| Script | Main inputs | Creates or updates |
+|---|---|---|
+| `zenodo_new_version.py` | `ZENODO_API_TOKEN` and `ZENODO_API_URL` in `.env`; committed `scripts/`; `outputs/` | `scripts.zip` and `outputs.zip`, then a new-version draft of the Zenodo record with the same-named files replaced (checksums verified), its version label, and publication; see the docstring for the step order |
