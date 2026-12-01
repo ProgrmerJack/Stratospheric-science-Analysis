@@ -77,6 +77,10 @@ def main():
     grids = collect_near_surface_density()
     by_height = pd.read_csv(BASE_DIR / "outputs" / "tables" / "trajectories"
                             / "hysplit_ensemble_source_attribution_by_height.csv")
+    # Per-event-month means (the resampling unit of the intervals), shown as individual points.
+    traj = pd.read_csv(BASE_DIR / "outputs" / "tables" / "trajectories" / "hysplit_ensemble_trajectory_summary.csv")
+    month_means = (traj.groupby(["event_type", "start_height_m_agl", "month"])["resid_frac_ns__dust_source"]
+                   .mean().reset_index())
 
     fig = plt.figure(figsize=(11.0, 8.2), dpi=200)
     gs = fig.add_gridspec(2, 3, height_ratios=[1.35, 1.0], hspace=0.32, wspace=0.16)
@@ -120,16 +124,24 @@ def main():
             his.append((float(row["ns_dust_source_ci95_high"]) - mean) * 100)
         axd.bar(x + (j - 1) * width, vals, width, yerr=[los, his], capsize=3,
                 color=colors.get(hgt, "#999999"), label=f"{hgt} m release", edgecolor="k", linewidth=0.4)
+        jitter = np.random.default_rng(1)
+        for i, et in enumerate(EVENT_ORDER):
+            pts = month_means[(month_means["event_type"] == et) & (month_means["start_height_m_agl"] == hgt)]
+            pts = pts["resid_frac_ns__dust_source"].to_numpy(dtype=float) * 100
+            assert len(pts) == 10, f"expected ten event months for {et} at {hgt} m"
+            assert abs(pts.mean() - vals[i]) < 1e-9, "point mean must equal the plotted class mean"
+            axd.scatter(x[i] + (j - 1) * width + jitter.uniform(-0.28, 0.28, len(pts)) * width, pts,
+                        s=9, facecolor="white", edgecolor="k", linewidth=0.6, zorder=3)
     axd.set_xticks(x)
     axd.set_xticklabels(["Elevated dust\ntransport", "Mixed\ndust-pollution", "Near-surface\nstagnation"], fontsize=9)
     axd.set_ylabel("near-surface dust-source\nresidence (%)", fontsize=9)
     axd.set_title("d  Near-surface dust-source residence by event class and release height", fontsize=10, loc="left")
+    axd.set_ylim(0, 1.2 * month_means["resid_frac_ns__dust_source"].max() * 100)
     axd.legend(frameon=False, fontsize=8, ncol=3, loc="upper right")
     axd.grid(axis="y", alpha=0.25)
 
-    fig.suptitle("HYSPLIT GDAS1 ensemble (2430 back-trajectories): Central Asian aerosol source pathways",
-                 fontsize=11.5, y=0.98)
     fig.savefig(OUT, bbox_inches="tight")
+    fig.savefig(OUT.with_suffix(".pdf"), bbox_inches="tight")
     plt.close(fig)
     print(f"wrote {OUT}")
     # self-check: file exists and is non-trivial

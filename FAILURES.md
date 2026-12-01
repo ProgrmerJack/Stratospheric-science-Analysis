@@ -50,3 +50,7 @@ Rule: match mandatory levels on the exact Pa value and never let a later record 
 Tried: run the 2430-member HYSPLIT ensemble, then make the event ranking non-circular (drop CALIOP vertical and PM scores).
 Failed: the ranking changed after the run, so 10 of 30 month-class slots differed from the reported events; the elevated-vs-stagnation contrast weakened from "robust" to marginal once rerun.
 Rule: when a selection step changes, rerun every downstream consumer and assert that the model manifest matches the current selection.
+## 2026-12-01 — latexdiff hid wording changes in relocated figure legends
+Tried: diff the old manuscript (captions inside figure floats) against the new one (legends gathered at the end via minipage and \captionof).
+Failed: the legend text was not highlighted, so the marked-up copy showed none of the legend edits.
+Rule: diff against a baseline whose old captions sit in the same legend macro, and pass that macro to latexdiff with --append-textcmd.

@@ -21,11 +21,11 @@ def save_stability_timeseries(monthly: pd.DataFrame) -> None:
     ax.plot(x, monthly["theta_gradient_med"], color="#2f5d8c", linewidth=1.8, label="IGRA regional")
     ax.plot(x, monthly["era5_theta_gradient_700_925_K"], color="#d08c2f", linewidth=1.4, alpha=0.9, label="ERA5 regional")
     ax.set_ylabel(r"$\theta_{700}-\theta_{925}$ (K)")
-    ax.set_title("Regional lower-tropospheric stability over Central Asia")
     ax.grid(alpha=0.25)
     ax.legend(frameon=False, ncol=2, loc="upper right")
     fig.tight_layout()
     fig.savefig(CHART_DIR / "stability_line.png")
+    fig.savefig(CHART_DIR / "stability_line.pdf")
     plt.close(fig)
 
 

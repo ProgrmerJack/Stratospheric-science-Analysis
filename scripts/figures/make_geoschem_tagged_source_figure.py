@@ -48,7 +48,8 @@ def hysplit_fractions() -> dict:
     return {lab: float(m[f"resid_frac_ns__{lab}"]) for lab in labels}
 
 
-def main() -> None:
+def tagged_surface_total() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Near-surface total of the four regional tagged tracers (Fig. 6a): lon, lat, field (mol mol-1)."""
     ds = nc.Dataset(TAB / "geoschem_tagged_surface_fields.nc")
     lon = np.asarray(ds["lon"][:], float)
     lat = np.asarray(ds["lat"][:], float)
@@ -56,6 +57,11 @@ def main() -> None:
     for spec, *_ in REGIONS:
         total += np.asarray(ds[spec][:], float)
     ds.close()
+    return lon, lat, total
+
+
+def main() -> None:
+    lon, lat, total = tagged_surface_total()
 
     gc = pd.read_csv(TAB / "geoschem_tagged_dust_attribution.csv")
     gc_frac = {r["region"]: r["frac_near_surface_pct"] for _, r in gc.iterrows()}
@@ -123,9 +129,9 @@ def main() -> None:
     ax2.legend(frameon=False, fontsize=8, loc="upper right")
     ax2.grid(axis="y", alpha=0.25)
 
-    fig.suptitle("Tagged-tracer dust arrival at Dushanbe (GEOS-Chem case, 1-5 July 2019)", fontsize=11, y=1.01)
     fig.tight_layout()
     fig.savefig(OUT, bbox_inches="tight")
+    fig.savefig(OUT.with_suffix(".pdf"), bbox_inches="tight")
     plt.close(fig)
     print(f"wrote {OUT}")
     print("GC :", {l: round(gc_frac[l], 1) for l in labels})

@@ -609,30 +609,46 @@ def process_diagnostics(monthly: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFra
 
 
 def _regime_bars(ax, monthly, regimes, columns, labels, colors, rng, ylabel, title, ylim):
+    """Dot plot: every month as a point, with the regime mean and its bootstrap 95% interval.
+
+    The interval draws use ``rng`` in the same order as before; point jitter has its own
+    generator so that adding the points leaves the published intervals unchanged.
+    """
+    jitter_rng = np.random.default_rng(1)
+    rows = []
     x = np.arange(len(regimes))
     width = 0.8 / len(columns)
+    top = 0.0
     for idx, (column, label, color) in enumerate(zip(columns, labels, colors)):
         means, low, high = [], [], []
-        for regime in regimes:
+        offset = (idx - (len(columns) - 1) / 2) * width
+        for pos, regime in enumerate(regimes):
             values = monthly.loc[monthly["regime"].eq(regime), column]
             means.append(float(values.mean()))
             ci = bootstrap_ci(values, rng)
             low.append(ci[0])
             high.append(ci[1])
+            rows.append({"panel_title": title, "series": label, "regime": regime, "n": int(values.notna().sum()),
+                         "mean": means[-1], "ci95_low": ci[0], "ci95_high": ci[1]})
+            points = values.dropna().to_numpy(dtype=float)
+            ax.scatter(x[pos] + offset + jitter_rng.uniform(-0.3, 0.3, len(points)) * width, points,
+                       s=3, color=color, alpha=0.55, linewidths=0, zorder=2)
+            top = max(top, float(points.max()))
         means = np.asarray(means)
-        offset = (idx - (len(columns) - 1) / 2) * width
-        ax.bar(x + offset, means, width=width, color=color, label=label)
         ax.errorbar(x + offset, means, yerr=[means - np.asarray(low), np.asarray(high) - means],
-                    fmt="none", ecolor="black", linewidth=0.7, capsize=1.5)
+                    fmt="o", markersize=3.5, markerfacecolor=color, markeredgecolor="black", markeredgewidth=0.6,
+                    ecolor="black", elinewidth=0.8, capsize=2, zorder=3, label=label)
     ax.set_xticks(x)
     ax.set_xticklabels(regimes, rotation=30, ha="right")
     ax.set_ylabel(ylabel)
     ax.set_title(title)
     ax.legend(frameon=False, fontsize=6.5, loc="upper center", ncol=1)
-    ax.set_ylim(0, ylim)
+    ax.set_ylim(0, max(ylim, 1.25 * top))
+    return rows
 
 
-def plot(monthly: pd.DataFrame, tests: pd.DataFrame, information: pd.DataFrame) -> None:
+def plot(monthly: pd.DataFrame, tests: pd.DataFrame, information: pd.DataFrame, save: bool = True) -> pd.DataFrame:
+    """Draw the figure; return the regime means and bootstrap intervals plotted in panels c and d."""
     plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "DejaVu Sans", "Helvetica"],
                          "font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
                          "pdf.fonttype": 42, "ps.fonttype": 42})
@@ -660,12 +676,12 @@ def plot(monthly: pd.DataFrame, tests: pd.DataFrame, information: pd.DataFrame) 
         ax.set_title(title)
     axes[0].legend(frameon=False, fontsize=7, ncol=2)
     rng = np.random.default_rng(20260707)
-    _regime_bars(axes[2], sample, regimes,
+    intervals = _regime_bars(axes[2], sample, regimes,
                  ["dust_plus_polluted_dust_center_altitude_km", "merra2_3d_dust_center_altitude_amsl_km",
                   "merra2_3d_dust_center_altitude_agl_km"],
                  ["CALIOP occurrence index (AMSL)", "MERRA-2 mass centroid (AMSL)", "MERRA-2 mass centroid (AGL)"],
                  ["#9D755D", "#4C78A8", "#A0CBE8"], rng, "Vertical-centroid altitude (km)", "Vertical-centroid altitude by regime", 4.6)
-    _regime_bars(axes[3], sample, regimes,
+    intervals += _regime_bars(axes[3], sample, regimes,
                  ["dust_plus_polluted_dust_near_surface_fraction_0_2km", "merra2_3d_dust_fraction_0_15norm_0_2km",
                   "merra2_3d_dust_fraction_agl_0_2km"],
                  ["CALIOP occurrence, 0-2 km AMSL bin", "MERRA-2 mass, 0-2 km AMSL bin", "MERRA-2 mass, 0-2 km AGL (near-surface)"],
@@ -705,9 +721,11 @@ def plot(monthly: pd.DataFrame, tests: pd.DataFrame, information: pd.DataFrame) 
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         ax.text(-0.14, 1.04, chr(97 + idx), transform=ax.transAxes, fontsize=10, fontweight="bold")
-    fig.savefig(FIGURE_OUT, bbox_inches="tight")
-    fig.savefig(FIGURE_PDF_OUT, bbox_inches="tight")
+    if save:
+        fig.savefig(FIGURE_OUT, bbox_inches="tight")
+        fig.savefig(FIGURE_PDF_OUT, bbox_inches="tight")
     plt.close(fig)
+    return pd.DataFrame(intervals)
 
 
 def self_check(monthly: pd.DataFrame, summary: pd.DataFrame, tests: pd.DataFrame, information: pd.DataFrame) -> None:
@@ -754,5 +772,16 @@ def main() -> None:
     print(information.to_string(index=False))
 
 
+def plot_from_saved_tables(save: bool = True) -> pd.DataFrame:
+    """Redraw the figure from the tables written by main(), without recomputing any statistic."""
+    information = pd.read_csv(SEASON_REGIME_OUT)
+    return plot(pd.read_csv(MONTHLY_OUT), pd.read_csv(TESTS_OUT), information[information["classifier"].eq("regime")],
+                save=save)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--figure-only" in sys.argv:
+        plot_from_saved_tables()
+    else:
+        main()

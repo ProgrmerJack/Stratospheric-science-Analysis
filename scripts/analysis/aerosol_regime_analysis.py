@@ -138,6 +138,30 @@ def regime_summary(regimes: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+SEASONAL_METRICS = {
+    "Stability": "theta_gradient_med",
+    "BLH": "era5_dushanbe_blh_m",
+    "Fine fraction": "FineModeFraction_500nm[eta]",
+    "Dust AOD": "regional_DUEXTTAU",
+    "CALIOP dust": "regional_dust_aod",
+}
+
+
+def seasonal_structure(regimes: pd.DataFrame) -> pd.DataFrame:
+    """Calendar-month medians of each side-panel metric and their 0-1 rescaling (Fig. 3b)."""
+    months = list(range(1, 13))
+    out = pd.DataFrame({"calendar_month": months})
+    for label, column in SEASONAL_METRICS.items():
+        if column not in regimes:
+            continue
+        values = regimes.groupby("calendar_month")[column].median().reindex(months).astype(float)
+        scaled = (values - values.min()) / (values.max() - values.min()) if values.max() != values.min() else values * 0
+        out[f"{label} (median)"] = values.to_numpy()
+        out[f"{label} (normalized)"] = scaled.to_numpy()
+        out[f"{label} (n months)"] = regimes.groupby("calendar_month")[column].count().reindex(months).to_numpy()
+    return out
+
+
 def save_regime_matrix(regimes: pd.DataFrame) -> None:
     years = list(range(int(regimes["year"].min()), int(regimes["year"].max()) + 1))
     months = list(range(1, 13))
@@ -164,20 +188,12 @@ def save_regime_matrix(regimes: pd.DataFrame) -> None:
     ax.legend(handles=handles, frameon=False, fontsize=7, bbox_to_anchor=(0.0, -0.18), loc="upper left", ncol=2)
 
     side = fig.add_subplot(gs[0, 1])
-    metrics = {
-        "Stability": "theta_gradient_med",
-        "BLH": "era5_dushanbe_blh_m",
-        "Fine fraction": "FineModeFraction_500nm[eta]",
-        "Dust AOD": "regional_DUEXTTAU",
-        "CALIOP dust": "regional_dust_aod",
-    }
-    for label, column in metrics.items():
-        if column not in regimes:
+    structure = seasonal_structure(regimes)
+    for label in SEASONAL_METRICS:
+        if f"{label} (normalized)" not in structure:
             continue
-        monthly = regimes.groupby("calendar_month")[column].median()
-        values = monthly.reindex(months).astype(float)
-        scaled = (values - values.min()) / (values.max() - values.min()) if values.max() != values.min() else values * 0
-        side.plot(scaled, months, marker="o", linewidth=1.4, markersize=3, label=label)
+        side.plot(structure[f"{label} (normalized)"], structure["calendar_month"], marker="o", linewidth=1.4,
+                  markersize=3, label=label)
     side.invert_yaxis()
     side.set_yticks(months)
     side.set_yticklabels([])
@@ -185,8 +201,12 @@ def save_regime_matrix(regimes: pd.DataFrame) -> None:
     side.set_title("Seasonal metric structure")
     side.grid(alpha=0.25)
     side.legend(frameon=False, fontsize=7)
+    for panel_ax, letter, x_pos in ((ax, "a", -0.1), (side, "b", -0.2)):
+        panel_ax.text(x_pos, 1.02, letter, transform=panel_ax.transAxes, fontsize=11, fontweight="bold",
+                      ha="left", va="bottom")
     fig.tight_layout()
     fig.savefig(CHART_DIR / "aerosol_regime_matrix.png", bbox_inches="tight")
+    fig.savefig(CHART_DIR / "aerosol_regime_matrix.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
