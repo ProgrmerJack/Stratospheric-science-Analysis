@@ -11,7 +11,6 @@ Full-model entry points are also present for CAMS EAC4 3D dust, CALIOP Level 2 d
 - `scripts/` - download, analysis and figure-generation scripts.
 - `Data/` - raw and cached source datasets, grouped by provider/product.
 - `outputs/` - regenerated `tables/`, publication `charts/` and HYSPLIT run artifacts.
-- `manuscript_bundle/` - revised manuscript, Supplementary Information, response to reviewers, marked-up versions and figures (`Research_paper/` is an untracked local working copy).
 - `archive/` - superseded planning notes, assessments and drafts (not part of the current manuscript).
 
 ## Large files excluded from the Zenodo archive
@@ -148,13 +147,6 @@ $env:MERRA2_3D_END_MONTH='2023-06'
 $env:MERRA2_3D_WORKERS='3'
 py -3 -X utf8 scripts/download/download_merra2_3d_dust_profiles.py
 py -3 -X utf8 scripts/analysis/vertical_regime_diagnostics.py
-```
-
-The manuscript is in `manuscript_bundle/paper.tex` and compiles with:
-
-```powershell
-cd manuscript_bundle
-pdflatex paper.tex && pdflatex paper.tex
 ```
 
 ## Main outputs
